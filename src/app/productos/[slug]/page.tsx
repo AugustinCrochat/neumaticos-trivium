@@ -365,7 +365,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-4 md:gap-12">
         {/* Image: en escritorio queda fija mientras se recorre la columna de compra. */}
         <div className="md:sticky md:top-24 md:self-start">
-          <ProductImageGallery product={product} extraPhotos={extraPhotos} label={tireLabel} utqg={utqg} />
+          <ProductImageGallery product={product} extraPhotos={extraPhotos} label={tireLabel} utqg={utqg} marca={{ name: product.brand, logoUrl: brand?.logoUrl, bg: brand?.bannerBg }} />
         </div>
 
         {/* Info */}

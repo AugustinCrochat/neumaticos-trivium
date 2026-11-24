@@ -2,7 +2,7 @@
 
 import { createPortal } from "react-dom";
 import type { Utqg } from "@/lib/utqg";
-import { EuLabelCard } from "@/components/ui/EuLabelCard";
+import { EuLabelCard, type MarcaBanner } from "@/components/ui/EuLabelCard";
 
 export function ZoomPanel({
   src,
@@ -13,6 +13,7 @@ export function ZoomPanel({
   anchorRect,
   showEntireImage = false,
   utqg,
+  marca,
 }: {
   src: string;
   alt: string;
@@ -27,6 +28,7 @@ export function ZoomPanel({
   showEntireImage?: boolean;
   /** Dato adicional de EE.UU., verificado para esta medida cuando está presente. */
   utqg: Utqg | null;
+  marca?: MarcaBanner | null;
 }) {
   const gap = 16;
   // Lo más grande posible sin salirse de la ventana (ancho disponible a la
@@ -73,7 +75,7 @@ export function ZoomPanel({
       role="img"
       title={alt}
     >
-      {showEntireImage && <EuLabelCard src={src} alt={alt} utqg={utqg} sizes="40vw" />}
+      {showEntireImage && <EuLabelCard src={src} alt={alt} utqg={utqg} marca={marca} sizes="40vw" />}
     </div>,
     document.body
   );

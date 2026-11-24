@@ -1,6 +1,6 @@
 "use client";
 
-import { EuLabelCard } from "@/components/ui/EuLabelCard";
+import { EuLabelCard, type MarcaBanner } from "@/components/ui/EuLabelCard";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { TireProduct } from "@/lib/types";
@@ -40,6 +40,7 @@ export function ProductImageGallery({
   extraPhotos = [],
   label,
   utqg,
+  marca,
 }: {
   product: TireProduct;
   /** Fotos adicionales del modelo (banda, flanco, llanta), antes de la etiqueta UE. */
@@ -47,6 +48,8 @@ export function ProductImageGallery({
   label: TireLabel | null;
   /** Dato separado de la etiqueta UE; se muestra al pie sólo si fue verificado. */
   utqg: Utqg | null;
+  /** Marca para el banner pegado sobre la etiqueta UE. */
+  marca?: MarcaBanner | null;
 }) {
   const hasImage = !!product.imageUrl && product.imageUrl !== "/images/tire-placeholder.webp";
   const { selectedBranch } = useBranch();
@@ -274,7 +277,7 @@ export function ProductImageGallery({
             style={{ transform: `translateX(calc(${dragX < 0 ? "100%" : "-100%"} + ${dragX}px))`, transition: settling ? "transform 220ms ease-out" : "none" }}
           >
             {peek.kind === "etiqueta" ? (
-              <EuLabelCard src={peek.src} alt="" utqg={utqg} sizes="(max-width: 768px) 100vw, 50vw" />
+              <EuLabelCard src={peek.src} alt="" utqg={utqg} marca={marca} sizes="(max-width: 768px) 100vw, 50vw" />
             ) : (
               // El padding va en un contenedor aparte: una <Image fill> ignora el
               // padding de su padre y, sin esto, la vecina se dibuja más grande
@@ -323,7 +326,7 @@ export function ProductImageGallery({
             className={`relative h-full w-full touch-pan-y ${current.kind === "sucursal" ? "cursor-default" : "cursor-zoom-in"} `}
           >
             {current.kind === "etiqueta" ? (
-              <EuLabelCard src={current.src} alt={current.alt} utqg={labelUtqg} sizes="(max-width: 768px) 100vw, 50vw" />
+              <EuLabelCard src={current.src} alt={current.alt} utqg={labelUtqg} marca={marca} sizes="(max-width: 768px) 100vw, 50vw" />
             ) : (
               <>
                 <div className="relative h-full w-full">
@@ -419,6 +422,7 @@ export function ProductImageGallery({
           anchorRect={frameRect}
           showEntireImage={current.kind === "etiqueta"}
           utqg={labelUtqg}
+          marca={marca}
         />
       )}
 
@@ -428,6 +432,7 @@ export function ProductImageGallery({
           alt={current.alt}
           eprelUrl={current.kind === "etiqueta" ? eprelUrl : undefined}
           utqg={labelUtqg}
+          marca={marca}
           onClose={() => setLightboxOpen(false)}
         />
       )}

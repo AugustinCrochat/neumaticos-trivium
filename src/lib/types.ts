@@ -11,6 +11,8 @@ export type TireBrand = {
   name: string;
   origin: string; // "china" | "argentina" | "korea" | etc
   logoUrl?: string;
+  /** Color de fondo del banner de marca sobre la etiqueta UE, cuando el logo trae su propio fondo. */
+  bannerBg?: string;
   description?: string;
   fullDescription?: string;
 };

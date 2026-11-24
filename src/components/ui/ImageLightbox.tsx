@@ -1,6 +1,6 @@
 "use client";
 
-import { EuLabelCard } from "@/components/ui/EuLabelCard";
+import { EuLabelCard, type MarcaBanner } from "@/components/ui/EuLabelCard";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -11,6 +11,7 @@ export function ImageLightbox({
   alt,
   eprelUrl,
   utqg,
+  marca,
   onClose,
 }: {
   src: string;
@@ -19,6 +20,8 @@ export function ImageLightbox({
   eprelUrl?: string;
   /** Dato separado de la etiqueta UE, mostrado al pie si está verificado. */
   utqg?: Utqg | null;
+  /** Marca para el banner pegado sobre la etiqueta UE. */
+  marca?: MarcaBanner | null;
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -48,7 +51,7 @@ export function ImageLightbox({
         <div className="relative w-full flex-1 min-h-0 flex justify-center">
           {eprelUrl ? (
             <div className="aspect-square h-full max-w-full overflow-hidden rounded-xl">
-              <EuLabelCard src={src} alt={alt} utqg={utqg} sizes="100vw" />
+              <EuLabelCard src={src} alt={alt} utqg={utqg} marca={marca} sizes="100vw" />
             </div>
           ) : (
             <Image src={src} alt={alt} fill className="object-contain" sizes="100vw" />

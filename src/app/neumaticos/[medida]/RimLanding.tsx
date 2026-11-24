@@ -1,4 +1,5 @@
 import Link from "@/components/ui/Link";
+import { SinStockAlternativas } from "@/components/ui/SinStockAlternativas";
 import { AtencionLocal } from "@/components/ui/SucursalBits";
 import type { TireProduct } from "@/lib/types";
 import { TIRE_RIMS } from "@/lib/config";
@@ -103,10 +104,13 @@ export function RimLanding({ rim, productos }: { rim: number; productos: TirePro
             items={ordenados.map((product) => ({ product, isCheapest: mejores.has(product.id), cheapestLabel: mejores.get(product.id), peers: peers.get(product.id) }))}
           />
         ) : (
-          <p className="max-w-2xl leading-relaxed text-slate-600">
+          <>
+            <p className="max-w-2xl leading-relaxed text-slate-600">
             Ahora mismo no tenemos stock en rodado {rim}, pero recibimos mercadería todas las
             semanas: consultanos por WhatsApp y te avisamos apenas ingrese.
           </p>
+            <SinStockAlternativas productos={productos} />
+          </>
         )}
       </section>
 

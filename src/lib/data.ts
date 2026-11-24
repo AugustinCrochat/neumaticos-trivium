@@ -43,6 +43,16 @@ export const BRANDS: TireBrand[] = [
       "Nipon es la marca del RP68, un neumático radial de entrada para autos chicos y medianos que se usan en ciudad y ruta liviana. Lo tenemos en 165/70 R13, 185/60 R15 y 185/65 R15, con colocación y válvulas sin cargo en el local.",
   },
   {
+    id: "aptany",
+    name: "Aptany",
+    origin: "China",
+    logoUrl: "/brands/aptany-neumaticos-logo.svg",
+    bannerBg: "#FF8300",
+    description: "Neumáticos de calle para autos chicos y medianos, con la serie RU101 en medidas de uso diario.",
+    fullDescription:
+      "Aptany es una marca de origen chino de neumáticos de calle para autos y SUV livianos. Su serie RU101 es un radial de uso urbano y de ruta liviana, con dibujo asimétrico pensado para un buen equilibrio entre agarre en mojado y durabilidad. Tenemos el RU101 en medidas como 225/65 R17, con colocación y válvulas sin cargo en el local. Pasá por la sucursal y te mostramos la cubierta antes de comprarla.",
+  },
+  {
     id: "michelin",
     name: "Michelin",
     origin: "Francia",
