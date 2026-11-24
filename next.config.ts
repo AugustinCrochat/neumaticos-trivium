@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Se quitó la etiqueta «Ahorro 360»: su página pasa al índice del blog (el link de la bio sigue andando).
+      { source: "/blog/ahorro-360", destination: "/blog", permanent: true },
       // La nota de cubiertas de carga se renombró al corregir que ninguna es de nieve.
       {
         source: "/blog/cubierta-de-carga-comun-o-all-season-utilitario",

@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /**
- * Video vertical de YouTube (Short) para las notas con sello Ahorro 360.
+ * Video vertical de YouTube (Short) para las notas del blog que tienen un video corto.
  * Muestra la miniatura y recién al tocar carga el reproductor (youtube-nocookie),
  * así la nota no descarga el video ni cookies de quien solo lee.
  */
@@ -32,7 +32,7 @@ export function VideoShort({ id, titulo }: { id: string; titulo: string }) {
           </button>
         )}
       </div>
-      <figcaption className="mt-2 text-center text-sm text-slate-500">Video corto · Ahorro 360</figcaption>
+      <figcaption className="mt-2 text-center text-sm text-slate-500">Video corto</figcaption>
     </figure>
   );
 }
