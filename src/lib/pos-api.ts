@@ -349,10 +349,19 @@ export async function getProductosDesdePOS(
     // HTTP) — eso queda congelado en el build hasta el próximo redeploy. Si
     // pinta sospechosamente chica, un segundo pedido sin caché casi siempre
     // trae la lista completa; si no, nos quedamos con la que ya teníamos.
-    if (productos.length < MIN_PRODUCTOS_ESPERADOS && !opciones.fresh) {
-      console.error(`[pos-api] Catálogo sospechosamente chico (${productos.length} productos), reintentando sin caché`);
-      const retry = await fetchProductosCrudos(sucursalSlug, true);
-      if (retry && retry.length > productos.length) productos = retry;
+    // Durante el build no alcanza con un piso fijo (una lista de 71 de 86
+    // pasaba): se piden 2 copias más —con un parámetro distinto para que
+    // "force-cache" no devuelva la misma— y se queda la más larga. El
+    // verificador de CI (scripts/verificar-catalogo-build.mjs) es la red final.
+    const enBuild = process.env.NEXT_PHASE === "phase-production-build";
+    if (!opciones.fresh && (enBuild || productos.length < MIN_PRODUCTOS_ESPERADOS)) {
+      if (productos.length < MIN_PRODUCTOS_ESPERADOS) {
+        console.error(`[pos-api] Catálogo sospechosamente chico (${productos.length} productos), reintentando`);
+      }
+      for (let i = 1; i <= 2; i++) {
+        const retry = await fetchProductosCrudos(sucursalSlug, false, `r${i}`).catch(() => null);
+        if (retry && retry.length > productos.length) productos = retry;
+      }
     }
 
     const mapped = productos.map(toTireProduct).filter((p): p is TireProduct => p !== null);
@@ -373,8 +382,8 @@ export async function getProductosDesdePOS(
 // parcial (ver comentario en getProductosDesdePOS).
 const MIN_PRODUCTOS_ESPERADOS = 40;
 
-async function fetchProductosCrudos(sucursalSlug: string, fresh?: boolean): Promise<PosProducto[] | null> {
-  const res = await fetch(`${POS_API_BASE_URL}/${sucursalSlug}/productos`, {
+async function fetchProductosCrudos(sucursalSlug: string, fresh?: boolean, variante?: string): Promise<PosProducto[] | null> {
+  const res = await fetch(`${POS_API_BASE_URL}/${sucursalSlug}/productos${variante ? `?${variante}=1` : ""}`, {
     ...(fresh ? { cache: "no-store" as const } : { cache: "force-cache" as const }),
     signal: AbortSignal.timeout(8000),
   });
