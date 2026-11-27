@@ -823,6 +823,12 @@ export const BLOG_META: Record<string, BlogMeta> = {
     shopIntro: "Mirá lo que tenemos:",
     shopLinks: [L.todos, {label:"Alternativas a Bridgestone", href:"/alternativas/bridgestone"}, L.marcas],
   },
+  "por-que-los-neumaticos-son-negros": {
+    cover: { src: "/images/blog/neumaticos-blancos-auto-antiguo.webp", alt: "Dibujo de un auto antiguo con neumáticos blancos y llantas de rayos de madera" },
+    figure: { src: "/images/blog/neumaticos-blancos-y-negros-al-sol.webp", alt: "Dibujo de un neumático blanco sin negro de humo junto a uno negro con negro de humo, al sol", caption: "El negro de humo cambió el color y ayuda a proteger la goma del sol." },
+    shopIntro: "Mirá las medidas disponibles:",
+    shopLinks: [L.todos, L.ofertas, L.servicios],
+  },
   "goodyear-historia-y-por-que-se-llama-asi": {
     cover: cover("tallerCuatroAutos"),
     figure: figure("tallerCuatroAutos"),

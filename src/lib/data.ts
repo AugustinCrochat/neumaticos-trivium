@@ -1242,6 +1242,15 @@ const BLOG_POSTS_BASE: BlogPost[] = [
     category: "Guías",
   },
   {
+    id: "112",
+    title: "Por qué los neumáticos son negros si antes eran blancos",
+    excerpt: "Los primeros neumáticos eran claros. Qué es el negro de humo y qué le agrega a la goma frente al desgaste y al sol.",
+    imageUrl: "/images/blog/neumaticos-blancos-auto-antiguo.webp",
+    date: "2026-11-26",
+    slug: "por-que-los-neumaticos-son-negros",
+    category: "Guías",
+  },
+  {
     id: "109",
     title: "Mantenimiento de neumáticos: la guía completa, con calendario",
     excerpt: "Qué revisar cada mes, cada 10.000 km y antes de viajar, con calendario.",
