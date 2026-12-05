@@ -424,13 +424,14 @@ export function TireSizeSearch({
   // Perfiles y rodados que existen para lo ya escrito, con stock marcado.
   const perfilesConStock = new Map<number, boolean>(); // perfil -> ¿hay stock con este ancho?
   if (catalogo && !isFlotation && width.length === 3) {
-    for (const m of catalogo) if (!m.c && String(m.w) === width) perfilesConStock.set(m.p, (perfilesConStock.get(m.p) ?? false) || m.s > 0);
+    // Incluye carga (225/75 R16C y otras): si no, con «225» no aparecía el 75 (usuario, 5/12). Con la medida completa, la vista previa pregunta calle o carga.
+    for (const m of catalogo) if (String(m.w) === width) perfilesConStock.set(m.p, (perfilesConStock.get(m.p) ?? false) || m.s > 0);
   }
   const rodadosDisponibles = (() => {
     const mapa = new Map<number, { s: number; n: number }>();
     if (catalogo && !isFlotation && width.length === 3 && profile.length === 2) {
       for (const m of catalogo) {
-        if (m.c || String(m.w) !== width || String(m.p) !== profile) continue;
+        if (String(m.w) !== width || String(m.p) !== profile) continue;
         const e = mapa.get(m.r) ?? { s: 0, n: 0 };
         e.s += m.s;
         e.n += m.n;

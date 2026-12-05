@@ -56,19 +56,24 @@ export function MedidaPasos({
     if (fallo) onEscribir();
   }, [fallo, onEscribir]);
 
-  // Sólo medidas de calle/A-T con stock; si no hay ninguna con stock, todas.
+  // Medidas con stock (calle, A/T y carga); si no hay ninguna con stock, todas.
+  // La carga entra desde el 5/12: con «225» no aparecía el 75 de la 225/75 R16C (usuario).
   const base = useMemo(() => {
     if (!medidas) return [];
-    const utiles = medidas.filter((m) => m.t !== "c");
-    const conStock = utiles.filter((m) => m.s > 0);
-    return conStock.length > 0 ? conStock : utiles;
+    const conStock = medidas.filter((m) => m.s > 0);
+    return conStock.length > 0 ? conStock : medidas;
   }, [medidas]);
+  // En el rodado, la carga se muestra con su letra («16C») y va a su propia página.
+  const rodadoDe = (m: MedidaCatalogo) => (m.t === "c" ? `${m.r}C` : String(m.r));
 
   const unicos = (vals: number[]) => [...new Set(vals)].sort((a, b) => a - b).map(String);
   const anchos = useMemo(() => unicos(base.map((m) => m.w)), [base]);
   const perfiles = useMemo(() => unicos(base.filter((m) => String(m.w) === w).map((m) => m.p)), [base, w]);
   const rodados = useMemo(
-    () => unicos(base.filter((m) => String(m.w) === w && String(m.p) === p).map((m) => m.r)),
+    () =>
+      [...new Set(base.filter((m) => String(m.w) === w && String(m.p) === p).map(rodadoDe))].sort(
+        (a, b) => parseInt(a) - parseInt(b) || a.length - b.length
+      ),
     [base, w, p]
   );
 
@@ -78,7 +83,7 @@ export function MedidaPasos({
     for (const m of base) {
       if (w && String(m.w) !== w) continue;
       if (p && String(m.p) !== p) continue;
-      const k = `${m.w}-${m.p}-${m.r}`;
+      const k = `${m.w}-${m.p}-${rodadoDe(m)}`;
       const prev = porClave.get(k);
       if (!prev || m.s > prev.s) porClave.set(k, m);
     }
@@ -114,6 +119,10 @@ export function MedidaPasos({
 
   function ir(ancho: string, perfil: string, rodado: string) {
     onNavigate?.();
+    if (rodado.endsWith("C")) {
+      irA(`/neumaticos/carga/${ancho}-${perfil}-r${rodado.slice(0, -1)}c`);
+      return;
+    }
     irA(sizeCatalogHref(ancho, perfil, rodado, economicos));
   }
 
@@ -200,13 +209,13 @@ export function MedidaPasos({
           <div className="grid grid-cols-2 gap-2" onMouseEnter={() => setPausaPop(true)} onMouseLeave={() => setPausaPop(false)}>
             {visibles.map((m) => (
               <button
-                key={`${m.w}-${m.p}-${m.r}`}
+                key={`${m.w}-${m.p}-${rodadoDe(m)}`}
                 type="button"
-                onClick={() => ir(String(m.w), String(m.p), String(m.r))}
+                onClick={() => ir(String(m.w), String(m.p), rodadoDe(m))}
                 className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-left transition-colors hover:border-orange-500"
               >
                 <span className="block text-sm font-black text-navy-900">
-                  {m.w}/{m.p} R{m.r}
+                  {m.w}/{m.p} R{rodadoDe(m)}
                 </span>
                 {m.d !== null && <span className="block text-xs font-semibold text-slate-500">desde {formatPrecio(m.d)}</span>}
               </button>
