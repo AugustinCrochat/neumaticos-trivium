@@ -31,7 +31,7 @@ export const BRANDS: TireBrand[] = [
     logoUrl: "/brands/toledo-neumaticos-logo.webp",
     description: "Línea Firoza para autos de calle: del uso diario al perfil bajo.",
     fullDescription:
-      "Toledo es la marca de la línea Firoza, con versiones para el uso diario (T3 y T5), deportivas (Sport) y eléctricas (EV). El Firoza T5 que tenemos en 205/45 R17 es un neumático de perfil bajo para autos de calle, con etiqueta europea de eficiencia energética declarada en EPREL. Pasá por el local y te mostramos la cubierta antes de comprarla.",
+      "Toledo es la marca de la línea Firoza, con versiones para el uso diario (T3 y T5), deportivas (Sport) y eléctricas (EV). El Firoza T5 lo tenemos en 185/60 R15 (autos chicos y medianos de uso diario) y en 205/45 R17 (perfil bajo), con etiqueta europea de eficiencia energética declarada en EPREL. Pasá por el local y te mostramos la cubierta antes de comprarla.",
   },
   {
     id: "nipon",

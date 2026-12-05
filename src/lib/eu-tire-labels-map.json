@@ -726,5 +726,13 @@
     "noiseDb": 67,
     "noiseClass": "A",
     "tyreDesignation": "185/60R15 88 H XL"
+  },
+  "toledo-firoza-t5-185-60-r15-88h": {
+    "eprelId": "2607513",
+    "energyClass": "C",
+    "wetGripClass": "C",
+    "noiseDb": 67,
+    "noiseClass": "B",
+    "tyreDesignation": "185/60R15 88 H XL"
   }
 }

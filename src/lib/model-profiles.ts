@@ -140,10 +140,10 @@ const PERFILES: Record<string, PerfilModelo> = {
     ideal: "Es para quien quiere renovar las cubiertas al precio más accesible del catálogo.",
   },
   "toledo|firoza-t5": {
-    gancho: "Perfil bajo para autos de calle",
+    gancho: "Toledo para autos de calle, en llanta 15 y 17",
     resumen:
-      "El Firoza T5 de Toledo es un neumático de perfil bajo para autos de calle: banda ancha para mejorar el apoyo y la respuesta en curva, con etiqueta europea de eficiencia declarada.",
-    ideal: "Para autos con llantas de 17 que buscan un perfil bajo a un precio razonable.",
+      "El Firoza T5 de Toledo es un neumático de calle con etiqueta europea de eficiencia declarada. Lo tenemos en 185/60 R15, para autos chicos y medianos de uso diario, y en 205/45 R17, de perfil bajo con banda ancha para mejorar el apoyo en curva.",
+    ideal: "Para quien busca un neumático de calle con etiqueta europea a un precio razonable, en llanta 15 o 17.",
   },
   // — Pirelli —
   "pirelli|cinturato-p1": {
