@@ -1384,4 +1384,9 @@ const BLOG_POSTS_BASE: BlogPost[] = [
 export const fechaDeNota = (slug: string): string | null => BLOG_POSTS_BASE.find((p) => p.slug === slug)?.date ?? null;
 
 /** Solo las notas ya publicadas (ver publicacion.ts); las programadas no existen para el sitio. */
-export const BLOG_POSTS: BlogPost[] = BLOG_POSTS_BASE.filter((p) => estaPublicada(p.date)).map((p) => ({ ...p, imageUrl: blogMeta(p.slug).cover.src }));
+// Ordenadas de la más nueva a la más vieja: el registro de arriba está en el
+// orden en que se fueron escribiendo, no por fecha, y el blog, sus categorías y
+// la portada mostraban las notas desordenadas. Empates: queda el orden del registro.
+export const BLOG_POSTS: BlogPost[] = BLOG_POSTS_BASE.filter((p) => estaPublicada(p.date))
+  .map((p) => ({ ...p, imageUrl: blogMeta(p.slug).cover.src }))
+  .sort((a, b) => b.date.localeCompare(a.date));

@@ -71,6 +71,7 @@ export default function Page() {
         <li><Link href="/neumaticos-en/liniers">Liniers</Link>, <Link href="/neumaticos-en/villa-luro">Villa Luro</Link> y <Link href="/neumaticos-en/versalles">Versalles</Link>: unos diez minutos en auto.</li>
         <li><Link href="/neumaticos-en/mataderos">Mataderos</Link>, <Link href="/neumaticos-en/parque-avellaneda">Parque Avellaneda</Link> y <Link href="/neumaticos-en/floresta">Floresta</Link>: unos quince minutos.</li>
         <li><Link href="/neumaticos-en/villa-lugano">Villa Lugano</Link> y <Link href="/neumaticos-en/villa-devoto">Villa Devoto</Link>: unos veinte minutos.</li>
+        <li><Link href="/neumaticos-en/ciudadela">Ciudadela</Link>, del lado de <Link href="/neumaticos-en/tres-de-febrero">Tres de Febrero</Link>: unos diez minutos.</li>
       </ul>
       <p>
         Sumá la dirección en Google Maps y te marca el camino más rápido a la hora que salgas. También

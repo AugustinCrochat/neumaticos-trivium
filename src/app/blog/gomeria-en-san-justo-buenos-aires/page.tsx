@@ -98,7 +98,7 @@ export default function Page() {
         <Link href="/neumaticos-en/san-justo">San Justo</Link>,{" "}
         <Link href="/neumaticos-en/la-matanza">La Matanza</Link>,{" "}
         <Link href="/neumaticos-en/moron">Morón</Link> y{" "}
-        <Link href="/neumaticos-en/tres-de-febrero">Tres de Febrero</Link>.
+        <Link href="/neumaticos-en/merlo">Merlo</Link>.
       </p>
     </ArticleLayout>
   );

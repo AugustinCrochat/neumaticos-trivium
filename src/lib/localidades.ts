@@ -462,13 +462,13 @@ export const LOCALIDADES: Localidad[] = [
     slug: "ciudadela",
     name: "Ciudadela",
     province: "Buenos Aires",
-    branchId: "san-justo",
+    branchId: "lomas-del-mirador",
     parent: "tres-de-febrero",
-    minutosHastaSucursal: 15,
+    minutosHastaSucursal: 10,
     comoLlegar:
-      "Desde Ciudadela se llega a San Justo en unos quince minutos aproximadamente, cruzando hacia La Matanza. Según la hora puede haber más tránsito: dejale a Google Maps la elección del camino.",
+      "Desde Ciudadela se baja hacia Lomas del Mirador por la zona de la General Paz: el local de Av. General Enrique Mosconi 248 queda a unos diez minutos aproximadamente, según el tránsito. Dejale a Google Maps la elección del camino.",
     intro:
-      "Ciudadela es del partido de Tres de Febrero, pero queda pegada a La Matanza, y desde ahí San Justo es un viaje corto. Es una zona con muchísimo comercio y mucho auto de uso diario.",
+      "Ciudadela es del partido de Tres de Febrero, pero queda pegada a Lomas del Mirador y a Liniers, así que el local de Av. Mosconi es un viaje corto. Es una zona con muchísimo comercio y mucho auto de uso diario.",
     porQue:
       "En Ciudadela hay muchas gomerías y casas de neumáticos, y los precios son bastante parecidos entre sí. Comparar contra un outlet de importación directa es la forma más simple de saber si estás pagando de más: lo ves en la web, sin moverte, y recién después decidís si te conviene el viaje.",
     incluye: ["Ciudadela centro"],
@@ -506,14 +506,14 @@ export const LOCALIDADES: Localidad[] = [
     slug: "tres-de-febrero",
     name: "Tres de Febrero",
     province: "Buenos Aires",
-    branchId: "san-justo",
+    branchId: "lomas-del-mirador",
     minutosHastaSucursal: 20,
     comoLlegar:
-      "Desde Ciudadela, Caseros o Santos Lugares se llega a San Justo por el límite con La Matanza, en unos veinte minutos aproximadamente. Desde Villa Bosch o Loma Hermosa conviene tomar Ruta 3 o la General Paz según el tránsito del momento.",
+      "Desde Ciudadela o José Ingenieros el local de Lomas del Mirador queda a unos diez minutos; desde Caseros, Santos Lugares o Villa Bosch, a unos veinte aproximadamente, bajando hacia la General Paz. Google Maps te marca el recorrido más rápido según el tránsito del momento.",
     intro:
-      "Tres de Febrero es frontera directa con La Matanza: Ciudadela y Villa Luzuriaga están pegadas, separadas por una avenida. Para quien vive en Caseros, Ciudadela, Santos Lugares o Villa Bosch, San Justo es un viaje corto en auto.",
+      "Tres de Febrero es frontera directa con La Matanza: Ciudadela queda pegada a Lomas del Mirador, separada por una avenida. Para quien vive en Ciudadela, Caseros, Santos Lugares o Villa Bosch, el local de Av. Mosconi es un viaje corto en auto.",
     porQue:
-      "En Caseros, Santos Lugares y Ciudadela se junta gente que maneja a diario por la General Paz y el Acceso Oeste, y es la que más neumáticos gasta. Si vas a cambiar las cuatro cubiertas, comparar el precio de un outlet de importación directa contra el de tu gomería habitual puede cubrir de sobra el viaje a San Justo.",
+      "En Caseros, Santos Lugares y Ciudadela se junta gente que maneja a diario por la General Paz y el Acceso Oeste, y es la que más neumáticos gasta. Si vas a cambiar las cuatro cubiertas, comparar el precio de un outlet de importación directa contra el de tu gomería habitual puede cubrir de sobra el viaje a Lomas del Mirador.",
     incluye: ["Caseros", "Ciudadela", "Santos Lugares", "Villa Bosch", "Martín Coronado", "Loma Hermosa", "José Ingeniero", "Villa Raffo"],
   },
   {

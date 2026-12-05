@@ -200,6 +200,8 @@ export const BRANCHES: Branch[] = [
       "Villa Luro",
       "Villa Devoto",
       "Floresta",
+      "Ciudadela",
+      "Tres de Febrero",
     ],
     // WhatsApp/teléfono: mismo número provisorio que San Justo hasta tener el
     // de la sucursal. Pendiente: googleStoreCode, reviewUrl y googleMapsEmbedUrl
@@ -234,12 +236,10 @@ export const BRANCHES: Branch[] = [
       "Ciudad Evita",
       "Aldo Bonzi",
       "Villa Madero",
-      "Ciudadela",
       "Isidro Casanova",
       "Laferrere",
       "González Catán",
       "Hurlingham",
-      "Tres de Febrero",
       "Morón",
       "San Martín",
       "Esteban Echeverría",
