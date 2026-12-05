@@ -649,6 +649,12 @@ export const BLOG_META: Record<string, BlogMeta> = {
     shopIntro: "Con cubiertas nuevas, alineá y balanceá en el mismo turno:",
     shopLinks: [L.servicios, L.todos, L.ofertas],
   },
+  "telas-del-neumatico-8pr-que-significa": {
+    cover: cover("alineacion"),
+    figure: { src: IMG.cargaDos, alt: "Dos cubiertas de carga Grenlander 175/65 R14C de modelos distintos en el local de Trivium", caption: "En el flanco, el índice de carga va pegado a la medida; las telas (PR) son una referencia de resistencia." },
+    shopIntro: "Cubiertas de carga por medida:",
+    shopLinks: [L.carga, L.indice, L.todos],
+  },
   "carga-simple-y-dual-neumaticos-c": {
     cover: cover("alineacion"),
     figure: { src: IMG.camionetas, alt: "Dos camionetas en el taller de Neumáticos Trivium, una sobre el elevador", caption: "El índice de carga se lee en el flanco, junto a la medida." },
