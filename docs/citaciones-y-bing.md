@@ -35,7 +35,7 @@ Solo Argüello está abierta. Lomas del Mirador y San Justo se cargan recién al
 
 - Nunca poner un teléfono o dirección distintos "por tracking".
 - No pagar "paquetes de citaciones" ni cargas masivas de terceros: ensucian el NAP.
-- Si ya existe una ficha duplicada (pasó con San Justo, ex Ruedas Bojanich), reclamarla, no crear otra.
+- Si en la dirección hay una ficha de otro negocio (San Justo: ex Ruedas Bojanich; Lomas del Mirador: ex local Michelin), crear un perfil nuevo y no reclamar el anterior, para no heredar reseñas ni fotos de otra marca (decisión del 2026-12-06).
 - Cada perfil nuevo con URL propia se suma a `sameAs` en `src/lib/seo.ts` (Organization) y a `llms.txt` si corresponde.
 - Registro de lo cargado: completar la tabla de abajo.
 
@@ -63,7 +63,7 @@ Antes de abrir, tener listo por sucursal (todo sale de `src/lib/config.ts`):
 - Teléfono propio y WhatsApp definitivo.
 - Dirección y CP confirmados (Lomas: Av. Gral. Enrique Mosconi 248, B1752CXP; San Justo: Pres. Juan Domingo Perón 2847, B1754AZW).
 - Foto de la fachada real y 2 del interior (hoy solo existe la de Argüello).
-- Ficha de Google Business creada primero (en San Justo, reclamar la de "Ruedas Bojanich", no duplicar).
+- Ficha de Google Business creada primero (perfil nuevo, sin reclamar la ficha anterior del local).
 
 Día de apertura, en este orden: Google Business, Bing Places (importar), Argentino.com (una ficha por local, nombre "Neumáticos Trivium Lomas del Mirador" / "San Justo"), Apple, Foursquare, Páginas Amarillas. Luego sumar cada URL a `sameAs` del nodo de esa sucursal en `src/lib/seo.ts` y avisar con `node scripts/indexnow.mjs --all`.
 

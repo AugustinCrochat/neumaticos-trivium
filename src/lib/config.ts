@@ -204,13 +204,16 @@ export const BRANCHES: Branch[] = [
       "Tres de Febrero",
     ],
     // WhatsApp/teléfono: mismo número provisorio que San Justo hasta tener el
-    // de la sucursal. Pendiente: googleStoreCode, reviewUrl y googleMapsEmbedUrl
-    // (salen del perfil de Google Business).
+    // de la sucursal (es el que figura en el perfil de Google). Perfil de
+    // Google Business nuevo (2026-12-06): CID 4225033336512448319, place ID
+    // ChIJfdgeCJHJvJURPwcCM29Vojo. Pendiente: googleStoreCode (vincular el
+    // perfil en Merchant Center > Información de empresa > Tiendas).
+    reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJfdgeCJHJvJURPwcCM29Vojo",
     phone: "+54 9 11 4037-0322",
     whatsapp: "5491140370322",
     hours: "Lun–Sáb 9–19h (de corrido)",
     schedule: [{ days: [1, 2, 3, 4, 5, 6], open: "09:00", close: "19:00" }],
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=-34.658494,-58.528653",
+    mapUrl: "https://www.google.com/maps?cid=4225033336512448319",
     // Pin exacto de Google Maps.
     coordinates: { lat: -34.658494, lng: -58.528653 },
     mapPosition: { x: 50, y: 58 },
@@ -223,8 +226,8 @@ export const BRANCHES: Branch[] = [
     city: "San Justo",
     province: "Buenos Aires",
     // CPA B1754AZW tal como figura en Google Maps. Antes era Ruedas Bojanich -
-    // Sucursal San Justo: al crear el perfil de Google Business hay que
-    // reclamar/actualizar esa ficha, no duplicarla.
+    // Sucursal San Justo: se crea un perfil de Google Business nuevo, sin
+    // reclamar esa ficha (no heredar reseñas de otra marca; decisión 2026-12-06).
     postalCode: "B1754AZW",
     neighborhood: "San Justo",
     provisorio: true,

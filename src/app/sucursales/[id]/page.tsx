@@ -389,8 +389,8 @@ export default async function BranchPage({ params }: Props) {
         {/* Productos: fichas con stock y precio de esta sucursal */}
         <ProductosSucursal branch={branch} datos={datos} />
 
-        {/* Resena en Google */}
-        {branch.reviewUrl && (
+        {/* Resena en Google: recién cuando el local abre */}
+        {branch.reviewUrl && !branch.apertura && (
           <section className="rounded-lg border-2 border-black bg-white p-5 text-center">
             <div className="mb-2 flex items-center justify-center gap-1" aria-hidden>
               {Array.from({ length: 5 }).map((_, i) => (

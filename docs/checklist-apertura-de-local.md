@@ -31,7 +31,7 @@ Convención: **Día D** = día de apertura. ✅ = ya está hecho en el código. 
 - [ ] Fotos: fachada y local por dentro (aunque sea mínimo). Una foto real da confianza y evita el "¿existe?".
 
 ### Google Business Profile
-- [ ] La dirección corresponde a un perfil que ya existía con otro nombre ("Ruedas Bojanich - Sucursal San Justo", según el comentario de `config.ts`): **reclamar y actualizar ese perfil, no crear uno duplicado**.
+- [ ] **Perfil nuevo, no reclamar el anterior** (decisión del 2026-12-06). En la dirección había una ficha de otro negocio ("Ruedas Bojanich - Sucursal San Justo"; en Lomas del Mirador, un local Michelin). No conviene heredar reseñas y fotos de clientes que mencionan otra marca. Lomas del Mirador ya tiene perfil nuevo.
 - [ ] Nombre, categoría principal "Tienda de neumáticos", categorías secundarias (gomería, alineación, etc. según lo que se ofrezca).
 - [ ] Horario, teléfono, sitio web (`/sucursales/san-justo`), fotos, descripción y servicios.
 - [ ] Con el perfil activo, copiar `googleStoreCode`, `reviewUrl` y `googleMapsEmbedUrl` a `config.ts`.
