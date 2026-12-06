@@ -65,13 +65,13 @@ Convención: **Día D** = día de apertura. ✅ = ya está hecho en el código. 
 - [ ] Publicar la nota de apertura (programada para ese día) y compartirla en redes y en el perfil de Google (publicación de novedad).
 - [ ] Enviar el sitemap actualizado en Search Console y pedir indexación de `/sucursales/san-justo` y `/neumaticos-en/san-justo`.
 - [ ] Foto y video de apertura para redes y para el perfil de Google.
-- [ ] QR de reseñas visible en el mostrador.
+- [ ] Link de reseña cargado en el POS (Admin > Sucursales) para que salga con la OT por WhatsApp.
 
 ---
 
 ## Fase 3 · Primeras semanas (D+1 a D+30)
 
-- [ ] Pedir reseñas de Google a los primeros clientes (con el QR). Es lo que más pesa en las búsquedas locales.
+- [ ] Pedir reseñas de Google a los primeros clientes: se mandan por WhatsApp junto con la OT, como en Argüello (el POS toma el «Link de reseña de Google» de Admin > Sucursales; cargarlo antes de abrir). El QR es secundario. Es lo que más pesa en las búsquedas locales.
 - [ ] Subir fotos reales del local y de trabajos al perfil de Google, una o dos por semana.
 - [ ] Responder todas las reseñas.
 - [ ] Medir en Search Console y en el perfil de Google: búsquedas de "gomería san justo", "neumáticos san justo", llamadas y "cómo llegar".
