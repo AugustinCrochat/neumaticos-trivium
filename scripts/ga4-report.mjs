@@ -99,6 +99,12 @@ const REPORTES = {
     metrics: ["sessions", "activeUsers", "engagementRate", "keyEvents"],
     orderBy: "sessions",
   },
+  // De dónde son los visitantes: sirve para medir cada sucursal (Córdoba vs. oeste del GBA y CABA).
+  ciudades: {
+    dimensions: ["region", "city"],
+    metrics: ["sessions", "activeUsers", "keyEvents"],
+    orderBy: "sessions",
+  },
   diario: { dimensions: ["date"], metrics: ["sessions", "activeUsers", "screenPageViews", "keyEvents"], orderBy: null },
 };
 
