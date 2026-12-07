@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { conCodigoOrigen } from "@/lib/origen-visita";
 import { useEffect, useRef, useState } from "react";
 import { SITE_URL, type Branch } from "@/lib/config";
 import { useBranch } from "@/contexts/branch-context";
@@ -45,7 +46,7 @@ export function FotoNeumaticoBloque({ className = "", titulo = "¿No sabés qué
   // Camino más simple: abrir el chat de la sucursal y que la persona adjunte o saque la foto desde WhatsApp.
   function porWhatsApp() {
     conSucursal((b) => {
-      window.open(`https://wa.me/${b.whatsapp}?text=${encodeURIComponent(MENSAJE_WA)}`, "_blank", "noopener");
+      window.open(conCodigoOrigen(`https://wa.me/${b.whatsapp}?text=${encodeURIComponent(MENSAJE_WA)}`), "_blank", "noopener");
     });
   }
 

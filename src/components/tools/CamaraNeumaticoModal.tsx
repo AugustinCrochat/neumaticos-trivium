@@ -1,6 +1,7 @@
 "use client";
 
 import type { Branch } from "@/lib/config";
+import { conCodigoOrigen } from "@/lib/origen-visita";
 import { descargarContacto } from "@/lib/vcard";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -195,7 +196,7 @@ export default function CamaraNeumaticoModal({ branch, whatsapp, sucursal, fotoI
         ? `Copiamos la foto y la guardamos en tu dispositivo. En el chat de ${sucursal} que se abrió, pegala o adjuntala.`
         : `Guardamos la foto en tu dispositivo. En el chat de ${sucursal} que se abrió, adjuntala.`
     );
-    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(MENSAJE)}`, "_blank", "noopener");
+    window.open(conCodigoOrigen(`https://wa.me/${whatsapp}?text=${encodeURIComponent(MENSAJE)}`), "_blank", "noopener");
   }
 
   async function compartir() {

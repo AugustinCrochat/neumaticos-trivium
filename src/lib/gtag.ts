@@ -1,4 +1,5 @@
 import { BRANCHES, BRANCH_COOKIE, BRANCH_AUTO_COOKIE } from "@/lib/config";
+import { conCodigoOrigen } from "@/lib/origen-visita";
 
 declare global {
   interface Window {
@@ -57,6 +58,8 @@ function recordarSucursalContactada(url: string) {
 export function goToWhatsApp(url: string) {
   if (typeof window === "undefined") return;
   if (pedirSucursalAntes(url)) return;
+  // Código de origen («(ref. G7K3QX)») para unir el chat con la venta en el POS.
+  url = conCodigoOrigen(url);
   recordarSucursalContactada(url);
   trackEvent("click_whatsapp", { link_url: url });
   if (window.gtag_report_conversion) {

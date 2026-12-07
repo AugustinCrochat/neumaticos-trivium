@@ -18,6 +18,7 @@ import { SalidaPagina } from "@/components/ui/SalidaPagina";
 import { MobileContactBar } from "@/components/ui/MobileContactBar";
 import { GoogleReviewsBadge } from "@/components/ui/GoogleReviewsBadge";
 import { GoogleAdsTag } from "@/components/ui/GoogleAdsTag";
+import { OrigenVisita } from "@/components/ui/OrigenVisita";
 import { getAllVehicleOptions } from "@/lib/vehicles";
 
 const geist = Geist({
@@ -137,6 +138,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <GoogleAdsTag />
+        <OrigenVisita />
         <JsonLd data={siteGraphJsonLd()} />
         <BranchProvider>
           <LiveStockProvider>
