@@ -22,6 +22,11 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
+    question: "¿Cuánto cuesta rotar los neumáticos?",
+    answer:
+      "En Neumáticos Trivium la rotación es sin cargo si balanceás las cuatro ruedas, o si tu auto tiene nuestra calco. Sin ninguna de las dos cosas, se cobra.",
+  },
+  {
     question: "¿Cada cuántos kilómetros hay que rotar los neumáticos?",
     answer:
       "Una referencia práctica es hacerlo cada 8.000 a 10.000 km, o en cada service si el auto no recorre mucho. Si el manual del fabricante indica otro intervalo, seguí ese. Lo importante es no esperar a ver el desgaste desparejo: para cuando se nota a simple vista, ya perdiste vida útil.",
@@ -86,6 +91,18 @@ export default function Page() {
         service si hacés pocos kilómetros al año. Si el manual de tu auto indica otro intervalo,
         manda el manual. Lo más práctico es asociarlo a un hábito que ya tenés: cada cambio de
         aceite, una rotación.
+      </p>
+
+      <h2>Cuánto cuesta rotar los neumáticos</h2>
+      <p>
+        Para balancear las cuatro ruedas hay que sacarlas, así que volver a colocarlas en otra
+        posición no suma un desarme. Por eso en nuestros locales{" "}
+        <strong>si balanceás las cuatro, la rotación no se cobra</strong>.
+      </p>
+      <p>
+        Si querés rotar sin balancear, también es sin cargo con nuestra calco en el auto: te la
+        ofrecemos cuando venís al local. Más detalle en{" "}
+        <Link href="/servicios/rotacion-de-ruedas">rotación de ruedas</Link>.
       </p>
 
       <h2>En qué orden se cambian de lugar</h2>

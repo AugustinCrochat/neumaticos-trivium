@@ -8,7 +8,7 @@ import { getServiciosPrecios } from "@/lib/pos-api";
 import { getSelectedBranchSlug } from "@/lib/branch-server";
 import { splitAutoCamioneta } from "@/lib/servicios";
 import { FaqSection } from "@/components/seo/FaqSection";
-import { COMBO_ID, COMBO_SERVICE, EXTRA_SERVICES, SERVICIOS_SEO, conPrecios, preciosTaller } from "@/lib/servicios-seo";
+import { COMBO_ID, COMBO_SERVICE, EXTRA_SERVICES, SERVICIOS_SEO, conPrecios, grupoPrecios, preciosTaller } from "@/lib/servicios-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HorarioBloque } from "@/components/tools/HorarioBloque";
 import { ServicioFicha } from "./ServicioFicha";
@@ -22,7 +22,7 @@ import { breadcrumbJsonLd, canonical, serviceJsonLd } from "@/lib/seo";
 type Props = { params: Promise<{ id: string }> };
 
 // La rotación de ruedas tiene página propia (se busca aparte) pero no figura en
-// el listado de servicios: comparte grupo de precios con "Balanceo y Rotación".
+// el listado de servicios.
 const findService = (id: string) => [...SERVICES, COMBO_SERVICE, ...EXTRA_SERVICES].find((s) => s.id === id);
 
 export async function generateStaticParams() {
@@ -48,8 +48,8 @@ export default async function ServicioPage({ params }: Props) {
   if (!service) notFound();
   const seo = SERVICIOS_SEO[service.id];
 
-  const precios =
-    EXTRA_SERVICES.some((e) => e.id === service.id) ? [] : await getServiciosPrecios(id === COMBO_ID ? "combo" : id, await getSelectedBranchSlug());
+  const grupo = grupoPrecios(service.id);
+  const precios = grupo ? await getServiciosPrecios(grupo, await getSelectedBranchSlug()) : [];
   const { auto, camioneta } = splitAutoCamioneta(precios);
   const fotos = SERVICIOS_FOTOS[service.id];
   // Alineado y balanceado ofrecen el combo completo y las cubiertas.

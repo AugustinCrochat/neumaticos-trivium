@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/ui/Link";
 import { SERVICES } from "@/lib/data";
-import { COMBO_ID, COMBO_SERVICE, EXTRA_SERVICES } from "@/lib/servicios-seo";
+import { COMBO_ID, COMBO_SERVICE, EXTRA_SERVICES, grupoPrecios } from "@/lib/servicios-seo";
 import { LOCALIDADES, getBranchForLocalidad } from "@/lib/localidades";
 import { getServiciosPrecios } from "@/lib/pos-api";
 import { formatPrecio, nombreServicio, splitAutoCamioneta } from "@/lib/servicios";
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function faqs({ localidad, branch, nombre, ciudadCorta }: NonNullable<ReturnType<typeof resolver>>, precio?: number): Faq[] {
+function faqs({ service, localidad, branch, nombre, ciudadCorta }: NonNullable<ReturnType<typeof resolver>>, precio?: number): Faq[] {
   const n = nombre.toLowerCase();
   if (branch.apertura) {
     return [
@@ -88,7 +88,7 @@ function faqs({ localidad, branch, nombre, ciudadCorta }: NonNullable<ReturnType
       answer: `No. Atendemos por orden de llegada, ${branch.hours.toLowerCase()}. Si querés saber cuánta espera hay, escribinos por WhatsApp antes de salir.`,
     },
     ...(precio
-      ? [{ question: `¿Cuánto sale ${n} en ${ciudadCorta}?`, answer: `Desde ${formatPrecio(precio)} para auto. El precio de camioneta y qué incluye está en la ficha del servicio.` }]
+      ? [{ question: `¿Cuánto sale ${n} en ${ciudadCorta}?`, answer: grupoPrecios(service.id) === "rotacion" ? `Es sin cargo si balanceás las cuatro ruedas o si tenés nuestra calco. Si no, ${formatPrecio(precio)} en auto; el precio de camioneta está en la ficha del servicio.` : `Desde ${formatPrecio(precio)} para auto. El precio de camioneta y qué incluye está en la ficha del servicio.` }]
       : []),
   ];
 }
@@ -100,7 +100,8 @@ export default async function ServicioCiudadPage({ params }: Props) {
   const { service, localidad, branch, nombre, ciudadCorta } = r;
   const abierta = !branch.apertura;
 
-  const precios = abierta && !EXTRA_SERVICES.some((e) => e.id === id) ? await getServiciosPrecios(id === COMBO_ID ? "combo" : id, branch.id) : [];
+  const grupo = grupoPrecios(id);
+  const precios = abierta && grupo ? await getServiciosPrecios(grupo, branch.id) : [];
   const { auto, camioneta } = splitAutoCamioneta(precios);
   const preguntas = faqs(r, auto?.precio);
   const path = `/servicios/${id}/${ciudad}`;

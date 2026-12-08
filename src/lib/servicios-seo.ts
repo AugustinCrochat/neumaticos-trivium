@@ -23,8 +23,8 @@ export type ServicioSeo = {
 /**
  * Rotación de ruedas vive en el POS dentro de "Balanceo y Rotación" (un solo
  * grupo de precios), pero se busca aparte ("rotación de ruedas córdoba"): tiene
- * su propia página de aterrizaje, fuera del listado de servicios, sin precio
- * propio (se consulta).
+ * su propia página de aterrizaje, fuera del listado de servicios. Su precio
+ * suelto sale del grupo "rotacion" del POS (si no está cargado, se consulta).
  */
 export const ROTACION_SERVICE: Service = {
   id: "rotacion-de-ruedas",
@@ -32,10 +32,11 @@ export const ROTACION_SERVICE: Service = {
   description:
     "Rotación de ruedas en nuestra gomería: cruzamos o pasamos las cubiertas de eje para que el desgaste sea parejo y el juego completo dure más.",
   icon: "rubber",
+  priceNote: "la rotación sola · sin cargo balanceando las 4 o con nuestra calco",
   features: [
     "Rotación según tracción (delantera, trasera o 4x4)",
     "Revisión de desgaste y presión en el mismo turno",
-    "Balanceo si hace falta",
+    "Sin cargo balanceando las 4 ruedas o con nuestra calco",
     "Atención por orden de llegada, sin turno",
   ],
 };
@@ -90,11 +91,11 @@ export const COMBO_SERVICE: Service = {
 };
 
 /** Precios del taller por clave, para completar textos con {clave}. */
-export type PreciosTaller = Partial<Record<"comboAuto" | "comboCamioneta" | "alineadoAuto" | "alineadoCamioneta" | "balanceoAuto" | "balanceoCamioneta", number>>;
+export type PreciosTaller = Partial<Record<"comboAuto" | "comboCamioneta" | "alineadoAuto" | "alineadoCamioneta" | "balanceoAuto" | "balanceoCamioneta" | "rotacionAuto" | "rotacionCamioneta", number>>;
 
 export function preciosTaller(todos: ServicioPrecio[]): PreciosTaller {
   const grupo = (g: string) => splitAutoCamioneta(todos.filter((s) => s.grupo === g));
-  const combo = grupo("combo"), alineado = grupo("alineacion"), balanceo = grupo("balanceo");
+  const combo = grupo("combo"), alineado = grupo("alineacion"), balanceo = grupo("balanceo"), rotacion = grupo("rotacion");
   return {
     comboAuto: combo.auto?.precio,
     comboCamioneta: combo.camioneta?.precio,
@@ -102,6 +103,8 @@ export function preciosTaller(todos: ServicioPrecio[]): PreciosTaller {
     alineadoCamioneta: alineado.camioneta?.precio,
     balanceoAuto: balanceo.auto?.precio,
     balanceoCamioneta: balanceo.camioneta?.precio,
+    rotacionAuto: rotacion.auto?.precio,
+    rotacionCamioneta: rotacion.camioneta?.precio,
   };
 }
 
@@ -135,6 +138,13 @@ export const DATOS_TALLER = {
 
 /** Páginas de servicio fuera del listado y sin precio propio en el POS. */
 export const EXTRA_SERVICES: Service[] = [ROTACION_SERVICE, PINCHADURAS_SERVICE, TUERCAS_SERVICE];
+
+/** Grupo de precios del POS de cada ficha; null = no tiene precio publicado. */
+export function grupoPrecios(id: string): string | null {
+  if (id === COMBO_ID) return "combo";
+  if (id === ROTACION_SERVICE.id) return "rotacion";
+  return EXTRA_SERVICES.some((e) => e.id === id) ? null : id;
+}
 
 export const SERVICIOS_SEO: Record<string, ServicioSeo> = {
   [COMBO_ID]: {
@@ -308,6 +318,11 @@ export const SERVICIOS_SEO: Record<string, ServicioSeo> = {
           "No tiene un intervalo fijo: se balancea al montar neumáticos nuevos y cada vez que aparece vibración. Muchos conductores lo repiten al rotar las ruedas, cada 8.000 a 10.000 km.",
       },
       {
+        question: "¿El balanceado incluye la rotación?",
+        answer:
+          "Si balanceás las cuatro ruedas, la rotación no se cobra: ya están desmontadas, así que se vuelven a colocar en la posición que corresponde.",
+      },
+      {
         question: "¿El balanceado se cobra por rueda?",
         answer:
           "Sí: {balanceoAuto} por rueda en auto y {balanceoCamioneta} en camioneta. Si además alineás, el combo con las cuatro ruedas balanceadas sale {comboAuto} en auto.",
@@ -360,9 +375,9 @@ export const SERVICIOS_SEO: Record<string, ServicioSeo> = {
     ],
   },
   "rotacion-de-ruedas": {
-    title: "Rotación de ruedas",
+    title: "Rotación de ruedas sin cargo con el balanceo",
     metaDescription:
-      "Rotación de ruedas: pasamos las cubiertas de lugar según tu tracción para repartir el desgaste y alargar la vida del juego. Por orden de llegada, sin turno.",
+      "Rotación de ruedas sin cargo si balanceás las cuatro, o con nuestra calco en el auto. Repartí el desgaste y alargá la vida del juego. Sin turno, por orden de llegada.",
     h1: "Rotación de ruedas",
     intro: [
       "Las ruedas de un mismo auto no se gastan igual: en un tracción delantera, las de adelante traccionan, dirigen y frenan, y se desgastan bastante más rápido que las de atrás. Rotar las ruedas reparte ese desgaste y alarga la vida del juego completo.",
@@ -397,9 +412,14 @@ export const SERVICIOS_SEO: Record<string, ServicioSeo> = {
           "No. La rotación reparte el desgaste entre las cubiertas; la alineación corrige los ángulos para que no se desgasten mal. Se complementan.",
       },
       {
-        question: "¿Cuánto sale la rotación de ruedas?",
+        question: "¿La rotación de ruedas es sin cargo?",
         answer:
-          "Consultanos por WhatsApp y te confirmamos el precio según el vehículo. La rotación suele hacerse junto con el balanceo.",
+          "Sí, en dos casos: si balanceás las cuatro ruedas, porque ya están desmontadas, o si tu auto tiene nuestra calco, que te ofrecemos cuando venís al local.",
+      },
+      {
+        question: "¿Cuánto sale la rotación de ruedas sola?",
+        answer:
+          "Sin balanceo y sin la calco, {rotacionAuto} en auto y {rotacionCamioneta} en camioneta.",
       },
     ],
     relacionados: [
