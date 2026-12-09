@@ -112,7 +112,7 @@ export function planesParaGrupo(
   esDiaPromo: boolean
 ): Plan[] {
   if (grupo === MERCADO_PAGO_GRUPO) return mercadoPagoPlanes(basePrice);
-  if (grupo === GOCUOTAS_GRUPO) return [{ id: "goc-3", cuotas: "3 cuotas sin interés", coeficiente: 1 }];
+  if (grupo === GOCUOTAS_GRUPO) return [{ id: "goc-4", cuotas: "4 cuotas sin interés", coeficiente: 1 }];
   return aplicarOverrides(
     grupo,
     [

@@ -108,7 +108,7 @@ export function PaymentMethodsSection({ basePrice }: { basePrice: number }) {
     mastercard: detalleBanco,
     mercadopago: lineasMp.length > 0 ? lineasMp : ["Consultá cuotas disponibles."],
     naranja: lineasNaranja.length > 0 ? lineasNaranja : ["Plan Z con Tarjeta Naranja: 3 cuotas sin interés."],
-    gocuotas: lineasGocuotas.length > 0 ? lineasGocuotas : ["Cuotas con GOcuotas: 3 cuotas sin interés."],
+    gocuotas: lineasGocuotas.length > 0 ? lineasGocuotas : ["Cuotas con GOcuotas: 4 cuotas sin interés."],
   };
 
   const [activo, setActivo] = useState<string | null>(null);
