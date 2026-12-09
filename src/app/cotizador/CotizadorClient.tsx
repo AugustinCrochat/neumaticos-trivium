@@ -217,7 +217,7 @@ export const CotizadorClient = forwardRef<CotizadorHandle, { initialProduct?: Qu
       ...lineas,
       "",
       `Total: ${formatPrice(total)}`,
-      ...(pago?.esEfectivo ? [`Pagando en efectivo (10% de descuento): ${formatPrice(pago.total)}`] : []),
+      ...(pago?.esEfectivo ? [`Pagando en efectivo y haciendo el servicio (10% de descuento): ${formatPrice(pago.total)}`] : []),
       `Sucursal: ${selectedBranch.shortName}`,
     ].join("\n");
     goToWhatsApp(`https://wa.me/${selectedBranch.whatsapp}?text=${encodeURIComponent(mensaje)}`);

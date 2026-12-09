@@ -203,7 +203,7 @@ export function InstallmentCalculator({
                     </p>
                     <p className={`text-xs font-semibold ${sinInt || g === EFECTIVO_GRUPO ? "text-emerald-700" : "text-slate-500"}`}>
                       {g === EFECTIVO_GRUPO
-                        ? "10% de descuento pagando en efectivo en el local"
+                        ? "10% de descuento pagando en efectivo en el local y haciendo el servicio"
                         : sinInt
                           ? `Sin interés · total ${formatPrice(t)}`
                           : `Total ${formatPrice(t)}`}
@@ -276,7 +276,7 @@ export function InstallmentCalculator({
           {(notaPrecio || esEfectivo) && (
             <p className="mt-2 text-xs text-slate-500">
               {notaPrecio}
-              {esEfectivo && " El 10% de descuento aplica solo pagando en efectivo en el local."}
+              {esEfectivo && " El 10% de descuento aplica a toda la compra pagando en efectivo en el local y realizando el servicio (colocación, alineado o balanceo)."}
             </p>
           )}
         </div>
