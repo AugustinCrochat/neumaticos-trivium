@@ -14,7 +14,8 @@ import { FaqSection } from "@/components/seo/FaqSection";
 const share = poolShare("marcas-chinas");
 
 export const metadata: Metadata = {
-  title: "Marcas de neumáticos chinos en Argentina: cuáles son y cómo elegir",
+  // "cubiertas chinas marcas" (215 impresiones/mes, posición 5,9) no tenía la palabra "cubiertas" en el título.
+  title: "Marcas de cubiertas y neumáticos chinos en Argentina: cuál elegir",
   description:
     resumen("Las marcas de neumáticos chinos más buscadas en Argentina (Kpatos, Sailun, Goodride, Westlake, Triangle y más): quién las fabrica, cómo comparar una con otra y precios y stock de hoy, con colocación y válvulas sin cargo."),
   alternates: canonical("/marcas-de-neumaticos-chinos"),

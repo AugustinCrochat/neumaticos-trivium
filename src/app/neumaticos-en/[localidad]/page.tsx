@@ -61,14 +61,15 @@ function tituloLocal(localidad: Localidad): string {
   const sucursal = getBranchForLocalidad(localidad);
   if (sucursal.provisorio) {
     return localidad.esCabecera
-      ? `Neumáticos baratos en ${localidad.name} — outlet de importación directa`
+      ? // "gomería san justo" tiene más impresiones que "neumáticos san justo" (GSC 12/2026).
+        `Neumáticos baratos y gomería en ${localidad.name} — outlet de importación directa`
       : `Neumáticos baratos en ${localidad.name} — precios de outlet, local en ${sucursal.shortName}`;
   }
   // Las páginas comunes (home, catálogo, ofertas…) ya no nombran ninguna ciudad:
   // la búsqueda "neumáticos baratos en Córdoba" es de esta página, la dedicada
   // a la región. El resto de las localidades se diferencian por zona y minutos.
   return localidad.esCabecera
-    ? `Neumáticos baratos en ${localidad.name}: cubiertas con stock hoy y colocación y válvulas sin cargo`
+    ? `Neumáticos baratos en ${localidad.name}: cubiertas con stock hoy` // con el resto pasaba los 100 caracteres y Google lo cortaba
     : `Neumáticos baratos en ${localidad.name} — precios de outlet a ${localidad.minutosHastaSucursal} min`;
 }
 

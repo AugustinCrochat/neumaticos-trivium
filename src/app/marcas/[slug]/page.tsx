@@ -39,7 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `Catálogo de neumáticos ${brand.name}: medidas, precios y disponibilidad. ${brand.description ?? ""} Importación directa con garantía de 1 año.`;
 
   return {
-    title: `Neumáticos ${brand.name} — precios y medidas`,
+    // "Cubiertas <marca>" es como más se busca (GSC 12/2026: "cubiertas zmax" en
+    // posición 3,5 con casi cero clics) y el precio "desde" en el título se destaca.
+    title: desde ? `Cubiertas ${brand.name} desde $${desde.toLocaleString("es-AR")}: precios y medidas` : `Cubiertas ${brand.name}: precios y medidas`,
     description: description.replace(/\s+/g, " ").slice(0, 300),
     alternates: canonical(`/marcas/${brand.id}`),
     openGraph: {

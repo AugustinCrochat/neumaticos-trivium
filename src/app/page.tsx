@@ -30,7 +30,9 @@ export const metadata: Metadata = {
     // redundante como sí lo era con "neumáticos y cubiertas" (que son el
     // mismo sustantivo repetido). "Cubiertas" va en la descripción, por
     // separado, para no competir con esta misma frase por el mismo término.
-    absolute: "Neumáticos baratos de importación directa — Cubiertas al mejor precio",
+    // La marca va al final: "trivium neumáticos" tenía 627 impresiones/mes en
+    // posición 1,9 y CTR de 5,9 % (GSC 12/2026), con un título sin la marca.
+    absolute: "Neumáticos baratos de importación directa | Neumáticos Trivium",
   },
   description:
     "Neumáticos y cubiertas de importación directa al mejor precio, con stock real. Gomería propia en Córdoba y Buenos Aires: alineación, balanceo y colocación y válvulas sin cargo.",
