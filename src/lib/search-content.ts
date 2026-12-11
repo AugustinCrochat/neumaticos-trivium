@@ -1,6 +1,7 @@
 import { matchScore } from "./fuzzy-search";
 import { BLOG_POSTS, BRANDS, SERVICES } from "./data";
 import { TOOLS, toolPath } from "./tools";
+import { POPULAR_VEHICLES, vehicleSlug } from "./vehicles";
 
 export type ContentResult = {
   title: string;
@@ -42,11 +43,65 @@ const ALL: (ContentResult & { searchable: string })[] = [
   ...BLOG_POSTS.map((p) => ({ title: p.title, description: p.excerpt, href: `/blog/${p.slug}`, kind: "Nota", searchable: `${p.title} ${p.excerpt} ${p.category}` })),
 ];
 
-/** Notas, herramientas, marcas, servicios y páginas que matchean; siempre después de los productos. */
+// Fichas de auto (/vehiculos/<slug>). Mucha gente busca por el auto ("cubiertas
+// para gol trend", "qué cubiertas lleva el 207 compact") y antes eso daba
+// "sin resultados" aunque la ficha existía.
+const VEHICULOS = POPULAR_VEHICLES.map((v) => {
+  const medidas = [...new Set(v.sizes.map((s) => `${s.w}/${s.p} R${s.r}`))];
+  const lista =
+    medidas.length > 3
+      ? `${medidas.slice(0, 3).join(", ")} y otras`
+      : medidas.length > 1
+        ? `${medidas.slice(0, -1).join(", ")} y ${medidas[medidas.length - 1]}`
+        : medidas[0];
+  return {
+    title: `Neumáticos para ${v.brand} ${v.model}`,
+    description: `${medidas.length > 1 ? "Medidas según la versión" : "Medida"}: ${lista}. Precio y stock de cada una.`,
+    href: `/vehiculos/${vehicleSlug(v.brand, v.model)}`,
+    kind: "Auto",
+    nombre: `${v.brand} ${v.model}`,
+    // Versiones y generaciones ("XEi", "Trend", "G7"), para "corolla xei".
+    versiones: [...new Set(v.sizes.flatMap((s) => [s.version ?? "", s.generation ?? ""]))].join(" "),
+  };
+});
+
+// Palabras que acompañan al auto en la búsqueda pero no lo identifican: se sacan
+// antes de comparar con marca y modelo, así "neumaticos" solo no trae 400 autos.
+const RELLENO = new Set(
+  "neumatico neumaticos cubierta cubiertas goma gomas llanta llantas rueda ruedas para de del el la los las que cual cuales lleva usa medida medidas rodado auto mi precio precios"
+    .split(" "),
+);
+const sinRelleno = (q: string) =>
+  q
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t && !RELLENO.has(t))
+    .join(" ");
+
+/** Autos cuyo nombre (marca + modelo, o si no la versión) tiene todas las palabras útiles de la búsqueda. */
+function searchVehiculos(query: string, limit: number): ContentResult[] {
+  const q = sinRelleno(query);
+  if (q.length < 2) return [];
+  const porNombre = VEHICULOS.map((v) => ({ v, score: matchScore(q, v.nombre) })).filter((x) => x.score > 0);
+  // Si marca + modelo ya pegan ("gol trend"), no se suman los que solo pegan por
+  // una versión (el Golf "Trendline"); si no ("corolla xei"), se buscan en las versiones.
+  const candidatos = porNombre.length > 0 ? porNombre : VEHICULOS.map((v) => ({ v, score: matchScore(q, `${v.nombre} ${v.versiones}`) })).filter((x) => x.score > 0);
+  // A igual puntaje va primero el nombre más corto: "corolla xei" es el Corolla, no el Corolla Cross.
+  return candidatos
+    .sort((a, b) => b.score - a.score || a.v.nombre.length - b.v.nombre.length)
+    .slice(0, limit)
+    .map(({ v: { title, description, href, kind } }) => ({ title, description, href, kind }));
+}
+
+/** Autos, notas, herramientas, marcas, servicios y páginas que matchean; siempre después de los productos. */
 export function searchContent(query: string, limit: number): ContentResult[] {
-  return ALL.map((c) => ({ c, score: matchScore(query, c.searchable) + (matchScore(query, c.title) > 0 ? 2 : 0) }))
+  const autos = searchVehiculos(query, Math.min(6, limit));
+  const resto = ALL.map((c) => ({ c, score: matchScore(query, c.searchable) + (matchScore(query, c.title) > 0 ? 2 : 0) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
+    .slice(0, limit - autos.length)
     .map(({ c: { title, description, href, kind } }) => ({ title, description, href, kind }));
+  return [...autos, ...resto];
 }
