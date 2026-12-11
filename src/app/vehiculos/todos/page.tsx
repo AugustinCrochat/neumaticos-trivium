@@ -9,7 +9,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { canonical, breadcrumbJsonLd, itemListJsonLd, faqJsonLd, resumen } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: `Medida de neumáticos de ${POPULAR_VEHICLES.length} autos y camionetas, por modelo`,
+  // "tabla de medidas de cubiertas para autos" y "medidas de neumáticos" (GSC 12/2026,
+  // posición 8 a 12) son justo lo que es esta página: una tabla auto por auto.
+  title: `Tabla de medidas de cubiertas por auto: ${POPULAR_VEHICLES.length} modelos`,
   description:
     resumen("¿Qué medida de neumático lleva tu auto? Listado por marca de autos, pickups y utilitarios que circulan en Argentina, con la medida original de cada modelo y stock real en nuestros locales."),
   alternates: canonical("/vehiculos/todos"),
@@ -62,7 +64,7 @@ export default function TodosLosVehiculosPage() {
       />
       <div className="bg-black px-4 py-16">
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="mb-4 text-4xl font-black text-white md:text-5xl">Medida de neumáticos de todos los autos</h1>
+          <h1 className="mb-4 text-4xl font-black text-white md:text-5xl">Tabla de medidas de neumáticos de todos los autos</h1>
           <p className="mx-auto max-w-2xl text-lg text-slate-300">
             {POPULAR_VEHICLES.length} modelos de {marcas.length} marcas con la medida de neumático original. Tocá el tuyo para ver las versiones, el stock y el precio.
           </p>
