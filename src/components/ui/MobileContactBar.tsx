@@ -84,7 +84,7 @@ export function MobileContactBar() {
             </svg>
             Elegí tu sucursal
           </button>
-          <BotonBuscar className="pointer-events-auto mb-1.5 flex w-14 shrink-0 items-center justify-center rounded-lg border-2 border-white bg-black text-white active:bg-zinc-800" />
+          <BotonBuscar className="pointer-events-auto mb-1.5 flex w-12 min-[400px]:w-14 shrink-0 items-center justify-center rounded-lg border-2 border-white bg-black text-white active:bg-zinc-800" />
         </nav>
       </>
     );
@@ -103,7 +103,7 @@ export function MobileContactBar() {
       : estado.isOpen && estado.open && estado.close
         ? `Abierto hoy de ${hora(estado.open)}h a ${hora(estado.close)}h`
         : `${estado.label}, ${detalle.charAt(0).toLowerCase()}${detalle.slice(1)}`;
-  const lateral = "pointer-events-auto flex w-14 shrink-0 items-center justify-center rounded-lg bg-[#ff1e00] text-white border-2 border-white active:bg-[#d91a00]";
+  const lateral = "pointer-events-auto flex w-12 min-[400px]:w-14 shrink-0 items-center justify-center rounded-lg bg-[#ff1e00] text-white border-2 border-white active:bg-[#d91a00]";
 
   return (
     <>
@@ -132,7 +132,7 @@ export function MobileContactBar() {
             <DirectionsIcon className="h-6 w-6" />
           </a>
         )}
-        <BotonBuscar className="pointer-events-auto flex w-14 shrink-0 items-center justify-center rounded-lg border-2 border-white bg-black text-white active:bg-zinc-800" />
+        <BotonBuscar className="pointer-events-auto flex w-12 min-[400px]:w-14 shrink-0 items-center justify-center rounded-lg border-2 border-white bg-black text-white active:bg-zinc-800" />
         <a href={tel} aria-label="Llamar" className={lateral}>
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />

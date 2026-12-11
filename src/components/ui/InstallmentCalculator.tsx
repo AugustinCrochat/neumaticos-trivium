@@ -255,7 +255,7 @@ export function InstallmentCalculator({
               {grupoActual ? nombreMedio : "Precio de lista"}
             </span>
           </div>
-          <p className="mt-1 text-5xl font-black leading-none tracking-tight text-slate-900">{formatPrice(total)}</p>
+          <p className="mt-1 text-4xl font-black leading-none tracking-tight text-slate-900 min-[400px]:text-5xl">{formatPrice(total)}</p>
           {resumen && <p className="mt-1.5 text-sm font-bold text-slate-600">{resumen}</p>}
           <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm font-semibold text-slate-700">
             {grupoActual && planActual ? (

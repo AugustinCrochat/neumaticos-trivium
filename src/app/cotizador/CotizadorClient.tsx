@@ -413,13 +413,14 @@ export const CotizadorClient = forwardRef<CotizadorHandle, { initialProduct?: Qu
                   onClick={() => setIncludeCombo(true)}
                   className="flex items-stretch bg-white text-left transition-colors hover:bg-slate-50"
                 >
-                  <span className="flex shrink-0 items-center justify-center self-stretch bg-white pl-4 pr-2">
-                    <AlineacionBalanceoIcon size={36} />
+                  <span className="hidden shrink-0 items-center justify-center self-stretch bg-white pl-3 pr-1.5 min-[400px]:flex">
+                    {/* En pantallas angostas (360 px) el ícono no deja lugar al texto y "+ 4 balanceados" se cortaba. */}
+                    <AlineacionBalanceoIcon size={30} />
                   </span>
-                  <span className="flex min-w-0 flex-1 flex-col items-start justify-center gap-2 py-3 pl-2 pr-3">
+                  <span className="flex min-w-0 flex-1 flex-col items-start justify-center gap-2 py-3 pl-3 pr-3 min-[400px]:pl-2">
                     <span className="min-h-[2.5em] text-sm font-black leading-tight text-navy-900">
                       {selectedBranch.id === "arguello" ? "Alineado" : "Alineación"}
-                      <br /><span className="whitespace-nowrap">+ 4 {selectedBranch.id === "arguello" ? "balanceado" : "balanceo"}</span>
+                      <br /><span className="whitespace-nowrap text-[13px] min-[400px]:text-sm">+ 4 {selectedBranch.id === "arguello" ? "balanceados" : "balanceos"}</span>
                     </span>
                     <span className="flex w-full flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
                       <span className="text-sm font-black leading-none text-orange-700">{formatPrice(combo!.precio)}</span>

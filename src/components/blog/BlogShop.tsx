@@ -7,6 +7,8 @@ import { PrecioTag } from "@/components/ui/PrecioTag";
 import { getProductosDesdePOS, getServiciosPrecios } from "@/lib/pos-api";
 import { money, precioDesde } from "@/lib/precios-hoy";
 import { preciosTaller } from "@/lib/servicios-seo";
+import { WhatsAppSucursal } from "@/components/ui/SucursalBits";
+import { BLOG_POSTS } from "@/lib/data";
 
 /**
  * Atajos de compra para quien llegó por una duda puntual: la sección más
@@ -55,6 +57,18 @@ export async function BlogShopLinks({ slug }: { slug: string }) {
           );
         })}
       </ul>
+      {/* Los atajos llevan al catálogo, pero quien leyó una nota de marca suele
+          tener una duda puntual: un contacto directo, con la nota en el mensaje
+          (GA4 12/2026: las notas de marca daban cero contactos). */}
+      <p className="mt-3 text-sm font-semibold text-white/80">
+        ¿No sabés cuál te conviene?{" "}
+        <WhatsAppSucursal
+          texto={`Hola, leí la nota "${BLOG_POSTS.find((p) => p.slug === slug)?.title ?? "del blog"}" y quiero consultar qué cubierta me conviene.`}
+          className="font-black !text-[#25D366] underline decoration-2 underline-offset-4"
+        >
+          Preguntanos por WhatsApp
+        </WhatsAppSucursal>
+      </p>
     </nav>
   );
 }

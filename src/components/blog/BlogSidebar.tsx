@@ -38,7 +38,7 @@ export async function BlogSidebar({ title, deTaller, slug }: { title: string; de
       <p className="mt-1 text-sm text-slate-400">Con colocación y válvulas sin cargo.</p>
       <ul className="mt-4 divide-y divide-white/10">
         {todas.map((f) => (
-          <li key={f.href}>
+          <li key={`${f.href}-${f.label}`}>{/* auto y camioneta apuntan a la misma ficha del combo */}
             <Link href={f.href} className="group flex items-center justify-between gap-3 py-2.5 !text-white !no-underline">
               <span className="text-sm font-black group-hover:underline">{f.label}</span>
               <PrecioTag size="sm">{money(f.precio)}</PrecioTag>
