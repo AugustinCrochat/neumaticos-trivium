@@ -13,6 +13,9 @@ const SizeOrVehicleSearch = dynamic(
 
 const MINIATURAS = 4;
 
+/** En celular el buscador se abre desde la lupa de la barra de contacto (MobileContactBar). */
+export const EVENTO_ABRIR_BUSCADOR = "trivium:abrir-buscador";
+
 export function FloatingSearchWidget() {
   const [isOpen, setIsOpen] = useState(false);
   // Arranca con el texto a la vista y a los pocos segundos queda sólo la lupa.
@@ -58,6 +61,12 @@ export function FloatingSearchWidget() {
   }, [isOpen]);
 
   useEffect(() => {
+    const abrir = () => setIsOpen(true);
+    window.addEventListener(EVENTO_ABRIR_BUSCADOR, abrir);
+    return () => window.removeEventListener(EVENTO_ABRIR_BUSCADOR, abrir);
+  }, []);
+
+  useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
@@ -70,7 +79,8 @@ export function FloatingSearchWidget() {
 
   return (
     <>
-      {/* Botón flotante para acceso directo */}
+      {/* Botón flotante, solo desde tablet: en celular tapaba precios y texto
+          encima de la barra de contacto, que ahora trae su propia lupa. */}
       <button
         type="button"
         onClick={() => setIsOpen(true)}
@@ -79,7 +89,7 @@ export function FloatingSearchWidget() {
         onFocus={() => setHover(true)}
         onBlur={() => setHover(false)}
         aria-label="Abrir buscador de neumáticos"
-        className="fixed bottom-16 right-4 z-40 sm:bottom-6 sm:right-6 group flex h-14 items-center justify-center border-2 border-white bg-orange-500 hover:bg-orange-600 text-white font-black px-3 rounded-lg hover:-translate-y-0.5 active:translate-y-0.5 transition-all duration-200 cursor-pointer"
+        className="fixed bottom-6 right-6 z-40 group hidden sm:flex h-14 items-center justify-center border-2 border-white bg-orange-500 hover:bg-orange-600 text-white font-black px-3 rounded-lg hover:-translate-y-0.5 active:translate-y-0.5 transition-all duration-200 cursor-pointer"
       >
         <div className="relative flex h-7 w-7 items-center justify-center">
           <svg

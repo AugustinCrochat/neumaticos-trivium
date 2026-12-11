@@ -7,6 +7,18 @@ import { goToWhatsApp } from "@/lib/gtag";
 import { MENSAJE_GENERICO, mensajeAvisameApertura, mensajeSegunPagina, waHref } from "@/lib/whatsapp";
 import { getBranchStatus, type BranchStatus } from "@/lib/branch-status";
 import { DirectionsIcon } from "@/components/ui/DirectionsIcon";
+import { EVENTO_ABRIR_BUSCADOR } from "@/components/ui/FloatingSearchWidget";
+
+/** Lupa de la barra: abre el buscador (antes era un botón flotante que tapaba la página). */
+function BotonBuscar({ className }: { className: string }) {
+  return (
+    <button type="button" aria-label="Buscar neumáticos" onClick={() => window.dispatchEvent(new Event(EVENTO_ABRIR_BUSCADOR))} className={className}>
+      <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+      </svg>
+    </button>
+  );
+}
 
 /**
  * Barra fija de contacto en celular. Un solo color de marca (rojo Trivium) sobre
@@ -27,7 +39,7 @@ import { DirectionsIcon } from "@/components/ui/DirectionsIcon";
 
 /** Texto del botón de WhatsApp según la página. */
 function accionSegunRuta(ruta: string): string {
-  if (ruta.startsWith("/productos/")) return "Consultar este modelo";
+  if (ruta.startsWith("/productos/")) return "Consultar modelo"; // "este modelo" ya no entra con la lupa en la barra
   if (ruta.startsWith("/servicios")) return "Cotizar mi servicio";
   if (ruta.startsWith("/neumaticos/") || ruta.startsWith("/buscar") || ruta.startsWith("/catalogo")) return "Consultar precio";
   if (ruta.startsWith("/ofertas")) return "Consultar oferta";
@@ -60,11 +72,11 @@ export function MobileContactBar() {
     return (
       <>
         <div aria-hidden className="h-14 sm:hidden" />
-        <nav aria-label="Contacto rápido" className={`${caja} flex pb-[env(safe-area-inset-bottom)]`}>
+        <nav aria-label="Contacto rápido" className={`${caja} flex gap-2 px-2 pb-[env(safe-area-inset-bottom)]`}>
           <button
             type="button"
             onClick={openModal}
-            className="pointer-events-auto mx-2 mb-1.5 flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#ff1e00] py-3 border-2 border-white text-sm font-black uppercase tracking-wide text-white"
+            className="pointer-events-auto mb-1.5 flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#ff1e00] py-3 border-2 border-white text-sm font-black uppercase tracking-wide text-white"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
@@ -72,6 +84,7 @@ export function MobileContactBar() {
             </svg>
             Elegí tu sucursal
           </button>
+          <BotonBuscar className="pointer-events-auto mb-1.5 flex w-14 shrink-0 items-center justify-center rounded-lg border-2 border-white bg-black text-white active:bg-zinc-800" />
         </nav>
       </>
     );
@@ -119,6 +132,7 @@ export function MobileContactBar() {
             <DirectionsIcon className="h-6 w-6" />
           </a>
         )}
+        <BotonBuscar className="pointer-events-auto flex w-14 shrink-0 items-center justify-center rounded-lg border-2 border-white bg-black text-white active:bg-zinc-800" />
         <a href={tel} aria-label="Llamar" className={lateral}>
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />

@@ -251,7 +251,7 @@ export function InstallmentCalculator({
         <div className="bg-slate-100 px-4 pb-4 pt-3.5">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-black text-slate-700">{resumen ? "Total a pagar por todo" : "Total a pagar"}</p>
-            <span className="max-w-[55%] truncate rounded-full bg-white px-3 py-1 text-xs font-black text-slate-700 ring-1 ring-slate-200">
+            <span className="max-w-[55%] shrink-0 rounded-full bg-white px-3 py-1 text-center text-xs font-black leading-tight text-slate-700 ring-1 ring-slate-200">
               {grupoActual ? nombreMedio : "Precio de lista"}
             </span>
           </div>

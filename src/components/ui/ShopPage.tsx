@@ -17,7 +17,7 @@ import { useVehicle } from "@/contexts/vehicle-context";
 import { useLiveStockMap } from "@/contexts/live-stock-context";
 import { getCompatibleAccessory } from "@/lib/tuercas-vehiculos";
 import { goToWhatsApp } from "@/lib/gtag";
-import { SPEED_RATING_KMH } from "@/lib/tire-sizes";
+import { SPEED_RATING_KMH, MEDIDAS_PRIORITARIAS, formatSize, sizeSlug } from "@/lib/tire-sizes";
 import type { Accessory, TireProduct, TireSize, VehicleType } from "@/lib/types";
 
 // Removed PRICE_RANGES in favor of a slider
@@ -815,8 +815,17 @@ export function ShopPage({
 
             {/* ── Buscar mode — no medida entered ── */}
             {!parsed && !showCatalogTitle && live === null && (
-              <div className="flex flex-col items-center justify-center py-24 text-center">
-                <p className="text-slate-400 text-lg font-medium">Ingresá una medida para buscar.</p>
+              <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
+                <p className="text-lg font-bold text-navy-900">Elegí tu medida arriba, o tocá una de las más pedidas:</p>
+                <ul className="flex max-w-xl flex-wrap justify-center gap-2">
+                  {MEDIDAS_PRIORITARIAS.slice(0, 12).map((m) => (
+                    <li key={sizeSlug(m)}>
+                      <Link href={`/neumaticos/${sizeSlug(m)}`} className="inline-block rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-bold text-slate-700 hover:border-orange-400 hover:text-orange-600">
+                        {formatSize(m)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 
