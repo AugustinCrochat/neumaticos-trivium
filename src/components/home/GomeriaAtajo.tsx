@@ -16,6 +16,9 @@ export function GomeriaAtajo() {
       <span className="mt-1 block text-sm text-slate-600">
         {b.apertura ? `${b.shortName} abre ${b.apertura}.` : `Por orden de llegada, en ${b.shortName}.`}
       </span>
+      <span className="mt-auto flex justify-end pt-3 text-sm font-bold text-orange-500 group-hover:underline">
+        Ver <span aria-hidden="true">›</span>
+      </span>
     </>
   );
 }

@@ -16,7 +16,6 @@ import { FloatingSearchWidget } from "@/components/ui/FloatingSearchWidget";
 import { FloatingWhatsAppButton } from "@/components/ui/FloatingWhatsAppButton";
 import { SalidaPagina } from "@/components/ui/SalidaPagina";
 import { MobileContactBar } from "@/components/ui/MobileContactBar";
-import { GoogleReviewsBadge } from "@/components/ui/GoogleReviewsBadge";
 import { GoogleAdsTag } from "@/components/ui/GoogleAdsTag";
 import { OrigenVisita } from "@/components/ui/OrigenVisita";
 import { getAllVehicleOptions } from "@/lib/vehicles";
@@ -150,7 +149,6 @@ export default function RootLayout({
                 <FloatingSearchWidget />
                 <FloatingWhatsAppButton />
                 <SalidaPagina />
-                <GoogleReviewsBadge />
                 <main className="flex-1">{children}</main>
                 <Footer />
                 <MobileContactBar />

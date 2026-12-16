@@ -34,6 +34,15 @@ export function PopularSizesSection({ productos }: { productos: TireProduct[] })
       .filter((m) => m.rim === rim)
       .sort((a, b) => a.width - b.width || a.profile - b.profile);
 
+  const minimo = (filtro: (p: TireProduct) => boolean) => {
+    const precios = productos.filter((p) => p.enStock !== false && filtro(p)).map((p) => p.price);
+    return precios.length ? Math.min(...precios) : null;
+  };
+  const desdeTarjeta: Record<string, number | null> = {
+    "/neumaticos-baratos": minimo((p) => !p.isCarga),
+    "/neumaticos/at": minimo((p) => !!p.isAT),
+    "/neumaticos/carga": minimo((p) => !!p.isCarga),
+  };
   return (
     <section className="bg-slate-50 py-16">
       <div className="mx-auto max-w-7xl xl:max-w-[112.5rem] xl:px-8 2xl:px-10 px-4">
@@ -101,15 +110,23 @@ export function PopularSizesSection({ productos }: { productos: TireProduct[] })
             <Link
               key={href}
               href={href}
-              className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-navy-400 hover:shadow-md"
+              className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-navy-400 hover:shadow-md"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <span className="block overflow-hidden"><img src={foto} alt={alt} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-105" /></span>
-              <div className="p-4">
+              <div className="flex flex-1 flex-col p-4">
                 {titulo ? (
                   <>
                     <span className="block font-black text-navy-900">{titulo}</span>
                     <span className="mt-1 block text-sm text-slate-600">{detalle}</span>
+                    <span className="mt-auto flex items-center justify-between gap-2 pt-3">
+                      {desdeTarjeta[href] ? (
+                        <span className="font-display bg-precio-400 px-1.5 text-base font-extrabold italic leading-6 text-black">
+                          desde {money(desdeTarjeta[href]!)}
+                        </span>
+                      ) : <span />}
+                      <span className="text-sm font-bold text-orange-500 group-hover:underline">Ver <span aria-hidden="true">›</span></span>
+                    </span>
                   </>
                 ) : (
                   <GomeriaAtajo />
