@@ -23,7 +23,7 @@ import { DirectionsButton } from "./DirectionsButton";
 import { ServiciosSucursal } from "./ServiciosSucursal";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { DirectionsIcon } from "@/components/ui/DirectionsIcon";
-import { poolShare } from "@/lib/share-image";
+import { poolShare, siteShare } from "@/lib/share-image";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -55,6 +55,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? `${SITE_NAME} ${branch.shortName} abre ${branch.apertura} en ${branch.address}, ${branch.city}: neumáticos baratos con stock propio, ${serviciosTaller(branch).toLowerCase()} y gomería. Mirá precios y medidas en la web.`
     : `Gomería en ${branch.address}, ${branch.city}: ${precios.length ? precios.join(" y ") + ". " : ""}${serviciosTaller(branch)} con taller propio, ${branch.hours}. Sin turno y colocación y válvulas sin cargo comprando las cubiertas.`;
 
+  // Miniatura al compartir: la fachada de esa sucursal (si no hubiera, una del pool).
+  const share = siteShare(`/images/branches/${branch.id}-fachada.webp`) ?? poolShare(branch.id);
+
   return {
     title,
     description,
@@ -66,9 +69,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${SITE_URL}/sucursales/${branch.id}`,
       siteName: SITE_NAME,
       locale: "es_AR",
-      ...poolShare(branch.id).openGraph,
+      ...share.openGraph,
     },
-    twitter: poolShare(branch.id).twitter,
+    twitter: share.twitter,
   };
 }
 
