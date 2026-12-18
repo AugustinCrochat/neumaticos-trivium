@@ -8,13 +8,16 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqSection } from "@/components/seo/FaqSection";
 import { localidadesDeSucursal } from "@/lib/localidades";
 import { formatPrecio } from "@/lib/servicios";
-import { poolShare } from "@/lib/share-image";
+import { siteShare } from "@/lib/share-image";
 import { datosSucursal } from "./[id]/datos";
 import { ListaSucursales, type SucursalItem } from "./ListaSucursales";
 import { LazyBranchesMap } from "./LazyBranchesMap";
 
 const abiertas = BRANCHES.filter((b) => !b.apertura);
 const porAbrir = BRANCHES.filter((b) => b.apertura);
+
+// La miniatura es la fachada de Argüello (con el cartel), no una foto del pool al azar.
+const share = siteShare("/images/branches/arguello-fachada.webp")!;
 
 export const metadata: Metadata = (() => {
   const title = "Sucursales: gomería y neumáticos en Córdoba y Buenos Aires";
@@ -35,9 +38,9 @@ export const metadata: Metadata = (() => {
       url: `${SITE_URL}/sucursales`,
       siteName: SITE_NAME,
       locale: "es_AR",
-      ...poolShare("sucursales").openGraph,
+      ...share.openGraph,
     },
-    twitter: poolShare("sucursales").twitter,
+    twitter: share.twitter,
   };
 })();
 
