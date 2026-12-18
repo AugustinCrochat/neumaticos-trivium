@@ -56,7 +56,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `Gomería en ${branch.address}, ${branch.city}: ${precios.length ? precios.join(" y ") + ". " : ""}${serviciosTaller(branch)} con taller propio, ${branch.hours}. Sin turno y colocación y válvulas sin cargo comprando las cubiertas.`;
 
   // Miniatura al compartir: la fachada de esa sucursal (si no hubiera, una del pool).
-  const share = siteShare(`/images/branches/${branch.id}-fachada.webp`) ?? poolShare(branch.id);
+  // Solo las fotos que ya están en el repo: las demás fachadas siguen sin commitear.
+  const FACHADAS_EN_REPO = new Set(["arguello"]);
+  const share = (FACHADAS_EN_REPO.has(branch.id) ? siteShare(`/images/branches/${branch.id}-fachada.webp`) : null) ?? poolShare(branch.id);
 
   return {
     title,
