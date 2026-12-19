@@ -477,16 +477,16 @@ export const LOCALIDADES: Localidad[] = [
     slug: "villa-madero",
     name: "Villa Madero",
     province: "Buenos Aires",
-    branchId: "san-justo",
+    branchId: "lomas-del-mirador",
     parent: "la-matanza",
     minutosHastaSucursal: 10,
     comoLlegar:
-      "Villa Madero queda al noreste de San Justo, dentro de La Matanza: son unos diez minutos en auto, con el tránsito normal de la zona. Google Maps calcula el recorrido exacto desde tu domicilio.",
+      "Villa Madero está entre la General Paz y la Autopista Riccheri: desde ahí el local de Av. General Enrique Mosconi 248, en Lomas del Mirador, queda a unos diez minutos aproximadamente, subiendo por la General Paz o por Av. Crovara. Google Maps calcula el recorrido exacto desde tu domicilio.",
     intro:
-      "Villa Madero es un barrio comercial y residencial de La Matanza, muy cerca de San Justo. Quien vive acá tiene el local de Trivium a pocos minutos.",
+      "Villa Madero es una localidad de La Matanza pegada a la Ciudad, cruzada por la General Paz, la Riccheri y el Belgrano Sur. Quien vive acá tiene el local de Trivium en Lomas del Mirador a pocos minutos.",
     porQue:
-      "Al estar a pocos minutos, el trámite es simple: ves el precio publicado en la web, lo comparás y, si te conviene, pasás por el local. Mirá tu medida, comparala con lo que te cotizaron en otro lado y, si te conviene, pasás.",
-    incluye: ["Villa Madero centro", "La Tablada"],
+      "Al estar a pocos minutos, el trámite es simple: ves el precio publicado en la web, lo comparás con lo que te cotizaron en otro lado y, si te conviene, pasás por el local a colocarlos.",
+    incluye: ["Villa Madero centro", "Marinos del Fournier"]
   },
   {
     slug: "moron",
@@ -725,6 +725,173 @@ export const LOCALIDADES: Localidad[] = [
       "Floresta es un barrio del oeste de la Ciudad, con mucho auto de uso diario y a pocos minutos del límite con La Matanza. Lomas del Mirador queda del otro lado de la avenida.",
     porQue:
       "Con alquileres de Capital, las cubiertas en la zona suelen salir más caras. Mirá tu medida en la web antes de moverte: es la manera más simple de saber si te conviene cruzar.",
+  },
+  {
+    slug: "villa-insuperable",
+    name: "Villa Insuperable",
+    province: "Buenos Aires",
+    branchId: "lomas-del-mirador",
+    parent: "la-matanza",
+    minutosHastaSucursal: 5,
+    comoLlegar:
+      "Villa Insuperable queda al lado de Lomas del Mirador: el local de Av. General Enrique Mosconi 248 está a unos cinco a diez minutos en auto, según el tránsito. Google Maps te marca el recorrido desde tu cuadra.",
+    intro:
+      "Villa Insuperable es un barrio de La Tablada, en La Matanza, que nació alrededor del viejo matadero y todavía conserva muchas casas chorizo. Es el barrio que más cerca tiene el local nuevo de Trivium: prácticamente a la vuelta.",
+    porQue:
+      "Teniendo el local tan cerca, no hace falta pedir presupuesto en tres gomerías: el precio de tu medida está publicado en la web, con la colocación y el cambio de válvulas sin cargo. Lo mirás, lo comparás y pasás cuando te quede cómodo.",
+  },
+  {
+    slug: "la-tablada",
+    name: "La Tablada",
+    province: "Buenos Aires",
+    branchId: "lomas-del-mirador",
+    parent: "la-matanza",
+    minutosHastaSucursal: 10,
+    comoLlegar:
+      "La Tablada limita con Lomas del Mirador por Av. Olleros y Av. San Martín, así que el local de Av. Mosconi queda a unos diez minutos aproximadamente desde casi cualquier punto de la localidad. Google Maps elige el camino según el tránsito.",
+    intro:
+      "La Tablada es una de las localidades más grandes de La Matanza, entre la General Paz y el Camino de Cintura, con una historia ligada al Mercado de Hacienda y a los frigoríficos. Hoy es una zona de mucho comercio y mucho auto de uso diario, pegada a Lomas del Mirador.",
+    porQue:
+      "Con tantos autos que se usan todos los días para trabajar, el gasto en cubiertas pesa. Comparar el precio de un outlet de importación directa con el de la gomería del barrio lleva un minuto: tu medida está en la web, con precio, antes de salir de casa.",
+    incluye: ["La Tablada centro", "Villa Ansaldi"],
+  },
+  {
+    slug: "tapiales",
+    name: "Tapiales",
+    province: "Buenos Aires",
+    branchId: "lomas-del-mirador",
+    parent: "la-matanza",
+    minutosHastaSucursal: 15,
+    comoLlegar:
+      "Desde Tapiales se sube hacia Lomas del Mirador por Boulogne Sur Mer o por la General Paz: son unos quince minutos aproximadamente hasta Av. Mosconi 248, según el tránsito. Google Maps te marca el recorrido más rápido.",
+    intro:
+      "Tapiales es una localidad de La Matanza que creció alrededor del ferrocarril, con la estación del Belgrano Sur y, a pocas cuadras, el Mercado Central. Mucho de lo que se mueve en la zona son utilitarios y camionetas de reparto.",
+    porQue:
+      "Si trabajás con un utilitario o una camioneta, las cubiertas se gastan rápido y conviene tener a mano medidas de carga (C) a buen precio. En la web ves cuáles tenemos en stock y cuánto salen, y en el local de Lomas del Mirador te las colocamos en el momento.",
+    incluye: ["Barrio Autopista", "Mercado Central"],
+  },
+  {
+    slug: "villa-celina",
+    name: "Villa Celina",
+    province: "Buenos Aires",
+    branchId: "lomas-del-mirador",
+    parent: "la-matanza",
+    minutosHastaSucursal: 15,
+    comoLlegar:
+      "Villa Celina está entre la General Paz y la Autopista Riccheri: tomando la General Paz hacia el norte se llega al local de Lomas del Mirador en unos quince minutos aproximadamente, según el tránsito. Google Maps calcula el camino exacto.",
+    intro:
+      "Villa Celina (Ciudad Celina) es una localidad de La Matanza pegada a la Ciudad, con una comunidad boliviana muy grande y mucho movimiento comercial. Se separó de Villa Madero en 2013 y queda a un tramo corto de General Paz de nuestro local.",
+    porQue:
+      "Mucha gente de la zona trabaja con su vehículo y necesita resolver las cubiertas rápido y sin turno. En Trivium atendemos por orden de llegada, con el precio publicado en la web: llegás sabiendo cuánto vas a pagar.",
+  },
+  {
+    slug: "villa-real",
+    name: "Villa Real",
+    province: "Ciudad Autónoma de Buenos Aires",
+    branchId: "lomas-del-mirador",
+    parent: "capital-federal",
+    minutosHastaSucursal: 10,
+    comoLlegar:
+      "Villa Real termina en la General Paz: bajando por la avenida hacia el sur se llega al local de Lomas del Mirador en unos diez minutos aproximadamente, según el tránsito. Google Maps te marca el recorrido desde tu casa.",
+    intro:
+      "Villa Real es uno de los barrios más chicos de la Ciudad, de casas bajas, con el comercio sobre Lope de Vega y Francisco Beiró. Está en el borde oeste de Capital, así que nuestro local de Lomas del Mirador le queda más cerca que muchas gomerías porteñas.",
+    porQue:
+      "Desde un barrio tan pegado a la General Paz, cruzar a Lomas del Mirador lleva lo mismo que ir a una gomería de Capital, y el neumático es de importación directa. Mirá el precio de tu medida en la web y compará antes de ir.",
+  },
+  {
+    slug: "monte-castro",
+    name: "Monte Castro",
+    province: "Ciudad Autónoma de Buenos Aires",
+    branchId: "lomas-del-mirador",
+    parent: "capital-federal",
+    minutosHastaSucursal: 15,
+    comoLlegar:
+      "Desde Monte Castro se sale hacia la General Paz por Álvarez Jonte o Lope de Vega y se baja hasta Lomas del Mirador: son unos quince minutos aproximadamente, según el tránsito. Google Maps elige el camino más rápido a esa hora.",
+    intro:
+      "Monte Castro es un barrio de la Comuna 10, entre Villa Devoto, Floresta y Versalles, con un centro comercial a cielo abierto sobre Av. Álvarez Jonte. Para quien vive acá, el local de Trivium queda apenas cruzando la General Paz.",
+    porQue:
+      "En el oeste de Capital las gomerías cotizan muy parecido entre sí. Un outlet de importación directa es la referencia para saber si te están cobrando de más: el precio de tu medida está en la web, con colocación y válvulas sin cargo.",
+  },
+  {
+    slug: "velez-sarsfield",
+    name: "Vélez Sársfield",
+    province: "Ciudad Autónoma de Buenos Aires",
+    branchId: "lomas-del-mirador",
+    parent: "capital-federal",
+    minutosHastaSucursal: 15,
+    comoLlegar:
+      "Desde Vélez Sársfield se toma Juan B. Justo o Gaona hacia Liniers y la General Paz, y de ahí a Lomas del Mirador: unos quince minutos aproximadamente, según el tránsito. Google Maps te marca el recorrido desde tu casa.",
+    intro:
+      "Vélez Sársfield es un barrio de casas bajas de la Comuna 10, entre Floresta, Villa Luro y Parque Avellaneda, cruzado por Juan B. Justo. Es uno de los barrios de Capital que tienen el local de Lomas del Mirador a un viaje corto.",
+    porQue:
+      "Para el auto de todos los días, la cuenta es simple: cuánto sale tu medida acá y cuánto en tu gomería de siempre. En la web está el precio de cada medida con stock; si te conviene, venís sin turno y te las colocamos en el momento.",
+  },
+  {
+    slug: "santa-fe",
+    name: "Santa Fe Capital",
+    province: "Santa Fe",
+    branchId: "santa-fe",
+    esCabecera: true,
+    minutosHastaSucursal: 15,
+    comoLlegar:
+      "El local está en Av. Blas Parera 9200, en Bernardo Rivadavia, al norte de la ciudad. Cargá la dirección en Google Maps y te marca el recorrido exacto desde tu domicilio; hay lugar para estacionar frente al local.",
+    intro:
+      "Trivium abre en enero un local de neumáticos en Santa Fe capital, sobre Av. Blas Parera. Importamos directo de fábrica y vendemos al público con el precio publicado en la web, para que sepas cuánto cuesta tu medida antes de salir de casa.",
+    porQue:
+      "En Santa Fe la mayoría de las gomerías te da el precio por teléfono o al llegar, y cada una el suyo. Acá el precio de cada medida está en la web: lo comparás con lo que te pasaron y decidís sin moverte. Son neumáticos nuevos, con garantía de un año.",
+    incluye: ["Bernardo Rivadavia", "Guadalupe", "Barrio Candioti"],
+  },
+  {
+    slug: "santo-tome",
+    name: "Santo Tomé",
+    province: "Santa Fe",
+    branchId: "santa-fe",
+    minutosHastaSucursal: 30,
+    comoLlegar:
+      "Desde Santo Tomé se cruza a Santa Fe por la ruta o por el puente y se sigue hacia el norte hasta Av. Blas Parera 9200. Es un trayecto de media hora aproximadamente, según el tránsito; Google Maps te marca el mejor recorrido del momento.",
+    intro:
+      "Santo Tomé está pegada a la capital y su gente cruza todos los días a Santa Fe para trabajar y hacer trámites. Con el local sobre Av. Blas Parera, cambiar las cubiertas puede resolverse en una misma salida.",
+    porQue:
+      "Si ya vas a cruzar a la capital, comparar el precio de tu medida con el de una importación directa puede ahorrarte plata en un gasto que no se puede postergar. Mirá tu medida en la web y compará con lo que te cotizaron.",
+  },
+  {
+    slug: "recreo",
+    name: "Recreo",
+    province: "Santa Fe",
+    branchId: "santa-fe",
+    minutosHastaSucursal: 20,
+    comoLlegar:
+      "Desde Recreo se toma la ruta hacia Santa Fe y se llega al norte de la ciudad, a Av. Blas Parera 9200, en unos 20 minutos según el tránsito. Google Maps te marca el recorrido exacto desde tu domicilio.",
+    intro:
+      "Recreo queda al norte de la capital, del mismo lado que nuestro local de Bernardo Rivadavia. Para quien vive ahí, es de las zonas más cercanas para comprar neumáticos nuevos sin cruzar toda la ciudad.",
+    porQue:
+      "Cuando se vive en las afueras el auto se usa todos los días, y los neumáticos se gastan más rápido. Con el precio publicado en la web podés elegir la medida de tu auto y venir sabiendo cuánto vas a pagar.",
+  },
+  {
+    slug: "monte-vera",
+    name: "Monte Vera",
+    province: "Santa Fe",
+    branchId: "santa-fe",
+    minutosHastaSucursal: 20,
+    comoLlegar:
+      "Desde Monte Vera se baja hacia la capital por la ruta y se llega a Av. Blas Parera 9200, en el norte de la ciudad, en unos 20 minutos según el tránsito. Google Maps te marca el recorrido del momento.",
+    intro:
+      "Monte Vera está pegada al norte de Santa Fe capital. Nuestro local sobre Av. Blas Parera queda del lado de la ciudad más cercano a esta localidad.",
+    porQue:
+      "Para una localidad chica, muchas veces la única opción es la gomería del pueblo o ir al centro. Acá tenés una alternativa con precio publicado y neumáticos nuevos con garantía; mirá tu medida en la web y compará.",
+  },
+  {
+    slug: "sauce-viejo",
+    name: "Sauce Viejo",
+    province: "Santa Fe",
+    branchId: "santa-fe",
+    minutosHastaSucursal: 30,
+    comoLlegar:
+      "Desde Sauce Viejo se toma la ruta hacia Santa Fe y se atraviesa la ciudad hasta Av. Blas Parera 9200, en el norte, en media hora aproximadamente según el tránsito. Google Maps te marca el recorrido del momento.",
+    intro:
+      "Sauce Viejo queda al sur de la capital, así que llegar a nuestro local del norte es cruzar la ciudad. Para quien lo hace seguido, el viaje se justifica si el precio es bueno.",
+    porQue:
+      "Cuando hay que viajar para comprar, conviene saber el precio de antemano. Por eso publicamos cada medida en la web: podés calcular si te conviene el viaje antes de salir, y consultar el stock por WhatsApp.",
   },
 ];
 

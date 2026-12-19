@@ -202,6 +202,14 @@ export const BRANCHES: Branch[] = [
       "Floresta",
       "Ciudadela",
       "Tres de Febrero",
+      "Villa Madero",
+      "Villa Insuperable",
+      "La Tablada",
+      "Tapiales",
+      "Villa Celina",
+      "Villa Real",
+      "Monte Castro",
+      "Vélez Sársfield",
     ],
     // WhatsApp/teléfono: mismo número provisorio que San Justo hasta tener el
     // de la sucursal (es el que figura en el perfil de Google). Perfil de
@@ -209,6 +217,7 @@ export const BRANCHES: Branch[] = [
     // ChIJfdgeCJHJvJURPwcCM29Vojo. Pendiente: googleStoreCode (vincular el
     // perfil en Merchant Center > Información de empresa > Tiendas).
     reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJfdgeCJHJvJURPwcCM29Vojo",
+    facadePhoto: "/images/branches/lomas-del-mirador-fachada.webp",
     phone: "+54 9 11 4037-0322",
     whatsapp: "5491140370322",
     hours: "Lun–Sáb 9–19h (de corrido)",
@@ -238,7 +247,6 @@ export const BRANCHES: Branch[] = [
       "Villa Luzuriaga",
       "Ciudad Evita",
       "Aldo Bonzi",
-      "Villa Madero",
       "Isidro Casanova",
       "Laferrere",
       "González Catán",
@@ -261,8 +269,41 @@ export const BRANCHES: Branch[] = [
     hours: "Lun–Sáb 9–19h (de corrido)",
     schedule: [{ days: [1, 2, 3, 4, 5, 6], open: "09:00", close: "19:00" }],
     mapUrl: "https://www.google.com/maps/search/?api=1&query=-34.6736285,-58.5606326",
+    facadePhoto: "/images/branches/san-justo-fachada.webp",
     coordinates: { lat: -34.6736285, lng: -58.5606326 },
     mapPosition: { x: 52, y: 62 },
+  },
+  {
+    id: "santa-fe",
+    name: "Neumáticos Trivium Santa Fe",
+    shortName: "Santa Fe",
+    address: "Av. Blas Parera 9200",
+    city: "Santa Fe",
+    province: "Santa Fe",
+    // CPA pendiente: confirmarlo con el perfil de Google Business antes de cargarlo.
+    neighborhood: "Bernardo Rivadavia",
+    provisorio: true,
+    apertura: "en enero",
+    areaServed: [
+      "Santa Fe Capital",
+      "Bernardo Rivadavia",
+      "Santo Tomé",
+      "Recreo",
+      "Monte Vera",
+      "Sauce Viejo",
+    ],
+    // Teléfono/WhatsApp: provisorios (los de Buenos Aires) hasta tener los del
+    // local. Pendiente: perfil nuevo de Google Business (googleStoreCode,
+    // reviewUrl, googleMapsEmbedUrl), coordenadas exactas y servicios confirmados.
+    phone: "+54 9 11 4037-0322",
+    whatsapp: "5491140370322",
+    hours: "Lun–Sáb 9–19h (de corrido)",
+    schedule: [{ days: [1, 2, 3, 4, 5, 6], open: "09:00", close: "19:00" }],
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Blas+Parera+9200,+Santa+Fe",
+    facadePhoto: "/images/branches/santa-fe-fachada.webp",
+    // Coordenadas aproximadas sobre Av. Blas Parera (zona Bernardo Rivadavia), sacadas de OpenStreetMap según la dirección; afinar con el pin del perfil de Google.
+    coordinates: { lat: -31.568, lng: -60.73 },
+    mapPosition: { x: 40, y: 36 },
   },
 ];
 

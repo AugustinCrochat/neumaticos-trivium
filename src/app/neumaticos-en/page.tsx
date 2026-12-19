@@ -13,9 +13,9 @@ import { DirectionsIcon } from "@/components/ui/DirectionsIcon";
 import { poolShare } from "@/lib/share-image";
 
 const PATH = "/neumaticos-en";
-const TITLE = "Neumáticos baratos en Córdoba y Buenos Aires: zonas donde atendemos";
+const TITLE = "Neumáticos baratos en Córdoba, Buenos Aires y Santa Fe: zonas donde atendemos";
 const DESCRIPTION =
-  "Neumáticos nuevos a precio de outlet con local y gomería propia en Córdoba (Argüello, Villa Allende, Saldán, La Calera y Sierras Chicas) y sucursales por abrir en Buenos Aires (San Justo, Lomas del Mirador y zona oeste). Elegí tu zona.";
+  "Neumáticos nuevos a precio de outlet con local y gomería propia en Córdoba (Argüello, Villa Allende, Saldán, La Calera y Sierras Chicas) y sucursales por abrir en Buenos Aires (San Justo, Lomas del Mirador y zona oeste) y en Santa Fe capital. Elegí tu zona.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -32,9 +32,9 @@ const FAQS: Faq[] = [
       "En Córdoba tenemos local a la calle con gomería propia en Argüello (Av. Donato Álvarez 7971), y atendemos Córdoba Capital, Villa Allende, Saldán, La Calera, Mendiolaza, Unquillo, Río Ceballos y Sierras Chicas. En Buenos Aires estamos abriendo sucursales en San Justo y Lomas del Mirador para La Matanza, la zona oeste y el límite con Capital Federal.",
   },
   {
-    question: "¿Las sucursales de Buenos Aires ya abrieron?",
+    question: "¿Las sucursales de Buenos Aires y Santa Fe ya abrieron?",
     answer:
-      "Todavía no: Lomas del Mirador abre en diciembre y San Justo en enero. Mientras tanto podés ver precios y medidas en la web, y consultarnos por WhatsApp. El local que hoy atiende al público es el de Argüello, en Córdoba.",
+      "Todavía no: Lomas del Mirador abre en diciembre, y San Justo y Santa Fe en enero. Mientras tanto podés ver precios y medidas en la web, y consultarnos por WhatsApp. El local que hoy atiende al público es el de Argüello, en Córdoba.",
   },
   {
     question: "¿Cuánto cuesta la colocación?",
@@ -65,7 +65,7 @@ function estado(b: Branch) {
 }
 
 export default function ZonasPage() {
-  const provincias = ["Córdoba", "Buenos Aires"].map((province) => {
+  const provincias = ["Córdoba", "Buenos Aires", "Santa Fe"].map((province) => {
     const sucursales = BRANCHES.filter((b) => b.province === province);
     const total = LOCALIDADES.filter((l) => l.province === province).length;
     return { province, sucursales, total };
@@ -121,7 +121,7 @@ export default function ZonasPage() {
         <div className="relative mx-auto max-w-5xl px-4 py-10 md:py-20">
           <Breadcrumbs crumbs={crumbs} dark />
           <span className="inline-block rounded-md bg-[#ff1e00] px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">
-            Córdoba y Buenos Aires
+            Córdoba, Buenos Aires y Santa Fe
           </span>
           <h1 className="font-display mt-4 max-w-3xl text-4xl font-bold uppercase leading-[0.95] tracking-wide text-white md:text-7xl">
             Neumáticos baratos
@@ -131,7 +131,7 @@ export default function ZonasPage() {
           <p data-speakable className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 md:text-xl">
             Neumáticos nuevos de importación directa, con precio y stock publicados. Tenemos local con gomería propia en{" "}
             <strong className="text-white">{principal.neighborhood ?? principal.city}, Córdoba</strong>, y estamos abriendo
-            sucursales en <strong className="text-white">Buenos Aires</strong> (Lomas del Mirador y San Justo). Elegí tu zona.
+            sucursales en <strong className="text-white">Buenos Aires</strong> (Lomas del Mirador y San Justo) y en <strong className="text-white">Santa Fe</strong> capital. Elegí tu zona.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <WhatsAppLink

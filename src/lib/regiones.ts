@@ -42,6 +42,18 @@ export const REGIONES: Region[] = [
     contexto:
       "La zona oeste y el oeste de Capital están a minutos de estos locales. Cada uno atiende las localidades y barrios cercanos; abajo está el detalle de cada zona.",
   },
+  {
+    slug: "santa-fe",
+    nombre: "Santa Fe",
+    branchIds: ["santa-fe"],
+    titulo: "Neumáticos en Santa Fe: local en Av. Blas Parera, precios y stock",
+    descripcion:
+      "Neumáticos nuevos con precio publicado en nuestro local de Santa Fe capital, sobre Av. Blas Parera. Zonas que atendemos, horarios, cómo llegar y el catálogo.",
+    intro:
+      "Estamos abriendo en enero un local en Santa Fe capital, sobre Av. Blas Parera, en Bernardo Rivadavia. Mientras tanto podés ver el catálogo y consultar por WhatsApp.",
+    contexto:
+      "Desde Av. Blas Parera se llega a la zona norte de la ciudad y a las localidades vecinas. Abajo está el detalle de cada zona y cómo llegar.",
+  },
 ];
 
 export function getRegion(slug: string): Region | undefined {
