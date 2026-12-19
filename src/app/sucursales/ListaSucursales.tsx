@@ -47,11 +47,14 @@ function Tarjeta({
   destacada,
   esTuya,
   distancia,
+  ancha = false,
 }: {
   item: SucursalItem;
   destacada: boolean;
   esTuya: boolean;
   distancia: number | null;
+  /** Una sola sucursal abierta: la tarjeta ocupa el ancho, con la foto al costado en pantallas grandes. */
+  ancha?: boolean;
 }) {
   const { branch } = item;
   const abierta = !branch.apertura;
@@ -64,18 +67,18 @@ function Tarjeta({
   return (
     <article
       id={`sucursal-${branch.id}`}
-      className={`flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-shadow ${
+      className={`flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-shadow ${ancha ? "md:flex-row" : ""} ${
         destacada ? "border-[#ff1e00] shadow-lg shadow-[#ff1e00]/10" : "border-slate-200"
       }`}
     >
       {branch.facadePhoto ? (
-        <div className="relative aspect-[16/10] w-full">
+        <div className={`relative aspect-[16/10] w-full ${ancha ? "md:aspect-auto md:min-h-[22rem] md:w-1/2" : ""}`}>
           <Image
             src={branch.facadePhoto}
             alt={`Fachada del local de Neumáticos Trivium ${branch.shortName}, ${branch.address}, ${branch.city}`}
             fill
             className="object-cover"
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
+            sizes={ancha ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"}
           />
         </div>
       ) : (
@@ -87,7 +90,7 @@ function Tarjeta({
         </div>
       )}
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className={`flex flex-1 flex-col p-5 ${ancha ? "md:p-8" : ""}`}>
         <div className="flex flex-wrap items-center gap-2">
           {esTuya && (
             <span className="rounded-full bg-[#ff1e00]/10 px-2.5 py-0.5 text-xs font-black text-[#cc1800]">Tu sucursal</span>
@@ -203,6 +206,77 @@ function Tarjeta({
 }
 
 /**
+ * Sucursal que todavía no abrió: tarjeta compacta, sin repetir el mismo párrafo en cada una.
+ * No manda a otra ciudad (Córdoba queda a cientos de km): invita a ver precios y a pedir el aviso de apertura.
+ */
+function TarjetaProxima({ item, distancia }: { item: SucursalItem; distancia: number | null }) {
+  const { branch } = item;
+  const lugar = branch.neighborhood ?? branch.city;
+  const avisar = `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(
+    `¡Hola! Quiero que me avisen cuando abra la sucursal ${branch.shortName} (${branch.address}).`
+  )}`;
+  return (
+    <article id={`sucursal-${branch.id}`} className="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      {branch.facadePhoto ? (
+        <div className="relative aspect-[16/9] w-full">
+          <Image
+            src={branch.facadePhoto}
+            alt={`Fachada del local de Neumáticos Trivium ${branch.shortName}, ${branch.address}, ${branch.city}`}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
+          />
+          <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-black/80 px-3 py-1 text-xs font-black uppercase tracking-wide text-white backdrop-blur">
+            <span className="h-2 w-2 rounded-full bg-[#ff1e00]" />
+            Abrimos {branch.apertura}
+          </span>
+        </div>
+      ) : (
+        <div className="flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br from-zinc-900 to-zinc-700">
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-400">Abrimos {branch.apertura}</p>
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-lg font-black leading-tight text-navy-900">
+          <Link href={`/sucursales/${branch.id}`} className="hover:text-[#ff1e00]">
+            Gomería y neumáticos en {lugar}
+          </Link>
+        </h3>
+        <p className="mt-1 text-sm text-slate-600">
+          {branch.address}, {branch.city}
+          {branch.province !== branch.city ? `, ${branch.province}` : ""}
+          {distancia !== null && <span className="font-bold text-navy-700"> · {distanciaTexto(distancia)}</span>}
+        </p>
+        <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+          <WhatsAppLink
+            href={avisar}
+            className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#25d366] px-4 text-sm font-black text-white transition-colors hover:bg-[#1fbd59]"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            Avisame cuando abra
+          </WhatsAppLink>
+          <DirectionsButton
+            lat={branch.coordinates.lat}
+            lng={branch.coordinates.lng}
+            label={`Neumáticos Trivium ${branch.shortName}`}
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-black text-navy-900 transition-colors hover:border-[#ff1e00] hover:text-[#cc1800]"
+          >
+            <DirectionsIcon className="h-5 w-5 text-[#ff1e00]" />
+            Ubicación
+          </DirectionsButton>
+          <Link
+            href={`/sucursales/${branch.id}`}
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-black px-3 text-sm font-black text-white transition-colors hover:bg-zinc-800"
+          >
+            Ver sucursal
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/**
  * Las sucursales como tarjetas, antes que el mapa: lo que la gente viene a
  * buscar es la dirección, el horario y el botón de cómo llegar, no explorar un
  * mapa. "Sucursal más cercana" ordena por distancia real y la marca.
@@ -235,7 +309,9 @@ export function ListaSucursales({ items }: { items: SucursalItem[] }) {
     });
   }, [items, ubicacion, hasConfirmedBranch, selectedBranch.id]);
 
-  const destacadaId = ordenadas[0]?.item.branch.id;
+  const abiertas = ordenadas.filter((o) => !o.item.branch.apertura);
+  const proximas = ordenadas.filter((o) => !!o.item.branch.apertura);
+  const destacadaId = abiertas[0]?.item.branch.id;
 
   function ubicar() {
     if (!navigator.geolocation) {
@@ -280,17 +356,34 @@ export function ListaSucursales({ items }: { items: SucursalItem[] }) {
         </p>
       )}
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {ordenadas.map(({ item, d }) => (
-          <Tarjeta
-            key={item.branch.id}
-            item={item}
-            destacada={!!ubicacion && item.branch.id === destacadaId}
-            esTuya={hasConfirmedBranch && item.branch.id === selectedBranch.id}
-            distancia={d}
-          />
-        ))}
-      </div>
+      {abiertas.length > 0 && (
+        <div className={abiertas.length === 1 ? "grid grid-cols-1 gap-5" : "grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"}>
+          {abiertas.map(({ item, d }) => (
+            <Tarjeta
+              key={item.branch.id}
+              ancha={abiertas.length === 1}
+              item={item}
+              destacada={!!ubicacion && item.branch.id === destacadaId}
+              esTuya={hasConfirmedBranch && item.branch.id === selectedBranch.id}
+              distancia={d}
+            />
+          ))}
+        </div>
+      )}
+
+      {proximas.length > 0 && (
+        <div className={abiertas.length > 0 ? "mt-12" : ""}>
+          <h2 className="text-2xl font-black text-navy-900">Próximas aperturas</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Todavía no atendemos en estos locales. Podés ver precios y medidas en la web y pedir que te avisemos cuando abran.
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {proximas.map(({ item, d }) => (
+              <TarjetaProxima key={item.branch.id} item={item} distancia={d} />
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

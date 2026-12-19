@@ -281,7 +281,7 @@ export const BRANCHES: Branch[] = [
     city: "Santa Fe",
     province: "Santa Fe",
     // CPA pendiente: confirmarlo con el perfil de Google Business antes de cargarlo.
-    neighborhood: "Bernardo Rivadavia",
+    // Sin `neighborhood`: la gente busca "gomería en Santa Fe", no el barrio. Bernardo Rivadavia va en areaServed.
     provisorio: true,
     apertura: "en enero",
     areaServed: [

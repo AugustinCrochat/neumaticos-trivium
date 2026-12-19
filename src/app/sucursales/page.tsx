@@ -20,7 +20,7 @@ const porAbrir = BRANCHES.filter((b) => b.apertura);
 const share = siteShare("/images/branches/arguello-fachada.webp")!;
 
 export const metadata: Metadata = (() => {
-  const title = "Sucursales: gomería y neumáticos en Córdoba y Buenos Aires";
+  const title = "Sucursales: gomería y neumáticos en Córdoba, Buenos Aires y Santa Fe";
   const principal = abiertas[0];
   const description = resumen(
     `Dirección, horarios, teléfono y cómo llegar a Neumáticos Trivium. ${principal ? `Gomería abierta en ${principal.neighborhood ?? principal.city}, ${principal.hours}, sin turno. ` : ""}${
@@ -178,7 +178,7 @@ export default async function SucursalesPage() {
               Sucursales de Neumáticos Trivium
             </h1>
             <p className="mt-2 text-lg font-bold text-[#ff1e00] md:text-xl">
-              Gomería y neumáticos baratos en Córdoba y Buenos Aires
+              Gomería y neumáticos baratos en Córdoba, Buenos Aires y Santa Fe
             </p>
             <p data-speakable className="mt-4 text-base leading-relaxed text-slate-300 md:text-lg">
               {principal ? (

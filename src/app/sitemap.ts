@@ -165,7 +165,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   const sucursales: Entry[] = BRANCHES.map((b) =>
-    url(`/sucursales/${b.id}`, 0.9, "monthly", undefined, b.id === "arguello" ? [abs("/images/branches/arguello-fachada.webp")] : undefined)
+    url(`/sucursales/${b.id}`, 0.9, "monthly", undefined, b.facadePhoto ? [abs(b.facadePhoto)] : undefined)
   );
 
   // Sólo marcas con productos: una página de marca vacía es contenido delgado y
