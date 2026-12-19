@@ -5,32 +5,24 @@ import Image from "next/image";
 import Link from "@/components/ui/Link";
 import maplibregl, { type ExpressionSpecification, type Map, type Marker } from "maplibre-gl";
 import type { Branch } from "@/lib/config";
+import { km, ubicarUsuario } from "@/lib/geo";
 import { useBranch } from "@/contexts/branch-context";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { DirectionsIcon } from "@/components/ui/DirectionsIcon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-type ComingSoonBranch = {
-  id: string;
-  name: string;
-  address: string;
-  coordinates: { lat: number; lng: number };
-};
+/** Ciudad (aglomeración) para los atajos del mapa: encuadra sus sucursales de una vez. */
+export type GrupoMapa = { id: string; nombre: string; branchIds: string[] };
 
 type BranchesMapProps = {
   branches: Branch[];
-  /** Sucursales anunciadas pero todavía sin abrir — pin propio, punteado, sin
-      las interacciones de una sucursal real (no tiene POS, teléfono ni
-      horarios: no se puede seleccionar como sucursal activa). */
-  comingSoon?: ComingSoonBranch[];
+  /** Ciudades con sucursal: botones arriba del mapa que encuadran cada una. Sin esto, solo se ve el encuadre general. */
+  grupos?: GrupoMapa[];
   /** Muestra la grilla de tarjetas debajo del mapa (default). En /sucursales las tarjetas van arriba. */
   conLista?: boolean;
 };
 
-type UserLocation = {
-  lat: number;
-  lng: number;
-};
+type UserLocation = { lat: number; lng: number };
 
 const MAPTILER_KEY = "rZs55HHnOgNdmSMB2Jkn";
 const MAP_STYLE_URL = `https://api.maptiler.com/maps/streets-v2/style.json?key=${MAPTILER_KEY}`;
@@ -42,23 +34,10 @@ const MAP_LOCALE = {
 };
 
 // Valor por defecto estable: un `= []` en los parámetros crea un array nuevo en
-// cada render, y como `comingSoon` está en las dependencias del efecto que crea
-// el mapa, cada cambio de estado (p. ej. al ubicar la sucursal más cercana)
-// destruía el mapa y lo recreaba centrado en la sucursal inicial.
-const NO_COMING_SOON: ComingSoonBranch[] = [];
-
-function getDistanceInKm(from: UserLocation, to: UserLocation) {
-  const earthRadiusKm = 6371;
-  const latDelta = ((to.lat - from.lat) * Math.PI) / 180;
-  const lngDelta = ((to.lng - from.lng) * Math.PI) / 180;
-  const fromLat = (from.lat * Math.PI) / 180;
-  const toLat = (to.lat * Math.PI) / 180;
-  const haversine =
-    Math.sin(latDelta / 2) ** 2 +
-    Math.cos(fromLat) * Math.cos(toLat) * Math.sin(lngDelta / 2) ** 2;
-
-  return earthRadiusKm * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
-}
+// cada render y, si está en las dependencias del efecto que crea el mapa, cada
+// cambio de estado destruiría el mapa y lo recrearía.
+const SIN_GRUPOS: GrupoMapa[] = [];
+const MAPA_TARDA_MS = 12000;
 
 function getBranchLngLat(branch: Branch): [number, number] {
   return [branch.coordinates.lng, branch.coordinates.lat];
@@ -70,17 +49,22 @@ function getBranchLngLat(branch: Branch): [number, number] {
 // un zoom-out rápido (se vio con San Justo, dos veces). Una capa GL la
 // posiciona el renderer a partir de la fuente + cámara, sin estado en JS.
 const pinImageExpr = (activeId: string): ExpressionSpecification => [
-  "case", ["==", ["get", "id"], activeId], "pin-sucursal-activa", "pin-sucursal",
+  "case",
+  ["==", ["get", "id"], activeId], "pin-sucursal-activa",
+  ["==", ["get", "proxima"], true], "pin-sucursal-proxima",
+  "pin-sucursal",
 ];
 const pinSizeExpr = (activeId: string): ExpressionSpecification => [
   "case", ["==", ["get", "id"], activeId], 1.12, 1,
 ];
 const PIN_BORDER = "#000000";
 const PIN_BORDER_ACTIVE = "#ff1e00";
+// Todavía no abrió: borde gris y punteado, para que no parezca un local en funcionamiento.
+const PIN_BORDER_PROXIMA = "#71717a";
 
 // Dibuja la insignia (cuadrado blanco redondeado con borde, logo y puntero) a
 // 2x para pantallas retina; se registra con pixelRatio 2 (52×60 px CSS).
-function drawPinImage(logo: HTMLImageElement, borderColor: string) {
+function drawPinImage(logo: HTMLImageElement, borderColor: string, punteado = false) {
   const ratio = 2;
   const w = 56;
   const h = 66;
@@ -102,7 +86,9 @@ function drawPinImage(logo: HTMLImageElement, borderColor: string) {
   ctx.roundRect(x0 + 1, y0 + 1, box - 2, box - 2, 15);
   ctx.fill();
   ctx.shadowColor = "transparent";
+  if (punteado) ctx.setLineDash([5, 4]);
   ctx.stroke();
+  ctx.setLineDash([]);
   const pad = 8;
   const inner = box - pad * 2;
   const scale = Math.min(inner / logo.naturalWidth, inner / logo.naturalHeight);
@@ -246,17 +232,43 @@ function BranchSummary({
   );
 }
 
-export function BranchesMap({ branches, comingSoon = NO_COMING_SOON, conLista = true }: BranchesMapProps) {
+/** Encuadra un conjunto de sucursales (y, si se pasa, al usuario) con un padding que el mapa pueda cumplir. */
+function encuadrar(map: Map, puntos: [number, number][], maxZoom: number) {
+  if (puntos.length === 0) return;
+  const bounds = new maplibregl.LngLatBounds(puntos[0], puntos[0]);
+  puntos.forEach((p) => bounds.extend(p));
+  // Con un padding fijo, un mapa más bajo/angosto no puede "contener" los bounds
+  // y MapLibre deja la cámara quieta sin avisar: el padding se limita al tamaño real.
+  const { clientWidth, clientHeight } = map.getContainer();
+  // Lo que tapa el mapa: los botones de arriba, la tarjeta de la sucursal (a la derecha en pantallas grandes)
+  // o el popup compacto (abajo en el celular). Los pines tienen que quedar en la parte libre.
+  const grande = clientWidth >= 1024;
+  const padX = Math.min(90, Math.floor(clientWidth * 0.12));
+  const padY = Math.min(70, Math.floor(clientHeight * 0.1));
+  const padding = {
+    top: padY + (grande ? 50 : 125),
+    left: padX,
+    right: padX + (grande ? 420 : 0),
+    bottom: padY + (grande ? 0 : 80),
+  };
+  map.resize();
+  // essential: false → con "reducir movimiento" activado la cámara salta sin animar.
+  map.fitBounds(bounds, { padding, maxZoom, essential: false });
+}
+
+export function BranchesMap({ branches, grupos = SIN_GRUPOS, conLista = true }: BranchesMapProps) {
   const { selectedBranch, hasConfirmedBranch } = useBranch();
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Map | null>(null);
   const userMarkerRef = useRef<Marker | null>(null);
   const activeIdRef = useRef<string>("");
-  const initialBranchRef = useRef<Branch | null>(null);
+  const selectRef = useRef<(branch: Branch) => void>(() => {});
   const [activeBranchId, setActiveBranchId] = useState<string | null>(null);
+  const [grupoId, setGrupoId] = useState<string>(() => (hasConfirmedBranch ? grupos.find((g) => g.branchIds.includes(selectedBranch.id))?.id : undefined) ?? "todas");
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [geoStatus, setGeoStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [geoError, setGeoError] = useState("");
+  const [mapaFallo, setMapaFallo] = useState(false);
 
   const activeBranch = useMemo(
     () =>
@@ -273,50 +285,63 @@ export function BranchesMap({ branches, comingSoon = NO_COMING_SOON, conLista = 
     });
   }, [activeBranch.id, branches]);
 
-  if (!initialBranchRef.current && activeBranch) {
-    initialBranchRef.current = activeBranch;
-  }
+  // Encuadre inicial (se decide una sola vez): con una sucursal ya elegida, su ciudad; si no, todas las
+  // sucursales a la vez (antes arrancaba cerca de una sola y las demás ni se veían).
+  const [grupoInicial] = useState(() =>
+    hasConfirmedBranch ? grupos.find((g) => g.branchIds.includes(selectedBranch.id)) : undefined
+  );
+
+  const puntosDe = (ids: string[] | null) =>
+    (ids ? branches.filter((b) => ids.includes(b.id)) : branches).map(getBranchLngLat);
 
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
-    const initialBranch = initialBranchRef.current ?? branches[0];
+    const contenedor = mapContainerRef.current;
 
     const map = new maplibregl.Map({
-      container: mapContainerRef.current,
+      container: contenedor,
       style: MAP_STYLE_URL,
-      center: getBranchLngLat(initialBranch),
-      zoom: 12,
+      center: getBranchLngLat(branches[0]),
+      zoom: 5,
       minZoom: ARGENTINA_MIN_ZOOM,
       maxZoom: 17,
       cooperativeGestures: true,
-      // Sin copias del mundo, Marker no corre su lngLat ±360° (smartWrap) en
-      // un zoom-out rápido: ese salto dejaba el pin de San Justo a cientos de
-      // km de su ubicación real. Sólo se muestra Argentina, no hacen falta.
+      // Sin copias del mundo no hay smartWrap que corra un pin ±360°; solo se muestra Argentina.
       renderWorldCopies: false,
       locale: MAP_LOCALE,
       attributionControl: false,
     });
 
-    map.addControl(
-      new maplibregl.NavigationControl({
-        showCompass: false,
-        visualizePitch: false,
-      }),
-      "top-right"
-    );
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }), "top-right");
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
-    map.touchZoomRotate.enable();
-    map.dragPan.enable();
-    map.scrollZoom.enable();
+
+    // Si el proveedor de mapas no responde (o está bloqueado), se avisa y se ofrecen los enlaces a Google Maps.
+    const timer = window.setTimeout(() => { if (!map.loaded()) setMapaFallo(true); }, MAPA_TARDA_MS);
+    map.on("error", (e) => {
+      const status = (e.error as { status?: number } | undefined)?.status;
+      if (!map.isStyleLoaded() && (status === undefined || status >= 400)) setMapaFallo(true);
+    });
+
+    // El contenedor cambia de tamaño al girar el celular o al abrir/cerrar paneles: el mapa lo sigue solo.
+    const observer = new ResizeObserver(() => map.resize());
+    observer.observe(contenedor);
+
     map.on("load", () => {
+      window.clearTimeout(timer);
+      setMapaFallo(false);
       map.resize();
+      encuadrar(map, grupoInicial ? puntosDe(grupoInicial.branchIds) : puntosDe(null), grupoInicial ? 13 : 12);
 
       loadImage("/pin-trivium.png")
         .then((logo) => {
-          const normal = drawPinImage(logo, PIN_BORDER);
-          const active = drawPinImage(logo, PIN_BORDER_ACTIVE);
-          if (!map.hasImage("pin-sucursal")) map.addImage("pin-sucursal", normal.data, { pixelRatio: normal.ratio });
-          if (!map.hasImage("pin-sucursal-activa")) map.addImage("pin-sucursal-activa", active.data, { pixelRatio: active.ratio });
+          const imagenes: [string, ReturnType<typeof drawPinImage>][] = [
+            ["pin-sucursal", drawPinImage(logo, PIN_BORDER)],
+            ["pin-sucursal-activa", drawPinImage(logo, PIN_BORDER_ACTIVE)],
+            ["pin-sucursal-proxima", drawPinImage(logo, PIN_BORDER_PROXIMA, true)],
+          ];
+          imagenes.forEach(([nombre, img]) => {
+            if (!map.hasImage(nombre)) map.addImage(nombre, img.data, { pixelRatio: img.ratio });
+          });
 
           map.addSource("branches", {
             type: "geojson",
@@ -324,7 +349,11 @@ export function BranchesMap({ branches, comingSoon = NO_COMING_SOON, conLista = 
               type: "FeatureCollection",
               features: branches.map((branch) => ({
                 type: "Feature",
-                properties: { id: branch.id, name: branch.shortName },
+                properties: {
+                  id: branch.id,
+                  proxima: !!branch.apertura,
+                  name: branch.apertura ? `${branch.shortName} · abre ${branch.apertura}` : branch.shortName,
+                },
                 geometry: { type: "Point", coordinates: getBranchLngLat(branch) },
               })),
             },
@@ -338,7 +367,8 @@ export function BranchesMap({ branches, comingSoon = NO_COMING_SOON, conLista = 
               "text-size": 12,
               "text-offset": [0, 0.6],
               "text-anchor": "top",
-              "text-allow-overlap": true,
+              "text-allow-overlap": false,
+              "text-optional": true,
             },
             paint: { "text-color": "#000000", "text-halo-color": "#ffffff", "text-halo-width": 2 },
           });
@@ -356,106 +386,35 @@ export function BranchesMap({ branches, comingSoon = NO_COMING_SOON, conLista = 
           map.on("click", "branches-icon", (e) => {
             const id = e.features?.[0]?.properties?.id;
             const branch = branches.find((b) => b.id === id);
-            if (branch) selectBranch(branch);
+            if (branch) selectRef.current(branch);
           });
           map.on("mouseenter", "branches-icon", () => { map.getCanvas().style.cursor = "pointer"; });
           map.on("mouseleave", "branches-icon", () => { map.getCanvas().style.cursor = ""; });
         })
         .catch(() => {});
-
-      // El pin de "próximamente" se renderiza como capa nativa del mapa
-      // (fuente GeoJSON + circle/symbol layers), NO como maplibregl.Marker.
-      // Se vio en un video que el Marker de San Justo saltaba a cientos de
-      // km de su lngLat real durante un zoom-out rápido y se quedaba ahí —
-      // revisando el código fuente de maplibre-gl, Marker recalcula su
-      // posición en cada frame reposicionando un <div> por CSS (incluyendo
-      // una lógica de "smart wrap" que puede mutar la lngLat interna del
-      // marker), y un resync manual en zoomend/moveend no alcanzó a
-      // corregirlo. Una capa GL no tiene ese problema: la posiciona
-      // directamente el renderer WebGL a partir de la fuente + la cámara
-      // actual en cada frame, sin ningún estado intermedio en JS que se
-      // pueda desincronizar.
-      if (comingSoon.length > 0) {
-        map.addSource("coming-soon", {
-          type: "geojson",
-          data: {
-            type: "FeatureCollection",
-            features: comingSoon.map((soon) => ({
-              type: "Feature",
-              properties: { name: soon.name, address: soon.address },
-              geometry: { type: "Point", coordinates: [soon.coordinates.lng, soon.coordinates.lat] },
-            })),
-          },
-        });
-
-        map.addLayer({
-          id: "coming-soon-label",
-          type: "symbol",
-          source: "coming-soon",
-          layout: {
-            "text-field": ["concat", "Próximamente · ", ["get", "name"]],
-            "text-size": 11,
-            "text-offset": [0, 0.6],
-            "text-anchor": "top",
-            "text-allow-overlap": true,
-          },
-          paint: {
-            "text-color": "#c2410c",
-            "text-halo-color": "#ffffff",
-            "text-halo-width": 2,
-          },
-        });
-
-        // pin-proximamente.png es una insignia pre-compuesta (fondo redondeado
-        // + borde naranja + triangulo puntero + logo semitransparente) del
-        // mismo estilo que el pin de sucursal real, para poder usarla como
-        // icono de una capa GL (un circle layer no puede dibujar la forma
-        // redondeada con puntero). Es de 208×240px (4x de 52×60px) para verse
-        // nítida en pantallas retina; icon-size 0.25 la renderiza a 52px de
-        // ancho, igual que el badge de las sucursales reales.
-        map.loadImage("/pin-proximamente.png").then(({data}) => {
-          if (!map.hasImage("pin-proximamente")) map.addImage("pin-proximamente", data);
-          map.addLayer({
-            id: "coming-soon-icon",
-            type: "symbol",
-            source: "coming-soon",
-            layout: {
-              "icon-image": "pin-proximamente",
-              "icon-size": 0.25,
-              "icon-anchor": "bottom",
-              "icon-allow-overlap": true,
-            },
-          });
-
-          const soonPopup = new maplibregl.Popup({ offset: 16, closeButton: true });
-          map.on("click", "coming-soon-icon", (e) => {
-            const feature = e.features?.[0];
-            if (!feature || feature.geometry.type !== "Point") return;
-            const [lng, lat] = feature.geometry.coordinates;
-            soonPopup
-              .setLngLat([lng, lat])
-              .setHTML(`<strong>${feature.properties?.name} — próximamente</strong><br/>${feature.properties?.address}`)
-              .addTo(map);
-          });
-          map.on("mouseenter", "coming-soon-icon", () => { map.getCanvas().style.cursor = "pointer"; });
-          map.on("mouseleave", "coming-soon-icon", () => { map.getCanvas().style.cursor = ""; });
-        }).catch(() => {});
-      }
     });
 
     mapRef.current = map;
-    window.setTimeout(() => map.resize(), 0);
 
     return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
       userMarkerRef.current?.remove();
       userMarkerRef.current = null;
       map.remove();
       mapRef.current = null;
     };
-  }, [branches, comingSoon]);
+    // El mapa se crea una sola vez: los cambios de selección van por refs y efectos aparte.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Resalta el pin de la sucursal activa: las expresiones de la capa leen el id
   // activo, así que se vuelven a setear con el valor nuevo.
+  // El click en un pin (registrado una sola vez al crear el mapa) llama siempre a la versión vigente.
+  useEffect(() => {
+    selectRef.current = selectBranch;
+  });
+
   useEffect(() => {
     activeIdRef.current = activeBranch.id;
     const map = mapRef.current;
@@ -463,16 +422,6 @@ export function BranchesMap({ branches, comingSoon = NO_COMING_SOON, conLista = 
     map.setLayoutProperty("branches-icon", "icon-image", pinImageExpr(activeBranch.id));
     map.setLayoutProperty("branches-icon", "icon-size", pinSizeExpr(activeBranch.id));
   }, [activeBranch.id]);
-
-  useEffect(() => {
-    if (activeBranchId) return;
-
-    mapRef.current?.flyTo({
-      center: getBranchLngLat(activeBranch),
-      zoom: Math.max(mapRef.current.getZoom(), 12),
-      essential: true,
-    });
-  }, [activeBranch, activeBranchId]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -491,90 +440,123 @@ export function BranchesMap({ branches, comingSoon = NO_COMING_SOON, conLista = 
 
   function selectBranch(branch: Branch) {
     setActiveBranchId(branch.id);
+    const grupo = grupos.find((g) => g.branchIds.includes(branch.id));
+    if (grupo) setGrupoId(grupo.id);
     mapRef.current?.flyTo({
       center: getBranchLngLat(branch),
       zoom: Math.max(mapRef.current.getZoom(), 13),
-      essential: true,
+      essential: false,
     });
   }
 
-  function locateNearestBranch() {
-    if (!navigator.geolocation) {
-      setGeoStatus("error");
-      setGeoError("Tu navegador no permite obtener ubicacion.");
+  /** Botón de ciudad: encuadra sus sucursales y deja activa la que ya atiende (o la primera). */
+  function irAGrupo(id: string) {
+    setGrupoId(id);
+    const map = mapRef.current;
+    if (id === "todas") {
+      if (map) encuadrar(map, puntosDe(null), 12);
       return;
     }
+    const grupo = grupos.find((g) => g.id === id);
+    if (!grupo) return;
+    const delGrupo = branches.filter((b) => grupo.branchIds.includes(b.id));
+    const activa = delGrupo.find((b) => !b.apertura) ?? delGrupo[0];
+    if (activa) setActiveBranchId(activa.id);
+    if (map) encuadrar(map, puntosDe(grupo.branchIds), 13);
+  }
 
+  async function locateNearestBranch() {
     setGeoStatus("loading");
     setGeoError("");
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const nextLocation = {
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-        };
-        const nearestBranch = branches.reduce((nearest, branch) => {
-          const currentDistance = getDistanceInKm(nextLocation, branch.coordinates);
-          const nearestDistance = getDistanceInKm(nextLocation, nearest.coordinates);
-          return currentDistance < nearestDistance ? branch : nearest;
-        }, branches[0]);
-        const bounds = new maplibregl.LngLatBounds()
-          .extend([nextLocation.lng, nextLocation.lat])
-          .extend(getBranchLngLat(nearestBranch));
-
-        setUserLocation(nextLocation);
-        setActiveBranchId(nearestBranch.id);
-        setGeoStatus("ready");
-        // Con un padding fijo de 110px, un mapa más bajo/angosto que 220px no
-        // puede "contener" los bounds y MapLibre deja la cámara quieta sin
-        // avisar: la tarjeta se marcaba pero el mapa no se movía. El padding
-        // se limita a una fracción del tamaño real del contenedor.
-        const map = mapRef.current;
-        if (map) {
-          const { clientWidth, clientHeight } = map.getContainer();
-          const padX = Math.min(110, Math.floor(clientWidth * 0.2));
-          const padY = Math.min(110, Math.floor(clientHeight * 0.2));
-          map.resize();
-          map.fitBounds(bounds, {
-            padding: { top: padY, right: padX, bottom: padY, left: padX },
-            maxZoom: 13,
-            essential: true,
-          });
-        }
-      },
-      () => {
-        setGeoStatus("error");
-        setGeoError("No pudimos acceder a tu ubicacion.");
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 60000,
-      }
-    );
+    try {
+      const ubicacion = await ubicarUsuario();
+      const nearestBranch = branches.reduce((nearest, branch) =>
+        km(ubicacion, branch.coordinates) < km(ubicacion, nearest.coordinates) ? branch : nearest
+      , branches[0]);
+      setUserLocation(ubicacion);
+      setActiveBranchId(nearestBranch.id);
+      const grupo = grupos.find((g) => g.branchIds.includes(nearestBranch.id));
+      if (grupo) setGrupoId(grupo.id);
+      setGeoStatus("ready");
+      const map = mapRef.current;
+      if (map) encuadrar(map, [[ubicacion.lng, ubicacion.lat], getBranchLngLat(nearestBranch)], 13);
+    } catch (error) {
+      setGeoStatus("error");
+      setGeoError(
+        error instanceof Error && error.message === "sin-geolocalizacion"
+          ? "Tu navegador no permite obtener la ubicación."
+          : "No pudimos acceder a tu ubicación."
+      );
+    }
   }
 
   return (
-    <section className="bg-slate-50">
+    <section className="bg-slate-50" aria-label="Mapa de sucursales">
       <div className="max-w-7xl xl:max-w-[112.5rem] xl:px-8 2xl:px-10 mx-auto px-4 py-8 md:py-10">
         <div className="grid grid-cols-1 gap-6">
           <div className="relative isolate h-[54vh] min-h-[360px] max-h-[520px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-xl shadow-slate-200/80 md:h-[720px] md:max-h-none">
             <div ref={mapContainerRef} className="absolute inset-0 min-h-full w-full" />
-            <button
-              type="button"
-              onClick={locateNearestBranch}
-              className={`absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-black shadow-xl transition-all active:scale-[0.98] disabled:cursor-wait disabled:opacity-80 ${
-                hasConfirmedBranch
-                  ? "bg-black text-white hover:bg-zinc-800"
-                  : "bg-[#ff1e00] text-white ring-4 ring-[#ff1e00]/30 hover:bg-[#cc1800]"
-              }`}
-              disabled={geoStatus === "loading"}
-            >
-              <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8.94 3A8.994 8.994 0 0013 3.06V1h-2v2.06A8.994 8.994 0 003.06 11H1v2h2.06A8.994 8.994 0 0011 20.94V23h2v-2.06A8.994 8.994 0 0020.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" />
-              </svg>
-              {geoStatus === "loading" ? "Buscando..." : "Sucursal más cercana"}
-            </button>
+            <div className="absolute left-3 top-3 z-10 flex max-w-[calc(100%-4.5rem)] flex-col items-start gap-2 md:left-4 md:top-4 md:max-w-[calc(100%-5rem)] md:flex-row md:flex-wrap md:items-center">
+              <button
+                type="button"
+                onClick={locateNearestBranch}
+                className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-black shadow-xl md:px-4 md:py-3 md:text-sm transition-all active:scale-[0.98] disabled:cursor-wait disabled:opacity-80 ${
+                  hasConfirmedBranch
+                    ? "bg-black text-white hover:bg-zinc-800"
+                    : "bg-[#ff1e00] text-white ring-4 ring-[#ff1e00]/30 hover:bg-[#cc1800]"
+                }`}
+                disabled={geoStatus === "loading"}
+              >
+                <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8.94 3A8.994 8.994 0 0013 3.06V1h-2v2.06A8.994 8.994 0 003.06 11H1v2h2.06A8.994 8.994 0 0011 20.94V23h2v-2.06A8.994 8.994 0 0020.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" />
+                </svg>
+                {geoStatus === "loading" ? "Buscando..." : "Sucursal más cercana"}
+              </button>
+              {grupos.length > 1 && (
+                <div role="group" aria-label="Ver por ciudad" className="flex flex-nowrap gap-0.5 rounded-xl bg-white/95 p-1 shadow-xl md:gap-1">
+                  {[{ id: "todas", nombre: "Todas" }, ...grupos].map((g) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      aria-pressed={grupoId === g.id}
+                      onClick={() => irAGrupo(g.id)}
+                      className={`min-h-9 whitespace-nowrap rounded-lg px-2 text-xs font-black transition-colors md:min-h-10 md:px-3 md:text-sm ${
+                        grupoId === g.id ? "bg-black text-white" : "text-navy-900 hover:bg-slate-100"
+                      }`}
+                    >
+                      {g.nombre}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            {geoError && (
+              <p role="status" className="absolute left-3 top-28 z-10 rounded-xl border border-orange-200 bg-orange-50 px-4 py-2 text-sm font-semibold text-orange-700 shadow-lg md:top-20">
+                {geoError}
+              </p>
+            )}
+            {mapaFallo && (
+              <div role="alert" className="absolute inset-0 z-20 flex items-center justify-center bg-slate-100/95 p-6">
+                <div className="max-w-md text-center">
+                  <p className="font-black text-navy-900">No pudimos cargar el mapa.</p>
+                  <p className="mt-1 text-sm text-slate-600">Podés abrir cada sucursal directo en Google Maps:</p>
+                  <ul className="mt-3 flex flex-wrap justify-center gap-2">
+                    {branches.map((b) => (
+                      <li key={b.id}>
+                        <a
+                          href={b.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-black text-navy-900 hover:border-[#ff1e00]"
+                        >
+                          {b.shortName}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
             {/* Mobile: popup compacto con "Cómo llegar" a mano apenas se toca un
                 pin — antes solo existía la tarjeta completa de abajo (hidden
                 lg:block), así que en el celular había que bajar a buscarla. */}
@@ -585,7 +567,10 @@ export function BranchesMap({ branches, comingSoon = NO_COMING_SOON, conLista = 
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-black text-navy-900">{activeBranch.shortName}</p>
-                  <p className="truncate text-xs text-slate-500">{activeBranch.address}</p>
+                  <p className="truncate text-xs text-slate-500">
+                    {activeBranch.apertura ? `Abrimos ${activeBranch.apertura} · ` : ""}
+                    {activeBranch.address}
+                  </p>
                 </div>
                 <a
                   href={activeBranch.mapUrl}
@@ -611,26 +596,15 @@ export function BranchesMap({ branches, comingSoon = NO_COMING_SOON, conLista = 
           </div>
 
           <div className={`grid grid-cols-1 content-start gap-4 lg:grid-cols-2 ${conLista ? "" : "hidden"}`}>
-            {geoError && (
-              <p className="rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-semibold text-orange-700">
-                {geoError}
-              </p>
-            )}
-
-            {sortedBranches.map((branch) => {
-              const isActive = branch.id === activeBranch.id;
-              const isSelected = selectedBranch.id === branch.id;
-
-              return (
-                <BranchSummary
-                  key={branch.id}
-                  branch={branch}
-                  isActive={isActive}
-                  isSelected={isSelected}
-                  onSelectBranch={selectBranch}
-                />
-              );
-            })}
+            {sortedBranches.map((branch) => (
+              <BranchSummary
+                key={branch.id}
+                branch={branch}
+                isActive={branch.id === activeBranch.id}
+                isSelected={selectedBranch.id === branch.id}
+                onSelectBranch={selectBranch}
+              />
+            ))}
           </div>
         </div>
       </div>

@@ -9,6 +9,8 @@ import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { DirectionsIcon } from "@/components/ui/DirectionsIcon";
 import { GoogleRatingBadge } from "@/components/ui/GoogleRatingBadge";
+import { km, distanciaTexto, ubicarUsuario } from "@/lib/geo";
+import { REGIONES, type Region } from "@/lib/regiones";
 import { BranchStatusBadge } from "./[id]/BranchStatusBadge";
 import { DirectionsButton } from "./[id]/DirectionsButton";
 
@@ -25,22 +27,6 @@ export type SucursalItem = {
 };
 
 const peso = (n: number) => `$${n.toLocaleString("es-AR")}`;
-
-function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
-  const r = 6371;
-  const dLat = ((b.lat - a.lat) * Math.PI) / 180;
-  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
-  const h =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos((a.lat * Math.PI) / 180) * Math.cos((b.lat * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
-  return r * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
-}
-
-function distanciaTexto(d: number) {
-  if (d < 1) return "a menos de 1 km";
-  if (d < 100) return `a ${Math.round(d)} km`;
-  return `a ${Math.round(d / 10) * 10} km`;
-}
 
 function Tarjeta({
   item,
@@ -102,11 +88,11 @@ function Tarjeta({
           )}
         </div>
 
-        <h2 className="mt-2 text-xl font-black leading-tight text-navy-900">
+        <h3 className="mt-2 text-xl font-black leading-tight text-navy-900">
           <Link href={`/sucursales/${branch.id}`} className="hover:text-[#ff1e00]">
             Gomería y neumáticos en {lugar}
           </Link>
-        </h2>
+        </h3>
         <p className="mt-1 text-sm text-slate-600">
           {branch.address}, {branch.city}
           {branch.province !== branch.city ? `, ${branch.province}` : ""}
@@ -209,22 +195,22 @@ function Tarjeta({
  * Sucursal que todavía no abrió: tarjeta compacta, sin repetir el mismo párrafo en cada una.
  * No manda a otra ciudad (Córdoba queda a cientos de km): invita a ver precios y a pedir el aviso de apertura.
  */
-function TarjetaProxima({ item, distancia }: { item: SucursalItem; distancia: number | null }) {
+function TarjetaProxima({ item, distancia, ancha = false }: { item: SucursalItem; distancia: number | null; ancha?: boolean }) {
   const { branch } = item;
   const lugar = branch.neighborhood ?? branch.city;
   const avisar = `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(
     `¡Hola! Quiero que me avisen cuando abra la sucursal ${branch.shortName} (${branch.address}).`
   )}`;
   return (
-    <article id={`sucursal-${branch.id}`} className="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <article id={`sucursal-${branch.id}`} className={`flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ${ancha ? "md:flex-row" : ""}`}>
       {branch.facadePhoto ? (
-        <div className="relative aspect-[16/9] w-full">
+        <div className={`relative aspect-[16/9] w-full ${ancha ? "md:aspect-auto md:min-h-[22rem] md:w-1/2" : ""}`}>
           <Image
             src={branch.facadePhoto}
             alt={`Fachada del local de Neumáticos Trivium ${branch.shortName}, ${branch.address}, ${branch.city}`}
             fill
             className="object-cover"
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
+            sizes={ancha ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"}
           />
           <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-black/80 px-3 py-1 text-xs font-black uppercase tracking-wide text-white backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-[#ff1e00]" />
@@ -236,7 +222,7 @@ function TarjetaProxima({ item, distancia }: { item: SucursalItem; distancia: nu
           <p className="text-xs font-bold uppercase tracking-widest text-orange-400">Abrimos {branch.apertura}</p>
         </div>
       )}
-      <div className="flex flex-1 flex-col p-5">
+      <div className={`flex flex-1 flex-col p-5 ${ancha ? "md:justify-center md:p-8" : ""}`}>
         <h3 className="text-lg font-black leading-tight text-navy-900">
           <Link href={`/sucursales/${branch.id}`} className="hover:text-[#ff1e00]">
             Gomería y neumáticos en {lugar}
@@ -276,58 +262,69 @@ function TarjetaProxima({ item, distancia }: { item: SucursalItem; distancia: nu
   );
 }
 
+type Grupo = { region: Region; items: { item: SucursalItem; d: number | null }[]; distancia: number | null };
+
+/** Clases de la grilla según cuántas sucursales tiene la ciudad: una sola ocupa el ancho, dos van en mitades. */
+function grilla(n: number) {
+  if (n === 1) return "grid grid-cols-1 gap-5";
+  if (n === 2) return "grid grid-cols-1 gap-5 md:grid-cols-2";
+  return "grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3";
+}
+
+function resumenCiudad(items: SucursalItem[]) {
+  const abiertas = items.filter((i) => !i.branch.apertura).length;
+  const proximas = items.filter((i) => i.branch.apertura);
+  const partes: string[] = [];
+  if (abiertas) partes.push(abiertas === 1 ? "1 sucursal abierta" : `${abiertas} sucursales abiertas`);
+  if (proximas.length) {
+    const cuando = [...new Set(proximas.map((i) => i.branch.apertura))].join(" y ");
+    partes.push(proximas.length === 1 ? `1 abre ${cuando}` : `${proximas.length} abren ${cuando}`);
+  }
+  return partes.join(" · ");
+}
+
 /**
- * Las sucursales como tarjetas, antes que el mapa: lo que la gente viene a
- * buscar es la dirección, el horario y el botón de cómo llegar, no explorar un
- * mapa. "Sucursal más cercana" ordena por distancia real y la marca.
+ * Las sucursales como tarjetas, agrupadas por ciudad (Córdoba, Buenos Aires, Santa Fe), antes que el mapa:
+ * lo que la gente viene a buscar es la dirección, el horario y el botón de cómo llegar, no explorar un mapa.
+ * Con la ubicación del usuario, las ciudades se ordenan por cercanía; si no, primero la que ya eligió y las que ya atienden.
  */
 export function ListaSucursales({ items }: { items: SucursalItem[] }) {
   const { selectedBranch, hasConfirmedBranch } = useBranch();
   const [ubicacion, setUbicacion] = useState<{ lat: number; lng: number } | null>(null);
   const [estado, setEstado] = useState<"idle" | "buscando" | "listo" | "error">("idle");
 
-  const ordenadas = useMemo(() => {
-    const conDistancia = items.map((item) => ({
-      item,
-      d: ubicacion ? km(ubicacion, item.branch.coordinates) : null,
-    }));
-    return conDistancia.sort((a, b) => {
-      // Las que ya atienden van antes que las que todavía no abrieron.
-      const pa = a.item.branch.apertura ? 1 : 0;
-      const pb = b.item.branch.apertura ? 1 : 0;
-      if (ubicacion) {
-        // Con ubicación: la más cercana que ya abrió primero; las próximas después, por cercanía.
-        if (pa !== pb) return pa - pb;
-        return (a.d ?? 0) - (b.d ?? 0);
-      }
-      if (pa !== pb) return pa - pb;
+  const grupos = useMemo<Grupo[]>(() => {
+    const porAbrir = (i: SucursalItem) => (i.branch.apertura ? 1 : 0);
+    const gs: Grupo[] = REGIONES.map((region) => {
+      const conDistancia = items
+        .filter((i) => region.branchIds.includes(i.branch.id))
+        .map((item) => ({ item, d: ubicacion ? km(ubicacion, item.branch.coordinates) : null }))
+        // Dentro de la ciudad: las que ya atienden primero y, con ubicación, la más cercana.
+        .sort((a, b) => porAbrir(a.item) - porAbrir(b.item) || (a.d ?? 0) - (b.d ?? 0));
+      return { region, items: conDistancia, distancia: conDistancia.length && ubicacion ? Math.min(...conDistancia.map((x) => x.d ?? Infinity)) : null };
+    }).filter((g) => g.items.length > 0);
+    const abierta = (g: Grupo) => (g.items.some((x) => !x.item.branch.apertura) ? 0 : 1);
+    return gs.sort((a, b) => {
+      if (ubicacion) return (a.distancia ?? 0) - (b.distancia ?? 0);
       if (hasConfirmedBranch) {
-        if (a.item.branch.id === selectedBranch.id) return -1;
-        if (b.item.branch.id === selectedBranch.id) return 1;
+        if (a.region.branchIds.includes(selectedBranch.id)) return -1;
+        if (b.region.branchIds.includes(selectedBranch.id)) return 1;
       }
-      return 0;
+      return abierta(a) - abierta(b);
     });
   }, [items, ubicacion, hasConfirmedBranch, selectedBranch.id]);
 
-  const abiertas = ordenadas.filter((o) => !o.item.branch.apertura);
-  const proximas = ordenadas.filter((o) => !!o.item.branch.apertura);
-  const destacadaId = abiertas[0]?.item.branch.id;
+  const destacadaId = ubicacion ? grupos[0]?.items.find((x) => !x.item.branch.apertura)?.item.branch.id : undefined;
 
-  function ubicar() {
-    if (!navigator.geolocation) {
-      setEstado("error");
-      return;
-    }
+  async function ubicar() {
     setEstado("buscando");
-    navigator.geolocation.getCurrentPosition(
-      (p) => {
-        setUbicacion({ lat: p.coords.latitude, lng: p.coords.longitude });
-        setEstado("listo");
-        requestAnimationFrame(() => document.getElementById("lista-sucursales")?.scrollIntoView({ behavior: "smooth", block: "start" }));
-      },
-      () => setEstado("error"),
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
-    );
+    try {
+      setUbicacion(await ubicarUsuario());
+      setEstado("listo");
+      requestAnimationFrame(() => document.getElementById("lista-sucursales")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    } catch {
+      setEstado("error");
+    }
   }
 
   return (
@@ -347,43 +344,60 @@ export function ListaSucursales({ items }: { items: SucursalItem[] }) {
           {estado === "buscando" ? "Buscando…" : "Usar mi ubicación"}
         </button>
         <p className="text-sm font-semibold text-slate-700">
-          {ubicacion ? "Ordenadas por distancia desde tu ubicación." : "Elegí la que te queda más cómoda."}
+          {ubicacion ? "Ciudades y sucursales ordenadas por distancia desde tu ubicación." : "Elegí tu ciudad."}
         </p>
       </div>
       {estado === "error" && (
         <p role="status" className="mb-4 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-semibold text-orange-700">
-          No pudimos obtener tu ubicación. Elegí la sucursal de la lista.
+          No pudimos obtener tu ubicación. Elegí tu ciudad de la lista.
         </p>
       )}
 
-      {abiertas.length > 0 && (
-        <div className={abiertas.length === 1 ? "grid grid-cols-1 gap-5" : "grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"}>
-          {abiertas.map(({ item, d }) => (
-            <Tarjeta
-              key={item.branch.id}
-              ancha={abiertas.length === 1}
-              item={item}
-              destacada={!!ubicacion && item.branch.id === destacadaId}
-              esTuya={hasConfirmedBranch && item.branch.id === selectedBranch.id}
-              distancia={d}
-            />
-          ))}
-        </div>
-      )}
+      {/* Atajos a cada ciudad. */}
+      <nav aria-label="Ciudades con sucursal" className="mb-8 flex flex-wrap gap-2">
+        {grupos.map(({ region, items: its }) => (
+          <a
+            key={region.slug}
+            href={`#ciudad-${region.slug}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-black text-navy-900 transition-colors hover:border-[#ff1e00] hover:text-[#cc1800]"
+          >
+            {region.nombre}
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">{its.length}</span>
+          </a>
+        ))}
+      </nav>
 
-      {proximas.length > 0 && (
-        <div className={abiertas.length > 0 ? "mt-12" : ""}>
-          <h2 className="text-2xl font-black text-navy-900">Próximas aperturas</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Todavía no atendemos en estos locales. Podés ver precios y medidas en la web y pedir que te avisemos cuando abran.
-          </p>
-          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {proximas.map(({ item, d }) => (
-              <TarjetaProxima key={item.branch.id} item={item} distancia={d} />
-            ))}
+      <div className="space-y-12">
+        {grupos.map(({ region, items: its }) => (
+          <div key={region.slug} id={`ciudad-${region.slug}`} className="scroll-mt-24">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+              <div>
+                <h2 className="text-2xl font-black text-navy-900 md:text-3xl">{region.nombre}</h2>
+                <p className="text-sm text-slate-600">{resumenCiudad(its.map((x) => x.item))}</p>
+              </div>
+              <Link href={`/${region.slug}`} className="text-sm font-black text-[#cc1800] underline underline-offset-4 hover:text-[#ff1e00]">
+                Neumáticos en {region.nombre} →
+              </Link>
+            </div>
+            <div className={grilla(its.length)}>
+              {its.map(({ item, d }) =>
+                item.branch.apertura ? (
+                  <TarjetaProxima key={item.branch.id} item={item} distancia={d} ancha={its.length === 1} />
+                ) : (
+                  <Tarjeta
+                    key={item.branch.id}
+                    item={item}
+                    ancha={its.length === 1}
+                    destacada={item.branch.id === destacadaId}
+                    esTuya={hasConfirmedBranch && item.branch.id === selectedBranch.id}
+                    distancia={d}
+                  />
+                )
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        ))}
+      </div>
     </section>
   );
 }

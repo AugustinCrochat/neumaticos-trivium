@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqSection } from "@/components/seo/FaqSection";
 import { localidadesDeSucursal } from "@/lib/localidades";
+import { REGIONES } from "@/lib/regiones";
 import { formatPrecio } from "@/lib/servicios";
 import { siteShare } from "@/lib/share-image";
 import { datosSucursal } from "./[id]/datos";
@@ -261,7 +262,7 @@ export default async function SucursalesPage() {
           </section>
         </div>
 
-        <LazyBranchesMap branches={BRANCHES} />
+        <LazyBranchesMap branches={BRANCHES} grupos={REGIONES.map((r) => ({ id: r.slug, nombre: r.nombre, branchIds: r.branchIds }))} />
 
         <div className="mx-auto max-w-4xl px-4 pb-12">
           <FaqSection faqs={faqs} title="Preguntas frecuentes sobre las sucursales" />

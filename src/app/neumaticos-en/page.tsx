@@ -166,7 +166,7 @@ export default function ZonasPage() {
       <div className="mx-auto max-w-5xl px-4 py-10 md:py-14">
         {/* POR PROVINCIA */}
         {provincias.map(({ province, sucursales, total }) => (
-          <section key={province} className="mb-14" id={province === "Córdoba" ? "cordoba" : "buenos-aires"}>
+          <section key={province} className="mb-14" id={province === "Córdoba" ? "cordoba" : province === "Santa Fe" ? "santa-fe" : "buenos-aires"}>
             <h2 className="text-2xl font-black text-navy-900 md:text-4xl">Neumáticos en {province}</h2>
             <p className="mt-2 text-slate-600">
               {total} zonas con página propia · {sucursales.map((b) => b.shortName).join(" y ")}

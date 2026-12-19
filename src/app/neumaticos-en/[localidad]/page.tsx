@@ -183,7 +183,7 @@ export default async function LocalidadPage({ params }: Props) {
   const mejores = [...bestPriceByGroup(conStock)];
   const otras = LOCALIDADES.filter((l) => l.slug !== localidad.slug);
   // Notas ya publicadas del mismo local (las programadas todavía no existen y darían 404).
-  const claveNota = branch.province === "Córdoba" ? /cordoba/ : /(buenos-aires|san-justo|lomas|oeste)/;
+  const claveNota = branch.province === "Córdoba" ? /cordoba/ : branch.province === "Santa Fe" ? /santa-fe/ : /(buenos-aires|san-justo|lomas|oeste)/;
   const notasLocales = BLOG_POSTS.filter((p) => claveNota.test(p.slug)).slice(0, 4);
 
   const waLink = `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(

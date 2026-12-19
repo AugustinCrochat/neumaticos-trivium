@@ -90,6 +90,7 @@ export function Footer() {
                 { href: "/sucursales", label: "Sucursales" },
                 { href: "/cordoba", label: "Neumáticos en Córdoba" },
                 { href: "/buenos-aires", label: "Neumáticos en Buenos Aires" },
+                { href: "/santa-fe", label: "Neumáticos en Santa Fe" },
                 { href: "/sobre-trivium", label: "Sobre Trivium" },
                 { href: "/contacto", label: "Contacto" },
                 { href: "/mapa-del-sitio", label: "Todas las páginas →" },
