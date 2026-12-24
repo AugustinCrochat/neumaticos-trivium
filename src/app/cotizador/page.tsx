@@ -28,7 +28,7 @@ const FAQS = [
   {
     question: "¿Los precios del cotizador son finales?",
     answer:
-      "Son los precios de lista del local, con IVA incluido, para retirar en la sucursal. No incluyen envío. El precio y el stock se confirman al coordinar la compra.",
+      "Son los precios de lista del local, para retirar en la sucursal. No incluyen envío. El precio y el stock se confirman al coordinar la compra.",
   },
   {
     question: "¿Cuántos neumáticos conviene cotizar?",
@@ -48,7 +48,7 @@ const FAQS = [
   {
     question: "¿Qué medios de pago puedo usar?",
     answer:
-      "Efectivo (con descuento), tarjetas Visa y Mastercard, Mercado Pago, Tarjeta Naranja y GOcuotas. El cotizador calcula las cuotas disponibles sobre el total de tu presupuesto.",
+      "Efectivo, tarjetas Visa y Mastercard, Mercado Pago, Tarjeta Naranja y GOcuotas. El cotizador calcula las cuotas disponibles sobre el total de tu presupuesto.",
   },
   {
     question: "¿Los neumáticos tienen garantía?",

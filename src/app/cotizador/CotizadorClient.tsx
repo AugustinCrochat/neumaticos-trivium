@@ -217,7 +217,6 @@ export const CotizadorClient = forwardRef<CotizadorHandle, { initialProduct?: Qu
       ...lineas,
       "",
       `Total: ${formatPrice(total)}`,
-      ...(pago?.esEfectivo ? [`Pagando en efectivo y haciendo el servicio (10% de descuento): ${formatPrice(pago.total)}`] : []),
       `Sucursal: ${selectedBranch.shortName}`,
     ].join("\n");
     goToWhatsApp(`https://wa.me/${selectedBranch.whatsapp}?text=${encodeURIComponent(mensaje)}`);
@@ -468,7 +467,7 @@ export const CotizadorClient = forwardRef<CotizadorHandle, { initialProduct?: Qu
         <InstallmentCalculator
           basePrice={total}
           resumen={resumen}
-          notaPrecio={`Precio con IVA incluido, retirando en ${selectedBranch.shortName}. No incluye envío.`}
+          notaPrecio={`Precio retirando en ${selectedBranch.shortName}. No incluye envío.`}
           onShare={shareByWhatsApp}
           onPago={onPago}
           totalRef={totalRef}
@@ -486,7 +485,7 @@ export const CotizadorClient = forwardRef<CotizadorHandle, { initialProduct?: Qu
                 {items.reduce((n, it) => n + it.quantity, 0)} neumático(s) · Total
               </span>
               <span className="block truncate text-xs font-semibold text-white/60">
-                {pagoActual?.medio ? `${pagoActual.medio}${pagoActual.esEfectivo ? " · 10% OFF" : ""}` : "Elegí cómo pagar"}
+                {pagoActual?.medio ? `${pagoActual.medio}` : "Elegí cómo pagar"}
               </span>
             </span>
             <span className="shrink-0 text-2xl font-black">{formatPrice(pagoActual?.total ?? total)}</span>

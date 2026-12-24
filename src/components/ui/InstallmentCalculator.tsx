@@ -111,7 +111,7 @@ export function InstallmentCalculator({
     if (!recargos) return [];
     return Array.from(new Set(recargos.map((r) => r.grupo).filter((g) => !esGrupoObsoleto(g))));
   }, [recargos]);
-  const grupos = [EFECTIVO_GRUPO, MERCADO_PAGO_GRUPO, GOCUOTAS_GRUPO, ...gruposPOS].sort((a, b) => ordenGrupo(a) - ordenGrupo(b));
+  const grupos = [MERCADO_PAGO_GRUPO, GOCUOTAS_GRUPO, ...gruposPOS].sort((a, b) => ordenGrupo(a) - ordenGrupo(b));
   const planesDe = (g: string) => (g === EFECTIVO_GRUPO ? [EFECTIVO_PLAN] : planesParaGrupo(g, basePrice, recargos, esDiaPromo));
 
   // Sin medio elegido de entrada: el total es el precio de lista hasta que el
@@ -175,7 +175,7 @@ export function InstallmentCalculator({
                 } ${sinInteresMax > 0 ? "font-black" : ""}`}
               >
                 {/* "x3 sin interés" a la vista en el mosaico: que se entienda de entrada cuántas cuotas son sin interés. */}
-                {g === EFECTIVO_GRUPO ? "10% OFF" : sinInteresMax > 0 ? `x${sinInteresMax} sin interés` : "En cuotas"}
+                {sinInteresMax > 0 ? `x${sinInteresMax} sin interés` : "En cuotas"}
               </span>
             </button>
           );
@@ -202,11 +202,9 @@ export function InstallmentCalculator({
                       {n > 1 ? `${n} cuotas de ${formatPrice(t / n)}` : formatPrice(t)}
                     </p>
                     <p className={`text-xs font-semibold ${sinInt || g === EFECTIVO_GRUPO ? "text-emerald-700" : "text-slate-500"}`}>
-                      {g === EFECTIVO_GRUPO
-                        ? "10% de descuento pagando en efectivo en el local y haciendo el servicio"
-                        : sinInt
-                          ? `Sin interés · total ${formatPrice(t)}`
-                          : `Total ${formatPrice(t)}`}
+                      {sinInt
+                        ? `Sin interés · total ${formatPrice(t)}`
+                        : `Total ${formatPrice(t)}`}
                     </p>
                   </div>
                 );
@@ -273,11 +271,10 @@ export function InstallmentCalculator({
               <span className="text-slate-500">Elegí un medio de pago para ver las cuotas.</span>
             )}
           </div>
-          {(notaPrecio || esEfectivo) && (
+          {notaPrecio && (
             <p className="mt-2 text-xs text-slate-500">
               {notaPrecio}
-              {esEfectivo && " El 10% de descuento aplica a toda la compra pagando en efectivo en el local y realizando el servicio (colocación, alineado o balanceo)."}
-            </p>
+                          </p>
           )}
         </div>
         {onShare && (
