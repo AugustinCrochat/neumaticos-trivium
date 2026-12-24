@@ -240,7 +240,6 @@ export const BRANCHES: Branch[] = [
     postalCode: "B1754AZW",
     neighborhood: "San Justo",
     provisorio: true,
-    apertura: "en enero",
     areaServed: [
       "San Justo",
       "Ramos Mejía",

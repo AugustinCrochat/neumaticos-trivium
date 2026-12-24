@@ -21,7 +21,7 @@ const FAQS = [
   {
     question: "¿Dónde van a estar los locales de Neumáticos Trivium en Buenos Aires?",
     answer:
-      "En Av. General Enrique Mosconi 248, Lomas del Mirador (pegado a la General Paz, abre en diciembre) y en Pres. Juan Domingo Perón 2847, San Justo, La Matanza (abre en enero). Mientras tanto podés ver el catálogo y consultar por WhatsApp.",
+      "En Av. General Enrique Mosconi 248, Lomas del Mirador (pegado a la General Paz, abre en diciembre) y en Pres. Juan Domingo Perón 2847, San Justo, La Matanza (ya abrió). Mientras tanto podés ver el catálogo y consultar por WhatsApp.",
   },
   {
     question: "¿Puedo ver los precios antes de ir?",
@@ -95,7 +95,7 @@ export default function Page() {
         <Link href="/neumaticos-en/lomas-del-mirador">Lomas del Mirador</Link> queda en Av. General
         Enrique Mosconi 248, pegado a la General Paz, y abre en diciembre. El de{" "}
         <Link href="/neumaticos-en/san-justo">San Justo</Link> queda en Pres. Juan Domingo Perón
-        2847, en La Matanza, y abre en enero. Atenderemos de lunes a sábados de 9 a 19 horas.
+        2847, en La Matanza, y ya está abierto. Atendemos de lunes a sábados de 9 a 19 horas.
       </p>
       <p>
         Mientras tanto, mirá el <Link href="/catalogo">catálogo</Link> con precios publicados,

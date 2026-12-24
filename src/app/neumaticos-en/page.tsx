@@ -34,7 +34,7 @@ const FAQS: Faq[] = [
   {
     question: "¿Las sucursales de Buenos Aires y Santa Fe ya abrieron?",
     answer:
-      "Todavía no: Lomas del Mirador abre en diciembre, y San Justo y Santa Fe en enero. Mientras tanto podés ver precios y medidas en la web, y consultarnos por WhatsApp. El local que hoy atiende al público es el de Argüello, en Córdoba.",
+      "San Justo ya abrió; Lomas del Mirador abre en diciembre y Santa Fe en enero. Mientras tanto podés ver precios y medidas en la web, y consultarnos por WhatsApp. El local que hoy atiende al público es el de Argüello, en Córdoba.",
   },
   {
     question: "¿Cuánto cuesta la colocación?",
