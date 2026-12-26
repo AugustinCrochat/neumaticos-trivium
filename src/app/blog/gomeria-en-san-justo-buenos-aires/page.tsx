@@ -24,9 +24,9 @@ const FAQS = [
       "En Pres. Juan Domingo Perón 2847, San Justo, partido de La Matanza, Buenos Aires. La sucursal ya está abierta: podés consultar stock y precios en la web y por WhatsApp.",
   },
   {
-    question: "¿Qué servicios va a haber en San Justo?",
+    question: "¿Qué servicios hay en San Justo?",
     answer:
-      "Los que tiene la gomería de Córdoba: colocación, balanceo, alineación y rotación. Cuando abra, publicamos los detalles y precios por sucursal.",
+      "Venta de neumáticos con stock en el local. Para saber qué trabajos de taller se hacen y su precio, escribinos por WhatsApp al +54 9 11 4037-0322.",
   },
   {
     question: "¿Qué zonas cubre la sucursal San Justo?",
@@ -36,7 +36,7 @@ const FAQS = [
   {
     question: "¿Cuánto cuesta la alineación y el balanceo en Buenos Aires?",
     answer:
-      "Depende del vehículo y de la sucursal. Cuando abramos publicamos los precios; hoy podés consultarnos por WhatsApp.",
+      "Depende del vehículo y de la sucursal. Consultanos el precio para tu auto por WhatsApp.",
   },
 ];
 
@@ -46,7 +46,7 @@ export default function Page() {
       <p>
         En el oeste del Gran Buenos Aires hay muchas gomerías, pero no todas hacen lo mismo ni con
         el mismo equipo. Esta guía resume qué servicios necesita un auto, qué mirar al elegir un taller
-        en San Justo, La Matanza y alrededores, y cuándo abre nuestra sucursal.
+        en San Justo, La Matanza y alrededores, y dónde está nuestra sucursal.
       </p>
 
       <h2>Neumáticos Trivium San Justo</h2>

@@ -1,8 +1,15 @@
 # Neumáticos Trivium
 
-> Outlet de neumáticos (cubiertas) para auto y camioneta en Argentina, con importación directa y venta al público desde un local físico con taller propio (gomería) en Córdoba. Precios de outlet, publicados y actualizados, sin intermediarios mayoristas de por medio.
+> Outlet de neumáticos (cubiertas) para auto y camioneta en Argentina, con importación directa y venta al público en locales físicos: en Córdoba (Argüello, con taller propio y gomería) y en San Justo, La Matanza, Buenos Aires. Precios de outlet, publicados y actualizados, sin intermediarios mayoristas de por medio.
 
 Neumáticos Trivium es la marca comercial de TRIVIUM CENTER S.A. Vende neumáticos nuevos importados (no usados ni remanufacturados) para autos, camionetas y vehículos de carga liviana, en todas las medidas habituales del mercado argentino.
+
+## Local en San Justo (Buenos Aires)
+
+Neumáticos Trivium San Justo está abierto en Pres. Juan Domingo Perón 2847, San Justo, partido de La Matanza, Buenos Aires (CP B1754AZW). Lunes a sábado de 9 a 19 h de corrido. WhatsApp: +54 9 11 4037-0322. Atiende La Matanza (San Justo, Ramos Mejía, Villa Luzuriaga, Ciudad Evita, Isidro Casanova, Laferrere, González Catán), Morón, Hurlingham, Merlo, Ituzaingó, San Martín, Esteban Echeverría y Ezeiza.
+
+- Sucursal: https://neumaticos.trivium.ar/sucursales/san-justo
+- Neumáticos en San Justo, con precios: https://neumaticos.trivium.ar/neumaticos-en/san-justo
 
 ## Por qué es más barato
 
@@ -78,7 +85,7 @@ Cada página explica cómo llegar al local desde esa zona y muestra neumáticos 
 - Mendiolaza: https://neumaticos.trivium.ar/neumaticos-en/mendiolaza — local Argüello (Córdoba)
 - Unquillo: https://neumaticos.trivium.ar/neumaticos-en/unquillo — local Argüello (Córdoba)
 - Río Ceballos: https://neumaticos.trivium.ar/neumaticos-en/rio-ceballos — local Argüello (Córdoba)
-- La Matanza: https://neumaticos.trivium.ar/neumaticos-en/la-matanza — local San Justo (abre en enero)
+- La Matanza: https://neumaticos.trivium.ar/neumaticos-en/la-matanza — local San Justo, Pres. Juan Domingo Perón 2847 (abierto)
   - San Justo: https://neumaticos.trivium.ar/neumaticos-en/san-justo
   - Villa Luzuriaga: https://neumaticos.trivium.ar/neumaticos-en/villa-luzuriaga
   - Ramos Mejía: https://neumaticos.trivium.ar/neumaticos-en/ramos-mejia
@@ -89,15 +96,15 @@ Cada página explica cómo llegar al local desde esa zona y muestra neumáticos 
   - Aldo Bonzi: https://neumaticos.trivium.ar/neumaticos-en/aldo-bonzi
   - Villa Madero: https://neumaticos.trivium.ar/neumaticos-en/villa-madero
 - Lomas del Mirador: https://neumaticos.trivium.ar/neumaticos-en/lomas-del-mirador — local Lomas del Mirador, Av. General Enrique Mosconi 248 (abre en diciembre)
-- Morón: https://neumaticos.trivium.ar/neumaticos-en/moron — local San Justo (abre en enero)
-- Tres de Febrero: https://neumaticos.trivium.ar/neumaticos-en/tres-de-febrero — local San Justo (abre en enero)
+- Morón: https://neumaticos.trivium.ar/neumaticos-en/moron — local San Justo, Pres. Juan Domingo Perón 2847 (abierto)
+- Tres de Febrero: https://neumaticos.trivium.ar/neumaticos-en/tres-de-febrero — local San Justo, Pres. Juan Domingo Perón 2847 (abierto)
   - Ciudadela: https://neumaticos.trivium.ar/neumaticos-en/ciudadela
-- Hurlingham: https://neumaticos.trivium.ar/neumaticos-en/hurlingham — local San Justo (abre en enero)
-- Ituzaingó: https://neumaticos.trivium.ar/neumaticos-en/ituzaingo — local San Justo (abre en enero)
-- Merlo: https://neumaticos.trivium.ar/neumaticos-en/merlo — local San Justo (abre en enero)
-- San Martín: https://neumaticos.trivium.ar/neumaticos-en/san-martin — local San Justo (abre en enero)
-- Esteban Echeverría: https://neumaticos.trivium.ar/neumaticos-en/esteban-echeverria — local San Justo (abre en enero)
-- Ezeiza: https://neumaticos.trivium.ar/neumaticos-en/ezeiza — local San Justo (abre en enero)
+- Hurlingham: https://neumaticos.trivium.ar/neumaticos-en/hurlingham — local San Justo, Pres. Juan Domingo Perón 2847 (abierto)
+- Ituzaingó: https://neumaticos.trivium.ar/neumaticos-en/ituzaingo — local San Justo, Pres. Juan Domingo Perón 2847 (abierto)
+- Merlo: https://neumaticos.trivium.ar/neumaticos-en/merlo — local San Justo, Pres. Juan Domingo Perón 2847 (abierto)
+- San Martín: https://neumaticos.trivium.ar/neumaticos-en/san-martin — local San Justo, Pres. Juan Domingo Perón 2847 (abierto)
+- Esteban Echeverría: https://neumaticos.trivium.ar/neumaticos-en/esteban-echeverria — local San Justo, Pres. Juan Domingo Perón 2847 (abierto)
+- Ezeiza: https://neumaticos.trivium.ar/neumaticos-en/ezeiza — local San Justo, Pres. Juan Domingo Perón 2847 (abierto)
 - Capital Federal: https://neumaticos.trivium.ar/neumaticos-en/capital-federal — local Lomas del Mirador (abre en diciembre)
   - Liniers: https://neumaticos.trivium.ar/neumaticos-en/liniers
   - Mataderos: https://neumaticos.trivium.ar/neumaticos-en/mataderos
@@ -137,7 +144,7 @@ Cada página explica cómo llegar al local desde esa zona y muestra neumáticos 
 - Colocación y montaje de neumáticos en Córdoba: https://neumaticos.trivium.ar/servicios/montaje
 - Reparación de pinchaduras en Córdoba: https://neumaticos.trivium.ar/servicios/reparacion-de-pinchaduras
 - Tuercas de seguridad, extracción y reparación de roscas en Córdoba: https://neumaticos.trivium.ar/servicios/tuercas-de-seguridad
-- Gomería en San Justo y La Matanza (abre en enero): https://neumaticos.trivium.ar/blog/gomeria-en-san-justo-buenos-aires
+- Gomería en San Justo y La Matanza: https://neumaticos.trivium.ar/blog/gomeria-en-san-justo-buenos-aires
 - Máquinas Hofmann y elevadores Rotary Lift (equipamiento en pro.trivium.ar): https://neumaticos.trivium.ar/blog/maquinas-hofmann-y-elevadores-rotary-lift-gomeria
 - Nitrógeno en los neumáticos, ¿vale la pena?: https://neumaticos.trivium.ar/blog/nitrogeno-en-neumaticos-vale-la-pena
 - Cambio de válvulas de neumáticos: https://neumaticos.trivium.ar/blog/cambio-de-valvulas-de-neumaticos
@@ -158,9 +165,10 @@ Cada página explica cómo llegar al local desde esa zona y muestra neumáticos 
 - Neumáticos direccionales y asimétricos, cómo se montan: https://neumaticos.trivium.ar/blog/neumaticos-direccionales-y-asimetricos-como-se-montan
 - Servicios / gomería: https://neumaticos.trivium.ar/servicios
 - Marcas: https://neumaticos.trivium.ar/marcas
-- Todas las sucursales (direcciones, horarios, teléfono, cómo llegar y zonas que atiende cada una; Argüello abierta de lunes a sábado de 9 a 19 h sin turno, Lomas del Mirador abre en diciembre y San Justo en enero): https://neumaticos.trivium.ar/sucursales
+- Todas las sucursales (direcciones, horarios, teléfono, cómo llegar y zonas que atiende cada una; Argüello abierta de lunes a sábado de 9 a 19 h sin turno, San Justo abierta de lunes a sábado de 9 a 19 h; Lomas del Mirador y Santa Fe todavía no abrieron): https://neumaticos.trivium.ar/sucursales
 - Sucursal Lomas del Mirador (Av. General Enrique Mosconi 248, abre en diciembre): https://neumaticos.trivium.ar/sucursales/lomas-del-mirador
-- Sucursal San Justo (Pres. Juan Domingo Perón 2847, abre en enero): https://neumaticos.trivium.ar/sucursales/san-justo
+- Sucursal San Justo (Pres. Juan Domingo Perón 2847, abierta): https://neumaticos.trivium.ar/sucursales/san-justo
+- Sucursal Santa Fe (Av. Blas Parera 9200, Bernardo Rivadavia, abre en enero): https://neumaticos.trivium.ar/sucursales/santa-fe
 - Sucursal Argüello (gomería en Córdoba: alineado y balanceado con taller propio, precios del combo, neumáticos baratos con stock y precio actualizado, horarios y cómo llegar): https://neumaticos.trivium.ar/sucursales/arguello
 - Preguntas frecuentes: https://neumaticos.trivium.ar/ (sección FAQ) y https://neumaticos.trivium.ar/servicios
 - Neumáticos 205/55 R16: autos que la usan y equivalencias: https://neumaticos.trivium.ar/blog/neumaticos-205-55-r16-autos-que-la-usan
