@@ -26,7 +26,7 @@ const FAQS = [
   {
     question: "¿Qué servicios hay en San Justo?",
     answer:
-      "Venta de neumáticos con stock en el local. Para saber qué trabajos de taller se hacen y su precio, escribinos por WhatsApp al +54 9 11 4037-0322.",
+      "Venta de neumáticos con stock en el local. Para saber qué trabajos de taller se hacen y su precio, escribinos por WhatsApp al +54 9 11 6123-9563.",
   },
   {
     question: "¿Qué zonas cubre la sucursal San Justo?",
@@ -94,7 +94,7 @@ export default function Page() {
 
       <h2>Neumáticos para zona oeste</h2>
       <p>
-        Mientras abrimos, podés buscar tu medida y reservar. También armamos landings por zona:{" "}
+        Podés buscar tu medida y reservar. También armamos landings por zona:{" "}
         <Link href="/neumaticos-en/san-justo">San Justo</Link>,{" "}
         <Link href="/neumaticos-en/la-matanza">La Matanza</Link>,{" "}
         <Link href="/neumaticos-en/moron">Morón</Link> y{" "}

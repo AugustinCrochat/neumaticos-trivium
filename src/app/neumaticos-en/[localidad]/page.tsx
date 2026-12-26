@@ -380,7 +380,7 @@ export default async function LocalidadPage({ params }: Props) {
         </div>
       </section>
 
-      {!branch.provisorio && <LocalPhotos zona={localidad.name} />}
+      {branch.id === DEFAULT_BRANCH_ID && <LocalPhotos zona={localidad.name} />}
 
       {/* Servicios: solo con taller confirmado */}
       {!branch.provisorio && (

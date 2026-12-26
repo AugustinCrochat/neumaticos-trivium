@@ -211,8 +211,8 @@ export const BRANCHES: Branch[] = [
       "Monte Castro",
       "Vélez Sársfield",
     ],
-    // WhatsApp/teléfono: mismo número provisorio que San Justo hasta tener el
-    // de la sucursal (es el que figura en el perfil de Google). Perfil de
+    // WhatsApp/teléfono: número provisorio hasta tener el de la sucursal (es el
+    // que figura en el perfil de Google). Perfil de
     // Google Business nuevo (2026-12-06): CID 4225033336512448319, place ID
     // ChIJfdgeCJHJvJURPwcCM29Vojo. Pendiente: googleStoreCode (vincular el
     // perfil en Merchant Center > Información de empresa > Tiendas).
@@ -239,7 +239,6 @@ export const BRANCHES: Branch[] = [
     // reclamar esa ficha (no heredar reseñas de otra marca; decisión 2026-12-06).
     postalCode: "B1754AZW",
     neighborhood: "San Justo",
-    provisorio: true,
     areaServed: [
       "San Justo",
       "Ramos Mejía",
@@ -258,13 +257,12 @@ export const BRANCHES: Branch[] = [
       "Ezeiza",
       "La Matanza",
     ],
-    // WhatsApp/teléfono: número personal de Augustin, provisorio hasta tener el
-    // de la sucursal. El horario es el mismo que el de Argüello (confirmado).
-    // Pendiente de googleStoreCode, reviewUrl y googleMapsEmbedUrl (salen del
-    // perfil de Google Business); sin googleStoreCode queda fuera del feed de
-    // inventario local.
-    phone: "+54 9 11 4037-0322",
-    whatsapp: "5491140370322",
+    // WhatsApp/teléfono: línea propia de la sucursal (2026-12-25). El horario es
+    // el mismo que el de Argüello (confirmado). Pendiente de googleStoreCode,
+    // reviewUrl y googleMapsEmbedUrl (salen del perfil de Google Business); sin
+    // googleStoreCode queda fuera del feed de inventario local.
+    phone: "+54 9 11 6123-9563",
+    whatsapp: "5491161239563",
     hours: "Lun–Sáb 9–19h (de corrido)",
     schedule: [{ days: [1, 2, 3, 4, 5, 6], open: "09:00", close: "19:00" }],
     mapUrl: "https://www.google.com/maps/search/?api=1&query=-34.6736285,-58.5606326",
