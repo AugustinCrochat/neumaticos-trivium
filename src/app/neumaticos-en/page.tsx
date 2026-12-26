@@ -15,7 +15,7 @@ import { poolShare } from "@/lib/share-image";
 const PATH = "/neumaticos-en";
 const TITLE = "Neumáticos baratos en Córdoba, Buenos Aires y Santa Fe: zonas donde atendemos";
 const DESCRIPTION =
-  "Neumáticos nuevos a precio de outlet con local y gomería propia en Córdoba (Argüello, Villa Allende, Saldán, La Calera y Sierras Chicas) y sucursales por abrir en Buenos Aires (San Justo, Lomas del Mirador y zona oeste) y en Santa Fe capital. Elegí tu zona.";
+  "Neumáticos nuevos a precio de outlet con local y gomería propia en Córdoba (Argüello, Villa Allende, Saldán, La Calera y Sierras Chicas) en San Justo (La Matanza, zona oeste de Buenos Aires) y sucursales por abrir en Lomas del Mirador y Santa Fe capital. Elegí tu zona.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -29,12 +29,12 @@ const FAQS: Faq[] = [
   {
     question: "¿En qué zonas venden neumáticos?",
     answer:
-      "En Córdoba tenemos local a la calle con gomería propia en Argüello (Av. Donato Álvarez 7971), y atendemos Córdoba Capital, Villa Allende, Saldán, La Calera, Mendiolaza, Unquillo, Río Ceballos y Sierras Chicas. En Buenos Aires estamos abriendo sucursales en San Justo y Lomas del Mirador para La Matanza, la zona oeste y el límite con Capital Federal.",
+      "En Córdoba tenemos local a la calle con gomería propia en Argüello (Av. Donato Álvarez 7971), y atendemos Córdoba Capital, Villa Allende, Saldán, La Calera, Mendiolaza, Unquillo, Río Ceballos y Sierras Chicas. En Buenos Aires está abierto el local de San Justo (Pres. Juan Domingo Perón 2847), que atiende La Matanza y la zona oeste; el de Lomas del Mirador todavía no abrió.",
   },
   {
     question: "¿Las sucursales de Buenos Aires y Santa Fe ya abrieron?",
     answer:
-      "San Justo ya abrió; Lomas del Mirador abre en diciembre y Santa Fe en enero. Mientras tanto podés ver precios y medidas en la web, y consultarnos por WhatsApp. El local que hoy atiende al público es el de Argüello, en Córdoba.",
+      "San Justo ya abrió; Lomas del Mirador abre en diciembre y Santa Fe en enero. Hoy atienden al público los locales de Argüello, en Córdoba, y San Justo, en La Matanza. De los que faltan podés ver precios y medidas en la web y consultarnos por WhatsApp.",
   },
   {
     question: "¿Cuánto cuesta la colocación?",
@@ -44,7 +44,7 @@ const FAQS: Faq[] = [
   {
     question: "¿Hace falta turno?",
     answer:
-      "No. En Argüello atendemos por orden de llegada, de lunes a sábados. Si querés evitar espera, escribinos por WhatsApp antes de salir y te decimos cómo está el taller y si tu medida está en stock.",
+      "No. En Argüello y San Justo atendemos por orden de llegada, de lunes a sábados. Si querés evitar espera, escribinos por WhatsApp antes de salir y te decimos cómo está el taller y si tu medida está en stock.",
   },
   {
     question: "¿Hacen envíos a otras ciudades?",
@@ -88,7 +88,7 @@ export default function ZonasPage() {
               description: DESCRIPTION,
               url: absoluteUrl(PATH),
               inLanguage: "es-AR",
-              dateModified: "2026-11-03",
+              dateModified: "2026-12-25",
               isPartOf: { "@id": `${SITE_URL}/#website` },
               about: { "@id": ORGANIZATION_ID },
               speakable: { "@type": "SpeakableSpecification", cssSelector: ["[data-speakable]"] },
@@ -130,8 +130,8 @@ export default function ZonasPage() {
           </h1>
           <p data-speakable className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 md:text-xl">
             Neumáticos nuevos de importación directa, con precio y stock publicados. Tenemos local con gomería propia en{" "}
-            <strong className="text-white">{principal.neighborhood ?? principal.city}, Córdoba</strong>, y estamos abriendo
-            sucursales en <strong className="text-white">Buenos Aires</strong> (Lomas del Mirador y San Justo) y en <strong className="text-white">Santa Fe</strong> capital. Elegí tu zona.
+            <strong className="text-white">{principal.neighborhood ?? principal.city}, Córdoba</strong> y en{" "}
+            <strong className="text-white">San Justo, Buenos Aires</strong>. Próximamente, Lomas del Mirador y Santa Fe capital. Elegí tu zona.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <WhatsAppLink
@@ -150,7 +150,7 @@ export default function ZonasPage() {
       <section className="border-b border-slate-200 bg-slate-50">
         <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-px bg-slate-200 md:grid-cols-4">
           {[
-            [String(BRANCHES.length), "locales: 1 abierto y " + (BRANCHES.length - 1) + " por abrir"],
+            [String(BRANCHES.length), `locales: ${BRANCHES.filter((b) => !b.apertura).length} abiertos y ${BRANCHES.filter((b) => b.apertura).length} por abrir`],
             [String(LOCALIDADES.length), "zonas con página propia"],
             ["$0", "colocación al comprar en el local"],
             ["1 año", "de garantía en todas las marcas"],

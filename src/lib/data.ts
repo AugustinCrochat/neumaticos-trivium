@@ -187,6 +187,15 @@ export const SERVICES: Service[] = [
 // actual. Las más útiles para alguien que está por comprar van arriba.
 const BLOG_POSTS_BASE: BlogPost[] = [
   {
+    id: "114",
+    title: "Neumáticos Trivium en San Justo: dirección, horario y precios de gomería",
+    excerpt: "El local de La Matanza está abierto en Pres. Juan Domingo Perón 2847: neumáticos nuevos con precio publicado y taller de alineación y balanceo, sin turno.",
+    imageUrl: "",
+    date: "2026-12-25",
+    slug: "neumaticos-trivium-san-justo-direccion-horario-y-precios",
+    category: "Guías",
+  },
+  {
     id: "113",
     title: "«8 telas»: qué significa el PR en una cubierta de carga y por qué ya no son telas",
     excerpt: "El 8PR ya no cuenta capas: es una resistencia equivalente. Por qué dos cubiertas de 8 telas cargan distinto y qué número mirar en su lugar.",
@@ -612,7 +621,7 @@ const BLOG_POSTS_BASE: BlogPost[] = [
   {
     id: "33",
     title: "Gomería en San Justo y La Matanza: servicios y qué mirar antes de elegir",
-    excerpt: "Alineación, balanceo, rotación y arme y desarme en el oeste del Gran Buenos Aires, y cuándo abre Neumáticos Trivium San Justo.",
+    excerpt: "Alineación, balanceo, rotación y arme y desarme en el oeste del Gran Buenos Aires, con los precios de Neumáticos Trivium San Justo.",
     imageUrl: "/images/local/balanceadora-hofmann-geodyna-7800p-balanceando-rueda-de-camioneta-trivium-cordoba.webp",
     date: "2026-10-23",
     slug: "gomeria-en-san-justo-buenos-aires",
@@ -1154,7 +1163,7 @@ const BLOG_POSTS_BASE: BlogPost[] = [
   {
     id: "87",
     title: "Comprar neumáticos en Buenos Aires (zona oeste y Capital): qué comparar antes de pagar",
-    excerpt: "Cómo comparar presupuestos en La Matanza, el oeste del Gran Buenos Aires y el oeste de Capital, y dónde abren nuestros locales de Lomas del Mirador y San Justo.",
+    excerpt: "Cómo comparar presupuestos en La Matanza, el oeste del Gran Buenos Aires y el oeste de Capital, y dónde están nuestros locales de San Justo y Lomas del Mirador.",
     imageUrl: "/images/local/fachada-local-neumaticos-trivium-cordoba.webp",
     date: "2026-11-30",
     slug: "comprar-neumaticos-en-buenos-aires-zona-oeste",

@@ -53,10 +53,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return {};
   const { branch, nombre, ciudadCorta, service } = r;
   const abierta = !branch.apertura;
+  // Fuera de Córdoba el precio va en el título y la descripción.
+  const grupo = grupoPrecios(id);
+  const precio =
+    abierta && branch.id !== "arguello" && grupo && grupo !== "rotacion"
+      ? splitAutoCamioneta(await getServiciosPrecios(grupo, branch.id)).auto?.precio
+      : undefined;
   return {
-    title: `${nombre} en ${ciudadCorta}${abierta ? ": precio y sin turno" : `: abre ${branch.apertura}`}`,
+    title: `${nombre} en ${ciudadCorta}${abierta ? (precio ? `: ${formatPrecio(precio)}, sin turno` : ": precio y sin turno") : `: abre ${branch.apertura}`}`,
     description: resumen(
-      abierta
+      precio
+        ? `${nombre} en ${ciudadCorta}${branch.partido ? `, ${branch.partido}` : ""}: ${formatPrecio(precio)} en auto. ${branch.address}, ${branch.hours}, sin turno. ${service.description}`
+        : abierta
         ? `${nombre} en ${ciudadCorta}, en Neumáticos Trivium ${branch.shortName} (${branch.address}). ${service.description}`
         : `${nombre} en ${ciudadCorta}: Neumáticos Trivium ${branch.shortName} (${branch.address}) abre ${branch.apertura}. ${service.description}`
     ),
@@ -105,6 +113,11 @@ export default async function ServicioCiudadPage({ params }: Props) {
   const { auto, camioneta } = splitAutoCamioneta(precios);
   const preguntas = faqs(r, auto?.precio);
   const path = `/servicios/${id}/${ciudad}`;
+  // Zonas que llegan a este local, con minutos: enlaza las páginas de cada una.
+  const zonas =
+    abierta && branch.id !== "arguello"
+      ? LOCALIDADES.filter((l) => l.branchId === branch.id && l.slug !== ciudad).sort((a, b) => a.minutosHastaSucursal - b.minutosHastaSucursal)
+      : [];
   const wa = abierta
     ? waHref(branch.whatsapp, `Hola, quiero consultar por ${nombre.toLowerCase()} en ${branch.shortName}\n${SITE_URL}${path}`)
     : waHref(branch.whatsapp, mensajeAvisameApertura(branch.shortName));
@@ -122,6 +135,13 @@ export default async function ServicioCiudadPage({ params }: Props) {
           url: `${SITE_URL}${path}`,
           provider: { "@id": branchNodeId(branch) },
           areaServed: { "@type": "City", name: ciudadCorta },
+          ...(auto
+            ? {
+                offers: [["Auto", auto], ["Camioneta", camioneta]].flatMap(([name, p]) =>
+                  typeof p === "object" ? [{ "@type": "Offer", name, price: p.precio, priceCurrency: "ARS", url: `${SITE_URL}${path}` }] : [],
+                ),
+              }
+            : {}),
         }}
       />
       <div className="max-w-3xl mx-auto px-4 py-8 md:py-12">
@@ -178,6 +198,22 @@ export default async function ServicioCiudadPage({ params }: Props) {
             Ver qué incluye
           </Link>
         </div>
+
+        {zonas.length > 0 && (
+          <section className="mt-10">
+            <h2 className="mb-3 text-xl font-black text-navy-900">Desde dónde se llega al local de {ciudadCorta}</h2>
+            <ul className="grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+              {zonas.map((l) => (
+                <li key={l.slug}>
+                  <Link href={`/neumaticos-en/${l.slug}`} className="font-bold text-orange-700 underline underline-offset-4">
+                    {l.name}
+                  </Link>{" "}
+                  <span className="text-slate-500">a unos {l.minutosHastaSucursal} min</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="mt-10">
           <FaqSection faqs={preguntas} />

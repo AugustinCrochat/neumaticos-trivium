@@ -27,6 +27,10 @@ import Image from "next/image";
 import { SizeOrVehicleSearch } from "@/components/ui/SizeOrVehicleSearch";
 import { GoogleRatingBadge } from "@/components/ui/GoogleRatingBadge";
 import { BLOG_POSTS } from "@/lib/data";
+import { datosSucursal, type DatosSucursal } from "../../sucursales/[id]/datos";
+import { PreciosGomeria } from "../PreciosGomeria";
+import { formatPrecio } from "@/lib/servicios";
+import { COMBO_ID } from "@/lib/servicios-seo";
 
 /**
  * Landings de SEO local: "neumáticos en Villa Allende", "gomería en Saldán".
@@ -42,8 +46,9 @@ import { BLOG_POSTS } from "@/lib/data";
  * doorway pages y puede desindexar todo el conjunto: el contenido propio no es
  * decorativo acá, es lo que sostiene la estrategia.
  *
- * Leen el catálogo (DEFAULT_BRANCH_ID, como el resto de las landings de SEO)
- * solo para el carrusel de productos, y como el sitio es estático sin ISR eso
+ * Leen el catálogo del local que atiende la zona (el de la sucursal por defecto
+ * mientras no abrió) para el carrusel y los precios, y como el sitio es
+ * estático sin ISR eso
  * ocurre en el build: el refresco de stock y precios es el redeploy del cron.
  * El stock en vivo lo corrige LiveStockProvider en el cliente.
  */
@@ -55,10 +60,27 @@ export function generateStaticParams() {
   return LOCALIDADES.map((l) => ({ localidad: l.slug }));
 }
 
-function tituloLocal(localidad: Localidad): string {
+/**
+ * Zona atendida por un local abierto fuera de Córdoba (hoy San Justo): tiene
+ * precios propios y su público busca "gomería + zona" (Search Console 12/2026:
+ * "gomeria ramos mejia" y "gomeria moron" superan a "neumaticos + zona").
+ */
+function conPreciosPropios(branch: ReturnType<typeof getBranchForLocalidad>): boolean {
+  return branch.id !== DEFAULT_BRANCH_ID && !branch.provisorio && !branch.apertura;
+}
+
+function tituloLocal(localidad: Localidad, datos?: DatosSucursal): string {
   // "Baratos" es el modificador de precio con más volumen de búsqueda junto a
   // "neumáticos", y no aparecía en ningún título de esta serie de landings.
   const sucursal = getBranchForLocalidad(localidad);
+  if (conPreciosPropios(sucursal)) {
+    if (localidad.slug === sucursal.id) {
+      return datos?.desde
+        ? `Neumáticos baratos en ${localidad.name} desde ${formatPrecio(datos.desde)} y gomería`
+        : `Neumáticos baratos y gomería en ${localidad.name}`;
+    }
+    return `Gomería y neumáticos para ${localidad.name}, a ${localidad.minutosHastaSucursal} min`;
+  }
   if (sucursal.provisorio) {
     return localidad.esCabecera
       ? // "gomería san justo" tiene más impresiones que "neumáticos san justo" (GSC 12/2026).
@@ -79,8 +101,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!localidad) return {};
 
   const branch = getBranchForLocalidad(localidad);
-  const title = tituloLocal(localidad);
-  const description = branch.provisorio
+  const datos = conPreciosPropios(branch) ? await datosSucursal(branch) : undefined;
+  const title = tituloLocal(localidad, datos);
+  const precios = [
+    datos?.desde ? `neumáticos desde ${formatPrecio(datos.desde)}` : "neumáticos nuevos",
+    datos?.combo.auto ? `alineación + 4 balanceos ${formatPrecio(datos.combo.auto.precio)}` : "alineación y balanceo",
+  ].join(" y ");
+  const description = datos
+    ? `${localidad.slug === branch.id ? "Gomería en" : "Gomería para"} ${localidad.name}: ${precios} en ${branch.address}, ${branch.city}. Sin turno.`
+    : branch.provisorio
     ? `Neumáticos baratos para ${localidad.name} a precio de importación directa. ` +
       `Mirá medidas y precios en la web y pasá por nuestro local de ${branch.address}, ${branch.city}.`
     : localidad.esCabecera && localidad.incluye?.length
@@ -104,7 +133,43 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function buildFaqs(localidad: Localidad, branch: ReturnType<typeof getBranchForLocalidad>): Faq[] {
+function buildFaqs(localidad: Localidad, branch: ReturnType<typeof getBranchForLocalidad>, datos?: DatosSucursal): Faq[] {
+  if (datos) {
+    const combo = datos.combo.auto;
+    const esLocal = localidad.slug === branch.id;
+    return [
+      {
+        question: esLocal ? `¿Dónde queda la gomería de ${SITE_NAME} en ${localidad.name}?` : `¿Hay una gomería de ${SITE_NAME} cerca de ${localidad.name}?`,
+        answer:
+          `${esLocal ? "Está" : `En ${localidad.name} no tenemos local: el que atiende la zona está`} en ${branch.address}, ${branch.city}` +
+          `${branch.partido ? `, partido de ${branch.partido}` : ""}, a unos ${localidad.minutosHastaSucursal} minutos en auto. ` +
+          `Abre ${branch.hours.toLowerCase()}, por orden de llegada y sin turno. WhatsApp: ${branch.phone}.`,
+      },
+      {
+        question: `¿Cuánto salen los neumáticos en ${branch.shortName}?`,
+        answer: datos.desde
+          ? `Los neumáticos nuevos arrancan en ${formatPrecio(datos.desde)} por unidad y cada medida tiene su precio publicado en la web, igual al del mostrador. Comprándolos en el local, el arme, el desarme y las válvulas van sin cargo.`
+          : `Cada medida tiene su precio publicado en la web, igual al del mostrador.`,
+      },
+      {
+        question: `¿Cuánto sale la alineación y el balanceo en ${branch.shortName}?`,
+        answer:
+          (combo ? `El combo de alineación y 4 balanceos con rotación sale ${formatPrecio(combo.precio)} para auto` : "Consultá el precio por WhatsApp") +
+          (datos.combo.camioneta ? ` y ${formatPrecio(datos.combo.camioneta.precio)} para camioneta.` : ".") +
+          (datos.alineacion.auto ? ` La alineación sola de auto, ${formatPrecio(datos.alineacion.auto.precio)}.` : ""),
+      },
+      {
+        question: "¿Los neumáticos tienen garantía?",
+        answer: "Sí. Son neumáticos nuevos con los índices de carga y velocidad marcados en el flanco y un año de garantía por defecto de fabricación, que se gestiona en el local.",
+      },
+      {
+        question: `¿Hacen envíos a ${localidad.name}?`,
+        answer:
+          `Sí, se puede comprar por la web: el envío es gratis desde $${FREE_SHIPPING_THRESHOLD.toLocaleString("es-AR")} y cuesta $${SHIPPING_FLAT_RATE.toLocaleString("es-AR")} por debajo. ` +
+          `Si podés llegar al local conviene retirarlos ahí, porque salís con las ruedas puestas.`,
+      },
+    ];
+  }
   // Sucursal con datos sin confirmar: solo lo que es cierto para cualquier
   // local de Trivium (importación directa, garantía) y la ubicación real.
   if (branch.provisorio) {
@@ -175,8 +240,11 @@ export default async function LocalidadPage({ params }: Props) {
   const branch = getBranchForLocalidad(localidad);
   const medidas = MEDIDAS_PRIORITARIAS.slice(0, 12);
   // Lo más vendido primero, y a igual venta el más barato: el carrusel tiene
-  // que abrir con lo que más probablemente convierte.
-  const todos = await getProductosDesdePOS(DEFAULT_BRANCH_ID);
+  // que abrir con lo que más probablemente convierte. Con el local abierto, su
+  // propio stock y precios; antes mostraba los de Córdoba en San Justo.
+  const abierta = !branch.provisorio && !branch.apertura;
+  const datos = conPreciosPropios(branch) ? await datosSucursal(branch) : undefined;
+  const todos = await getProductosDesdePOS(abierta ? branch.id : DEFAULT_BRANCH_ID);
   const conStock = todos
     .filter((p) => p.enStock)
     .sort((a, b) => (b.vendidos ?? 0) - (a.vendidos ?? 0) || a.price - b.price);
@@ -213,7 +281,13 @@ export default async function LocalidadPage({ params }: Props) {
           )}
         </p>
         <h1 className="text-3xl font-black leading-tight text-navy-900 md:text-5xl">
-          {localidad.esCabecera && !branch.provisorio ? `Cubiertas en ${localidad.name}, barrio por barrio` : `Neumáticos baratos en ${localidad.name}`}
+          {datos
+            ? localidad.slug === branch.id
+              ? `Neumáticos baratos y gomería en ${localidad.name}`
+              : `Gomería y neumáticos baratos para ${localidad.name}`
+            : localidad.esCabecera && !branch.provisorio
+              ? `Cubiertas en ${localidad.name}, barrio por barrio`
+              : `Neumáticos baratos en ${localidad.name}`}
         </h1>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">{localidad.intro}</p>
         <p className="mt-4 max-w-3xl leading-relaxed text-slate-600">{localidad.porQue}</p>
@@ -272,10 +346,12 @@ export default async function LocalidadPage({ params }: Props) {
             </>
           ) : (
             <>
-              Neumáticos Trivium vende neumáticos nuevos en {localidad.name} desde su local de <strong>{branch.shortName}</strong>{" "}
+              Neumáticos Trivium {datos && localidad.slug !== branch.id ? "atiende a clientes de" : "vende neumáticos nuevos en"} {localidad.name} desde su local de <strong>{branch.shortName}</strong>{" "}
               ({branch.address}, {branch.city}), a unos {localidad.minutosHastaSucursal} minutos. Horario: {branch.hours}, sin turno.
               Colocación y válvulas sin cargo al comprar ahí, alineación y balanceo en el mismo local y 1 año de garantía por defecto de
               fabricación.
+              {datos?.desde ? <> Neumáticos desde <strong>{formatPrecio(datos.desde)}</strong>.</> : null}
+              {datos?.combo.auto ? <> Alineación y 4 balanceos, <strong>{formatPrecio(datos.combo.auto.precio)}</strong> en auto.</> : null}
             </>
           )}
         </p>
@@ -303,6 +379,8 @@ export default async function LocalidadPage({ params }: Props) {
         <h2 className="mb-3 text-xl font-black text-navy-900">Encontrá tus neumáticos</h2>
         <SizeOrVehicleSearch compact lado hideLearnLink />
       </section>
+
+      {datos && <PreciosGomeria branch={branch} />}
 
       <LocalProductCarousel
         productos={conStock}
@@ -396,7 +474,7 @@ export default async function LocalidadPage({ params }: Props) {
           {SERVICES.map((service) => (
             <Link
               key={service.id}
-              href={`/servicios/${service.id}`}
+              href={datos ? `/servicios/${service.id}/${branch.id}` : `/servicios/${service.id}`}
               className="rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-orange-400"
             >
               <h3 className="font-black text-navy-900">{service.title}</h3>
@@ -440,11 +518,20 @@ export default async function LocalidadPage({ params }: Props) {
             ["Cubiertas de carga", "/neumaticos/carga", "/images/local/fiat-ducato-con-cubiertas-de-carga-nuevas-en-el-taller-trivium.webp"],
             ["Remises, taxis y apps", "/neumaticos-para-remises-taxis-y-uber", "/images/local/taxi-en-el-taller-neumaticos-trivium-cordoba.webp"],
             ["Alineado y balanceado", "/servicios", "/images/local/tecnico-colocando-target-de-alineacion-3d-en-auto-trivium-cordoba.webp"],
-          ].map(([t, href, img]) => (
+          ]
+            // La nota de remises habla del taller de Córdoba.
+            .filter(([, href]) => !datos || href !== "/neumaticos-para-remises-taxis-y-uber")
+            .map(([t, href, img]) =>
+              datos && href === "/servicios" ? ["Alineación y balanceo", `/servicios/${COMBO_ID}/${branch.id}`, img] : [t, href, img],
+            )
+            .map(([t, href, img]) => (
             <Link key={href} href={href} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-orange-400">
-              <span className="relative block aspect-[4/3] bg-slate-100">
-                <Image src={img} alt={t} fill className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 17vw" />
-              </span>
+              {/* Las fotos del taller de Córdoba sólo se muestran en sus páginas. */}
+              {!datos && (
+                <span className="relative block aspect-[4/3] bg-slate-100">
+                  <Image src={img} alt={t} fill className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 17vw" />
+                </span>
+              )}
               <span className="block p-3 text-sm font-black text-navy-900">{t} →</span>
             </Link>
           ))}
@@ -502,7 +589,7 @@ export default async function LocalidadPage({ params }: Props) {
       )}
 
       <FaqSection
-        faqs={buildFaqs(localidad, branch)}
+        faqs={buildFaqs(localidad, branch, datos)}
         title={`Preguntas frecuentes — ${localidad.name}`}
       />
 

@@ -25,9 +25,9 @@ function Flechas() {
   );
 }
 
-export async function BlogShopLinks({ slug }: { slug: string }) {
+export async function BlogShopLinks({ slug, branchId }: { slug: string; branchId?: string }) {
   const { shopIntro, shopLinks } = blogMeta(slug);
-  const [productos, servicios] = await Promise.all([getProductosDesdePOS(), getServiciosPrecios()]);
+  const [productos, servicios] = await Promise.all([getProductosDesdePOS(branchId), getServiciosPrecios(undefined, branchId)]);
   const taller = preciosTaller(servicios);
   return (
     <nav aria-label="Productos relacionados con esta nota" className="rounded-lg bg-black p-4 sm:p-5">
@@ -74,10 +74,10 @@ export async function BlogShopLinks({ slug }: { slug: string }) {
 }
 
 /** Vidriera con precio de hoy y, debajo, el buscador por medida o por auto. */
-export function BlogSearchCard({ slug, title = "¿Cuál es tu medida?", sinProductos = false }: { slug: string; title?: string; sinProductos?: boolean }) {
+export function BlogSearchCard({ slug, title = "¿Cuál es tu medida?", sinProductos = false, branchId }: { slug: string; title?: string; sinProductos?: boolean; branchId?: string }) {
   return (
     <>
-      <BlogVidriera slug={slug} sinProductos={sinProductos} />
+      <BlogVidriera slug={slug} sinProductos={sinProductos} branchId={branchId} />
       <section aria-label={title} className="my-10">
         <SizeOrVehicleSearch compact hideLearnLink />
       </section>

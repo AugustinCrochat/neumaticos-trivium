@@ -38,7 +38,7 @@ export const REGIONES: Region[] = [
     descripcion:
       "Nuestros locales de Buenos Aires: Lomas del Mirador (pegado a la General Paz) y San Justo, La Matanza. Zonas que atendemos, direcciones y catálogo con precios publicados.",
     intro:
-      "Estamos abriendo dos locales en el oeste del Gran Buenos Aires: Lomas del Mirador, pegado a la General Paz, y San Justo, en La Matanza. Mientras tanto podés ver el catálogo y consultar por WhatsApp.",
+      "El local de San Justo, en La Matanza, ya está abierto, con gomería propia. El de Lomas del Mirador, pegado a la General Paz, todavía no abrió: mientras tanto podés ver el catálogo y consultar por WhatsApp.",
     contexto:
       "La zona oeste y el oeste de Capital están a minutos de estos locales. Cada uno atiende las localidades y barrios cercanos; abajo está el detalle de cada zona.",
   },

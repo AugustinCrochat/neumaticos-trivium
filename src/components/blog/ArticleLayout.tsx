@@ -18,6 +18,7 @@ import { videosDeNota } from "@/lib/videos-notas";
 import { VideoShort } from "@/components/blog/VideoShort";
 import { absoluteUrl, ORGANIZATION_ID, SITE_NAME } from "@/lib/seo";
 import { WhatsAppSucursal } from "@/components/ui/SucursalBits";
+import { PreselectBranch } from "@/components/ui/PreselectBranch";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqSection } from "@/components/seo/FaqSection";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -62,6 +63,7 @@ export function ArticleLayout({
   readingMinutes,
   faqs,
   extras,
+  branchId,
   children,
 }: {
   slug: string;
@@ -76,12 +78,14 @@ export function ArticleLayout({
   faqs?: Faq[];
   /** Bloques con su propio estilo (no heredan la tipografía de la nota), después del texto y las preguntas. */
   extras?: ReactNode;
+  /** Local del que habla la nota: precios, cierre y contacto salen de él (si falta, Argüello). */
+  branchId?: string;
   children: ReactNode;
 }) {
   // Nota programada: hasta su fecha la URL no existe (ver publicacion.ts).
   const date = fechaDeNota(slug) ?? fechaPagina;
   if (!estaPublicada(date)) notFound();
-  const branch = BRANCHES[0];
+  const branch = BRANCHES.find((b) => b.id === branchId) ?? BRANCHES[0];
   // Primero las de la misma categoría: quien leyó de alineado sigue con alineado.
   const otras = BLOG_POSTS.filter((p) => p.slug !== slug);
   const relacionadas = [...otras.filter((p) => p.category === category), ...otras.filter((p) => p.category !== category)].slice(0, 3);
@@ -99,7 +103,8 @@ export function ArticleLayout({
   const searchAt = h2At.length >= 2 ? h2At[Math.min(2, h2At.length - 1)] : nodes.length;
   const antes = nodes.slice(0, searchAt);
   const despues = nodes.slice(searchAt);
-  if (figureAt >= 0) {
+  // En las notas de un local hay una sola foto propia (la fachada): no se repite.
+  if (figureAt >= 0 && !(branchId && meta.figure.src === meta.cover.src)) {
     antes.splice(
       figureAt,
       0,
@@ -156,6 +161,7 @@ export function ArticleLayout({
   return (
     <div className="min-h-screen bg-white">
       <JsonLd data={articleJsonLd} />
+      {branchId && <PreselectBranch branchId={branchId} />}
 
       {/* Encabezado en negro, como el header y la portada: la nota es parte del
           mismo local, no un blog aparte. */}
@@ -212,14 +218,14 @@ export function ArticleLayout({
           className={`rounded-lg ${meta.cover.tall ? "aspect-[4/3]" : "aspect-[16/9] sm:aspect-[2/1]"}`}
         />
         <div className="mt-5">
-          <BlogShopLinks slug={slug} />
+          <BlogShopLinks slug={slug} branchId={branchId} />
         </div>
       </div>
 
       <div className={`${COL} pt-4 ${TYPO}`}>{antes}</div>
 
       <div className={COL}>
-        <BlogSearchCard slug={slug} sinProductos={traeVidriera} />
+        <BlogSearchCard slug={slug} sinProductos={traeVidriera} branchId={branchId} />
       </div>
 
       <article className={`${COL} ${TYPO}`}>
@@ -239,15 +245,15 @@ export function ArticleLayout({
           </h2>
           <p className="!text-slate-300">
             {deTaller
-              ? `Alineado 3D y balanceado por orden de llegada en ${branch.address}, ${branch.city}. Mirá el precio y qué incluye antes de venir.`
+              ? `${branch.id === "arguello" ? "Alineado 3D y balanceado" : "Alineación y balanceo"} por orden de llegada en ${branch.address}, ${branch.city}. Mirá el precio y qué incluye antes de venir.`
               : `Buscá tu medida y mirá precio y stock al instante. Importamos directo de fábrica y los colocamos sin cargo en ${branch.address}, ${branch.city}.`}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href={deTaller ? `/servicios/${COMBO_ID}` : "/neumaticos"}
+              href={deTaller ? `/servicios/${COMBO_ID}${branch.id === "arguello" ? "" : `/${branch.id}`}` : "/neumaticos"}
               className="inline-flex min-h-12 items-center justify-center rounded-md bg-orange-500 px-6 text-sm font-black !text-white !no-underline transition-transform active:scale-[0.98] hover:bg-orange-600"
             >
-              {deTaller ? "Ver precio del alineado y balanceado" : "Buscar mi medida"}
+              {deTaller ? (branch.id === "arguello" ? "Ver precio del alineado y balanceado" : "Ver precio de alineación y balanceo") : "Buscar mi medida"}
             </Link>
             <Link
               href={deTaller ? "/neumaticos" : `/sucursales/${branch.id}`}
@@ -285,7 +291,7 @@ export function ArticleLayout({
       </div>
       <aside className="hidden lg:block">
         <div className="sticky top-24 pb-12 pt-8">
-          <BlogSidebar title={title} deTaller={deTaller} slug={slug} />
+          <BlogSidebar branchId={branchId} title={title} deTaller={deTaller} slug={slug} />
         </div>
       </aside>
       </div>

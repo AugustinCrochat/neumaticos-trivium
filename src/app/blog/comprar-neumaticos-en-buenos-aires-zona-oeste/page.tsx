@@ -7,21 +7,21 @@ import { blogShare } from "@/lib/blog-meta";
 const SLUG = "comprar-neumaticos-en-buenos-aires-zona-oeste";
 const TITLE = "Comprar neumáticos en Buenos Aires (zona oeste y Capital): qué comparar antes de pagar";
 const SUBTITLE =
-  "Cómo comparar presupuestos de cubiertas en La Matanza, el oeste del Gran Buenos Aires y el oeste de Capital, y dónde van a estar nuestros locales.";
+  "Cómo comparar presupuestos de cubiertas en La Matanza, el oeste del Gran Buenos Aires y el oeste de Capital, y dónde están nuestros locales.";
 
 export const metadata: Metadata = {
   ...blogShare(SLUG),
   title: TITLE,
   description:
-    resumen("Guía para comprar neumáticos en la zona oeste del Gran Buenos Aires y el oeste de Capital Federal: cómo comparar presupuestos, qué preguntar por colocación, fecha de fabricación (DOT) y garantía, y dónde abren Lomas del Mirador y San Justo."),
+    resumen("Guía para comprar neumáticos en la zona oeste del Gran Buenos Aires y el oeste de Capital Federal: cómo comparar presupuestos, qué preguntar por colocación, fecha de fabricación (DOT) y garantía, y dónde están los locales de San Justo y Lomas del Mirador."),
   alternates: canonical(`/blog/${SLUG}`),
 };
 
 const FAQS = [
   {
-    question: "¿Dónde van a estar los locales de Neumáticos Trivium en Buenos Aires?",
+    question: "¿Dónde están los locales de Neumáticos Trivium en Buenos Aires?",
     answer:
-      "En Av. General Enrique Mosconi 248, Lomas del Mirador (pegado a la General Paz, abre en diciembre) y en Pres. Juan Domingo Perón 2847, San Justo, La Matanza (ya abrió). Mientras tanto podés ver el catálogo y consultar por WhatsApp.",
+      "En Pres. Juan Domingo Perón 2847, San Justo, La Matanza (abierto de lunes a sábado de 9 a 19 h) y en Av. General Enrique Mosconi 248, Lomas del Mirador (pegado a la General Paz, todavía no abrió).",
   },
   {
     question: "¿Puedo ver los precios antes de ir?",
@@ -31,7 +31,7 @@ const FAQS = [
   {
     question: "¿Hay que sacar turno para colocar?",
     answer:
-      "En el local de Córdoba se atiende por orden de llegada, sin turno. Cuando abran los locales de Buenos Aires publicamos cómo funciona la atención en cada uno.",
+      "No. En el local de San Justo, igual que en el de Córdoba, se atiende por orden de llegada.",
   },
   {
     question: "¿Qué garantía tienen los neumáticos?",
@@ -47,11 +47,11 @@ const FAQS = [
 
 export default function Page() {
   return (
-    <ArticleLayout slug={SLUG} title={TITLE} subtitle={SUBTITLE} category="Guías" date="2026-11-30" readingMinutes={5} faqs={FAQS}>
+    <ArticleLayout slug={SLUG} title={TITLE} subtitle={SUBTITLE} category="Guías" date="2026-11-30" updated="2026-12-25" readingMinutes={5} faqs={FAQS}>
       <p>
         En el oeste del Gran Buenos Aires y en el oeste de Capital hay muchísimas opciones para
         comprar cubiertas, y los presupuestos pueden parecer parecidos y no serlo. Esta guía junta lo
-        que conviene preguntar antes de pagar, y cuenta dónde vamos a estar nosotros.
+        que conviene preguntar antes de pagar, y cuenta dónde estamos nosotros.
       </p>
 
       <h2>1. Qué incluye el precio</h2>
@@ -89,18 +89,17 @@ export default function Page() {
         de fabricación y se gestiona directo en el local, sin intermediarios.
       </p>
 
-      <h2>Dónde vamos a estar</h2>
+      <h2>Dónde estamos</h2>
       <p>
-        Estamos abriendo dos locales en la zona oeste. El de{" "}
-        <Link href="/neumaticos-en/lomas-del-mirador">Lomas del Mirador</Link> queda en Av. General
-        Enrique Mosconi 248, pegado a la General Paz, y abre en diciembre. El de{" "}
-        <Link href="/neumaticos-en/san-justo">San Justo</Link> queda en Pres. Juan Domingo Perón
-        2847, en La Matanza, y ya está abierto. Atendemos de lunes a sábados de 9 a 19 horas.
+        El local de <Link href="/neumaticos-en/san-justo">San Justo</Link> queda en Pres. Juan Domingo
+        Perón 2847, en La Matanza, y atiende de lunes a sábados de 9 a 19 horas, sin turno. El de{" "}
+        <Link href="/neumaticos-en/lomas-del-mirador">Lomas del Mirador</Link>, en Av. General Enrique
+        Mosconi 248, pegado a la General Paz, todavía no abrió.
       </p>
       <p>
-        Mientras tanto, mirá el <Link href="/catalogo">catálogo</Link> con precios publicados,
+        Antes de venir, mirá el <Link href="/catalogo">catálogo</Link> con precios publicados,
         revisá las <Link href="/ofertas">ofertas</Link> o escribinos por WhatsApp. Si querés saber
-        qué servicios va a haber, leé la guía de{" "}
+        qué servicios hay, leé la guía de{" "}
         <Link href="/blog/gomeria-en-san-justo-buenos-aires">gomería en San Justo y La Matanza</Link>{" "}
         o la de{" "}
         <Link href="/blog/gomeria-en-lomas-del-mirador-y-oeste-de-capital">Lomas del Mirador y oeste de Capital</Link>.

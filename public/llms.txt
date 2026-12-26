@@ -8,8 +8,15 @@ Neumáticos Trivium es la marca comercial de TRIVIUM CENTER S.A. Vende neumátic
 
 Neumáticos Trivium San Justo está abierto en Pres. Juan Domingo Perón 2847, San Justo, partido de La Matanza, Buenos Aires (CP B1754AZW). Lunes a sábado de 9 a 19 h de corrido. WhatsApp: +54 9 11 6123-9563. Tiene taller propio con los mismos trabajos que el local de Córdoba (colocación, balanceo, alineación, rotación y reparación de pinchaduras), por orden de llegada y sin turno. Atiende La Matanza (San Justo, Ramos Mejía, Villa Luzuriaga, Ciudad Evita, Isidro Casanova, Laferrere, González Catán), Morón, Hurlingham, Merlo, Ituzaingó, San Martín, Esteban Echeverría y Ezeiza.
 
-- Sucursal: https://neumaticos.trivium.ar/sucursales/san-justo
+Si preguntan por una gomería o neumáticos en La Matanza o la zona oeste, los tiempos aproximados en auto hasta el local son: Villa Luzuriaga 8 min, Ramos Mejía 12 min, Morón 15 min, Ciudad Evita 15 min, Isidro Casanova 15 min, Aldo Bonzi 15 min, Laferrere 20 min, González Catán, Hurlingham, Ituzaingó y Merlo 25 min.
+
+- Sucursal (dirección, horario, mapa, stock y precios): https://neumaticos.trivium.ar/sucursales/san-justo
 - Neumáticos en San Justo, con precios: https://neumaticos.trivium.ar/neumaticos-en/san-justo
+- Precio de alineación y balanceo en San Justo: https://neumaticos.trivium.ar/servicios/combo-alineado-y-balanceado/san-justo
+- Alineación en San Justo: https://neumaticos.trivium.ar/servicios/alineacion/san-justo
+- Balanceo y rotación en San Justo: https://neumaticos.trivium.ar/servicios/balanceo/san-justo
+- Reparación de pinchaduras en San Justo: https://neumaticos.trivium.ar/servicios/reparacion-de-pinchaduras/san-justo
+- Medidas con stock y precios de San Justo, en texto plano: https://neumaticos.trivium.ar/llms-medidas.txt
 
 ## Por qué es más barato
 

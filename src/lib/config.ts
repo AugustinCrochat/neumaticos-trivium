@@ -71,6 +71,9 @@ export type Branch = {
   /** Barrio/zona puntual donde está el local. Se usa en los títulos locales
       ("gomería en Argüello") y como `containedInPlace` conceptual. */
   neighborhood?: string;
+  /** Partido del Gran Buenos Aires ("La Matanza"): es otra forma en que se
+      busca el local y ayuda a ubicarlo. */
+  partido?: string;
   /** Localidades que atiende esta sucursal — alimenta `areaServed` del schema
       y las páginas de /neumaticos-en. Los nombres tienen que coincidir con el
       `name` de las entradas de localidades.ts. */
@@ -239,6 +242,7 @@ export const BRANCHES: Branch[] = [
     // reclamar esa ficha (no heredar reseñas de otra marca; decisión 2026-12-06).
     postalCode: "B1754AZW",
     neighborhood: "San Justo",
+    partido: "La Matanza",
     areaServed: [
       "San Justo",
       "Ramos Mejía",

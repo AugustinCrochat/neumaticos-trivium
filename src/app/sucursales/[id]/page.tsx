@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ].filter(Boolean);
   const description = branch.apertura
     ? `${SITE_NAME} ${branch.shortName} abre ${branch.apertura} en ${branch.address}, ${branch.city}: neumáticos baratos con stock propio, ${serviciosTaller(branch).toLowerCase()} y gomería. Mirá precios y medidas en la web.`
-    : `Gomería en ${branch.address}, ${branch.city}: ${precios.length ? precios.join(" y ") + ". " : ""}${serviciosTaller(branch)} con taller propio, ${branch.hours}. Sin turno y colocación y válvulas sin cargo comprando las cubiertas.`;
+    : `Gomería en ${branch.address}, ${branch.city}${branch.partido ? `, ${branch.partido}` : ""}: ${precios.length ? precios.join(" y ") + ". " : ""}${serviciosTaller(branch)} con taller propio, ${branch.hours}. Sin turno y colocación y válvulas sin cargo comprando las cubiertas.`;
 
   // Miniatura al compartir: la fachada de esa sucursal (si no hubiera, una del pool).
   const share = (branch.facadePhoto ? siteShare(branch.facadePhoto) : null) ?? poolShare(branch.id);
@@ -82,7 +82,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * propio de esta página son las migas y las preguntas frecuentes.
  */
 function buildFaqs(branch: Branch, datos: DatosSucursal): Faq[] {
-  const zonas = localidadesDeSucursal(branch.id).map((l) => l.name);
+  const vecinas = localidadesDeSucursal(branch.id);
+  const zonas = vecinas.map((l) => l.name);
+  // Con minutos: es la respuesta directa a "gomería cerca de Ramos Mejía".
+  const conMinutos = vecinas
+    .filter((l) => l.slug !== branch.id && l.slug !== "la-matanza")
+    .sort((a, b) => a.minutosHastaSucursal - b.minutosHastaSucursal)
+    .map((l) => `${l.name} (${l.minutosHastaSucursal} min)`);
   const lugar = branch.neighborhood ?? branch.city;
   const ali = nombreServicio("alineacion", "alineación", branch.id).toLowerCase();
   const bal = nombreServicio("balanceo", "balanceo", branch.id).toLowerCase();
@@ -90,7 +96,7 @@ function buildFaqs(branch: Branch, datos: DatosSucursal): Faq[] {
   const precioServicios = [
     datos.alineacion.auto && `${ali} de auto ${formatPrecio(datos.alineacion.auto.precio)}`,
     datos.alineacion.camioneta && `de camioneta ${formatPrecio(datos.alineacion.camioneta.precio)}`,
-    datos.combo.auto && `el combo ${ali} + 4 ${bal} para auto ${formatPrecio(datos.combo.auto.precio)}`,
+    datos.combo.auto && `el combo ${ali} + 4 ${bal}s para auto ${formatPrecio(datos.combo.auto.precio)}`,
     datos.combo.camioneta && `para camioneta ${formatPrecio(datos.combo.camioneta.precio)}`,
   ].filter(Boolean);
   const nuevas: Faq[] = branch.apertura
@@ -114,7 +120,7 @@ function buildFaqs(branch: Branch, datos: DatosSucursal): Faq[] {
         {
           question: `¿Cuál es el neumático más barato en ${lugar}?`,
           answer: datos.masBarato
-            ? `Hoy el más económico con stock en ${branch.shortName} es el ${datos.masBarato.brand} ${datos.masBarato.model} ${datos.masBarato.size.width}/${datos.masBarato.size.profile} R${datos.masBarato.size.rim}${datos.masBarato.isCarga ? "C" : ""}, a ${formatPrecio(datos.masBarato.price)} por unidad. ` +
+            ? `Hoy el más económico con stock en ${branch.shortName} es el ${nombreProducto(datos.masBarato)}, a ${formatPrecio(datos.masBarato.price)} por unidad. ` +
               `Son neumáticos nuevos de importación directa, con un año de garantía, y el precio publicado en la web es el mismo que en el mostrador. En esta página ves el stock actualizado.`
             : `Los precios y el stock de ${branch.shortName} se publican en la web y son los mismos que en el mostrador. Son neumáticos nuevos de importación directa, con un año de garantía.`,
         },
@@ -141,10 +147,13 @@ function buildFaqs(branch: Branch, datos: DatosSucursal): Faq[] {
     },
     {
       question: `¿Desde qué zonas viene la gente a ${branch.shortName}?`,
-      answer: zonas.length
-        ? `Atendemos principalmente ${zonas.join(", ")}. Estamos sobre ${branch.address}, que es una avenida de acceso ` +
-          `directo desde todo el corredor norte, así que llegar es simple incluso en hora pico.`
-        : `Estamos en ${branch.address}, ${branch.city}, con acceso directo desde las principales avenidas de la zona.`,
+      answer: !zonas.length
+        ? `Estamos en ${branch.address}, ${branch.city}, con acceso directo desde las principales avenidas de la zona.`
+        : branch.id === "arguello"
+          ? `Atendemos principalmente ${zonas.join(", ")}. Estamos sobre ${branch.address}, que es una avenida de acceso ` +
+            `directo desde todo el corredor norte, así que llegar es simple incluso en hora pico.`
+          : `Estamos en ${branch.address}, ${branch.city}${branch.partido ? `, partido de ${branch.partido}` : ""}. ` +
+            `Tiempos aproximados en auto: ${conMinutos.join(", ")}.`,
     },
     {
       question: "¿Puedo comprar por internet y retirar en el local?",
@@ -240,8 +249,8 @@ export default async function BranchPage({ params }: Props) {
               </>
             ) : (
               <>
-                Neumáticos Trivium <strong>{branch.shortName}</strong> es una gomería en {branch.address}, {branch.city}, con{" "}
-                <strong>{serviciosTaller(branch).toLowerCase()}</strong> computarizados
+                Neumáticos Trivium <strong>{branch.shortName}</strong> es una gomería en {branch.address}, {branch.city}{branch.partido ? `, ${branch.partido}` : ""}, con{" "}
+                <strong>{serviciosTaller(branch).toLowerCase()}</strong> {branch.id === "arguello" ? "computarizados" : "computarizada"}
                 {datos.combo.auto && (
                   <> (combo desde <strong>{formatPrecio(datos.combo.auto.precio)}</strong>)</>
                 )}{" "}
@@ -461,6 +470,11 @@ export default async function BranchPage({ params }: Props) {
   );
 }
 
+/** El `model` del POS ya trae medida y marca: no repetirlas en el nombre. */
+function nombreProducto(p: { brand: string; model: string }): string {
+  return p.model.toLowerCase().includes(p.brand.toLowerCase()) ? p.model : `${p.brand} ${p.model}`;
+}
+
 const DAY_SHORT = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
 function formatDays(days: number[]): string {
@@ -512,12 +526,12 @@ function sucursalJsonLd(branch: Branch, datos: DatosSucursal) {
   const ali = nombreServicio("alineacion", "Alineación", branch.id);
   const bal = nombreServicio("balanceo", "Balanceo", branch.id);
   const servicios = [
-    servicio("alineacion", ali, `${ali} computarizado 3D en ${branch.address}, ${branch.city}.`, datos.alineacion),
+    servicio("alineacion", ali, `${ali} ${branch.id === "arguello" ? "computarizado 3D" : "computarizada"} en ${branch.address}, ${branch.city}.`, datos.alineacion),
     servicio("balanceo", bal, `${bal} dinámico computarizado de las ruedas en ${branch.address}, ${branch.city}.`, datos.balanceo),
     servicio("combo", `Combo ${ali.toLowerCase()} + 4 ${bal.toLowerCase()}`, `${ali} más balanceo de las cuatro ruedas en la misma visita.`, datos.combo),
   ];
   const lista = datos.conStock.slice(0, 12).map((p) => ({
-    name: `${p.brand} ${p.model} ${p.size.width}/${p.size.profile} R${p.size.rim}`,
+    name: nombreProducto(p),
     path: `/productos/${p.slug}`,
   }));
   return {

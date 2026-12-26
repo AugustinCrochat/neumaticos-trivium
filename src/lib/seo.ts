@@ -68,7 +68,8 @@ export function tireShopJsonLd(branch: Branch) {
     "@id": branchNodeId(branch),
     name: `${SITE_NAME} ${branch.shortName}`,
     url: absoluteUrl(`/sucursales/${branch.id}`),
-    image: DEFAULT_SHARE_URL,
+    image: branch.facadePhoto ? absoluteUrl(branch.facadePhoto) : DEFAULT_SHARE_URL,
+    description: `${branch.apertura ? `Abre ${branch.apertura}: g` : "G"}omería y venta de neumáticos nuevos en ${branch.address}, ${branch.city}${branch.partido ? `, partido de ${branch.partido}` : ""}, ${branch.province}. Alineación, balanceo, rotación y colocación.`,
     logo: absoluteUrl("/logo-neumaticos-trivium.svg"),
     telephone: branch.phone,
     email: CONTACT_EMAIL,
@@ -138,7 +139,8 @@ export function tireShopJsonLd(branch: Branch) {
       "@type": "City",
       name,
     })),
-    ...(branch.mapUrl ? { sameAs: [branch.mapUrl] } : {}),
+    // Una búsqueda por coordenadas no es un perfil del negocio: no va en sameAs.
+    ...(branch.mapUrl && !branch.mapUrl.includes("/maps/search/") ? { sameAs: [branch.mapUrl] } : {}),
     // Sin aggregateRating a propósito. El puntaje que tenemos es de Google Maps,
     // y las guías de review snippets prohíben publicar como propio un rating
     // recolectado por un tercero: es motivo de acción manual. Además no aporta

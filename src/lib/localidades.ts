@@ -317,7 +317,7 @@ export const LOCALIDADES: Localidad[] = [
     comoLlegar:
       "La Matanza es el partido donde está el local: Pres. Juan Domingo Perón 2847, en San Justo. Desde cualquier punto del partido se llega en auto; sumá la dirección en Google Maps y te marca el recorrido exacto desde tu casa.",
     intro:
-      "La Matanza es el partido más poblado del Gran Buenos Aires y el que más autos tiene. Trivium abre su sucursal en San Justo, en el centro del partido, para que quien vive acá compre neumáticos de importación directa sin ir hasta Capital.",
+      "La Matanza es el partido más poblado del Gran Buenos Aires y el que más autos tiene. Trivium tiene su sucursal en San Justo, en el centro del partido, para que quien vive acá compre neumáticos de importación directa sin ir hasta Capital.",
     porQue:
       "Con tantos autos y tanto kilometraje, el neumático es un gasto constante en La Matanza. Mirá en la web el precio de tu medida, comparalo con lo que te cotizan en tu zona y decidí con el número en la mano.",
     incluye: ["San Justo", "Ramos Mejía", "Villa Luzuriaga", "Isidro Casanova", "Laferrere", "González Catán", "Lomas del Mirador", "Ciudad Evita"],

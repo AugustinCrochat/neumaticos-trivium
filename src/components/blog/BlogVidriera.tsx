@@ -36,11 +36,11 @@ const porStockYPrecio = (a: TireProduct, b: TireProduct) =>
  *  - el resto: el más barato con stock de las medidas más pedidas.
  * Si no hay nada con stock para mostrar, no se dibuja.
  */
-export async function BlogVidriera({ slug, sinProductos = false }: { slug: string; sinProductos?: boolean }) {
+export async function BlogVidriera({ slug, sinProductos = false, branchId }: { slug: string; sinProductos?: boolean; branchId?: string }) {
   const categoria = BLOG_POSTS.find((p) => p.slug === slug)?.category ?? "";
 
   if (CATEGORIAS_TALLER.includes(categoria)) {
-    const taller = preciosTaller(await getServiciosPrecios());
+    const taller = preciosTaller(await getServiciosPrecios(undefined, branchId));
     if (!taller.comboAuto) return null;
     return (
       <section aria-label="Alineado y balanceado en nuestro taller" className="my-10 grid overflow-hidden rounded-lg border-2 border-black bg-black text-white sm:grid-cols-[2fr_3fr]">
@@ -90,7 +90,7 @@ export async function BlogVidriera({ slug, sinProductos = false }: { slug: strin
   }
 
   if (sinProductos) return null;
-  const catalogo = await getProductosDesdePOS();
+  const catalogo = await getProductosDesdePOS(branchId);
   const deCarga = notaDeCarga(slug);
   const conStock = catalogo.filter((p) => p.enStock && (deCarga ? p.isCarga : !p.isCarga));
 

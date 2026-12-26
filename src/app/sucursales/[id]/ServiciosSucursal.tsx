@@ -14,6 +14,13 @@ const RESUMEN: Record<string, string> = {
   montaje: "Arme y desarme con desmontadora automática, sin dañar la llanta. Sin cargo si comprás las cubiertas con nosotros.",
 };
 
+// Fuera de Córdoba: "alineación y balanceo", sin nombrar equipos sin confirmar.
+const RESUMEN_CIUDAD: Record<string, string> = {
+  alineacion: "Alineación computarizada: corregimos los ángulos para que el auto vaya derecho y las cubiertas duren más.",
+  balanceo: "Balanceo computarizado y rotación de las ruedas para sacar vibraciones y repartir el desgaste.",
+  montaje: "Arme y desarme cuidando la llanta. Sin cargo si comprás las cubiertas con nosotros.",
+};
+
 /**
  * Servicios de la ficha de sucursal: cada uno con su foto, precio por tipo de
  * vehículo (si el POS lo tiene para esta sucursal) y enlace a su ficha. Las
@@ -23,6 +30,9 @@ export async function ServiciosSucursal({ branch }: { branch: Branch }) {
   const abierta = !branch.provisorio && !branch.apertura;
   const precios = abierta ? await getServiciosPrecios(undefined, branch.id) : [];
   const combo = splitAutoCamioneta(precios.filter((p) => p.grupo === "combo"));
+  // Fuera de Córdoba cada servicio tiene su página de la ciudad, con precio.
+  const enCiudad = abierta && branch.id !== "arguello";
+  const href = (id: string) => (enCiudad ? `/servicios/${id}/${branch.id}` : `/servicios/${id}`);
 
   return (
     <section className="rounded-lg border border-slate-300 bg-white p-5">
@@ -41,17 +51,17 @@ export async function ServiciosSucursal({ branch }: { branch: Branch }) {
           return (
             <article key={service.id} className="flex flex-col overflow-hidden rounded-md border border-slate-100 bg-slate-50">
               {foto && (
-                <Link href={`/servicios/${service.id}`} className="relative block aspect-[16/10] w-full" tabIndex={-1}>
+                <Link href={href(service.id)} className="relative block aspect-[16/10] w-full" tabIndex={-1}>
                   <Image src={foto.src} alt={foto.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
                 </Link>
               )}
               <div className="flex flex-1 flex-col p-4">
                 <h3 className="font-black text-navy-900">
-                  <Link href={`/servicios/${service.id}`} className="hover:text-orange-600">
+                  <Link href={href(service.id)} className="hover:text-orange-600">
                     {nombre}
                   </Link>
                 </h3>
-                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{RESUMEN[service.id] ?? service.description}</p>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{(enCiudad ? RESUMEN_CIUDAD[service.id] : undefined) ?? RESUMEN[service.id] ?? service.description}</p>
                 {(auto || camioneta) && (
                   <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-sm">
                     {auto && (
@@ -68,7 +78,7 @@ export async function ServiciosSucursal({ branch }: { branch: Branch }) {
                   </p>
                 )}
                 <Link
-                  href={`/servicios/${service.id}`}
+                  href={href(service.id)}
                   className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-orange-700 hover:text-orange-800"
                 >
                   Ver detalle{auto || camioneta ? " y precio" : ""} <span aria-hidden="true">→</span>
@@ -81,7 +91,7 @@ export async function ServiciosSucursal({ branch }: { branch: Branch }) {
 
       {(combo.auto || combo.camioneta) && (
         <Link
-          href="/servicios/combo-alineado-y-balanceado"
+          href={href("combo-alineado-y-balanceado")}
           className="mt-4 flex flex-col gap-2 rounded-md border-2 border-black bg-slate-50 p-4 transition-colors hover:bg-white sm:flex-row sm:items-center sm:justify-between"
         >
           <span>
@@ -111,7 +121,7 @@ export async function ServiciosSucursal({ branch }: { branch: Branch }) {
           {EXTRA_SERVICES.map((s) => (
             <li key={s.id}>
               <Link
-                href={`/servicios/${s.id}`}
+                href={href(s.id)}
                 className="inline-block rounded-full border border-slate-200 px-3 py-1.5 text-sm font-bold text-navy-800 transition-colors hover:border-orange-400 hover:text-orange-700"
               >
                 {SERVICIOS_SEO[s.id]?.h1.replace(/ en Córdoba$/, "") ?? s.title}

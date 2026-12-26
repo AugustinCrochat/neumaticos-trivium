@@ -3,8 +3,11 @@ import Link from "@/components/ui/Link";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import { canonical, resumen } from "@/lib/seo";
 import { blogShare } from "@/lib/blog-meta";
+import { PreciosGomeria } from "@/app/neumaticos-en/PreciosGomeria";
+import { BRANCHES } from "@/lib/config";
 
 const SLUG = "gomeria-en-san-justo-buenos-aires";
+const SAN_JUSTO = BRANCHES.find((b) => b.id === "san-justo")!;
 const TITLE = "Gomería en San Justo y La Matanza: servicios y qué mirar antes de elegir";
 const SUBTITLE =
   "Qué servicios necesita tu auto en el oeste del Gran Buenos Aires (alineación, balanceo, rotación, arme y desarme) y cómo elegir un taller. Neumáticos Trivium San Justo ya está abierto.";
@@ -36,13 +39,13 @@ const FAQS = [
   {
     question: "¿Cuánto cuesta la alineación y el balanceo en Buenos Aires?",
     answer:
-      "Depende del vehículo y de la sucursal. Consultanos el precio para tu auto por WhatsApp.",
+      "Depende del vehículo. En Neumáticos Trivium San Justo el precio vigente de cada servicio, para auto y camioneta, está publicado en esta nota y en la página de la sucursal.",
   },
 ];
 
 export default function Page() {
   return (
-    <ArticleLayout slug={SLUG} title={TITLE} subtitle={SUBTITLE} category="Guías" date="2026-10-23" readingMinutes={5} faqs={FAQS}>
+    <ArticleLayout slug={SLUG} title={TITLE} subtitle={SUBTITLE} category="Guías" date="2026-10-23" updated="2026-12-25" readingMinutes={5} faqs={FAQS} branchId="san-justo">
       <p>
         En el oeste del Gran Buenos Aires hay muchas gomerías, pero no todas hacen lo mismo ni con
         el mismo equipo. Esta guía resume qué servicios necesita un auto, qué mirar al elegir un taller
@@ -54,8 +57,11 @@ export default function Page() {
         Nuestra sucursal de Buenos Aires está en Pres. Juan Domingo Perón 2847, San Justo, y{" "}
         <strong>ya está abierta</strong>. Atendemos de lunes a sábados de 9 a 19 horas corrido,
         igual que en Argüello. Podés ver el stock y los precios en el{" "}
-        <Link href="/catalogo">catálogo</Link> y escribirnos por WhatsApp.
+        <Link href="/catalogo">catálogo</Link> y escribirnos por WhatsApp. Más datos en la{" "}
+        <Link href="/sucursales/san-justo">página de la sucursal San Justo</Link>.
       </p>
+
+      <PreciosGomeria branch={SAN_JUSTO} />
 
       <h2>Los servicios que necesita tu auto</h2>
       <ul>

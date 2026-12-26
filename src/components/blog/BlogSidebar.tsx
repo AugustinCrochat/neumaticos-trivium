@@ -15,8 +15,8 @@ import { formatSize, sizeSlug } from "@/lib/tire-sizes";
  * bajar). Muestra precios de hoy con clic directo a cada página; en las notas
  * de taller el combo de alineado y balanceado va primero.
  */
-export async function BlogSidebar({ title, deTaller, slug }: { title: string; deTaller: boolean; slug: string }) {
-  const [productos, servicios] = await Promise.all([getProductosDesdePOS(), getServiciosPrecios()]);
+export async function BlogSidebar({ title, deTaller, slug, branchId }: { title: string; deTaller: boolean; slug: string; branchId?: string }) {
+  const [productos, servicios] = await Promise.all([getProductosDesdePOS(branchId), getServiciosPrecios(undefined, branchId)]);
   const taller = preciosTaller(servicios);
   const combo = taller.comboAuto;
   const deCarga = notaDeCarga(slug);
