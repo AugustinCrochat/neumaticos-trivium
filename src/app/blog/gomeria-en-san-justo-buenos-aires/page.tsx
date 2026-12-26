@@ -26,7 +26,7 @@ const FAQS = [
   {
     question: "¿Qué servicios hay en San Justo?",
     answer:
-      "Venta de neumáticos con stock en el local. Para saber qué trabajos de taller se hacen y su precio, escribinos por WhatsApp al +54 9 11 6123-9563.",
+      "Venta de neumáticos con stock y taller propio: colocación, balanceo, alineación, rotación y reparación de pinchaduras, por orden de llegada y sin turno. Precios por WhatsApp al +54 9 11 6123-9563.",
   },
   {
     question: "¿Qué zonas cubre la sucursal San Justo?",
