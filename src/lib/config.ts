@@ -74,6 +74,9 @@ export type Branch = {
   /** Partido del Gran Buenos Aires ("La Matanza"): es otra forma en que se
       busca el local y ayuda a ubicarlo. */
   partido?: string;
+  /** Alineadora 3D y desmontadora automática confirmadas en el local. Sin esto
+      los textos no las nombran. */
+  equipo3d?: boolean;
   /** Localidades que atiende esta sucursal — alimenta `areaServed` del schema
       y las páginas de /neumaticos-en. Los nombres tienen que coincidir con el
       `name` de las entradas de localidades.ts. */
@@ -127,6 +130,7 @@ export type Branch = {
 export const BRANCHES: Branch[] = [
   {
     id: "arguello",
+    equipo3d: true,
     name: "Neumáticos Trivium Argüello",
     shortName: "Argüello",
     address: "Av. Donato Alvarez 7971",
@@ -243,6 +247,7 @@ export const BRANCHES: Branch[] = [
     postalCode: "B1754AZW",
     neighborhood: "San Justo",
     partido: "La Matanza",
+    equipo3d: true,
     areaServed: [
       "San Justo",
       "Ramos Mejía",

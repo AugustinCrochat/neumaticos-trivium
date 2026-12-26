@@ -250,7 +250,7 @@ export default async function BranchPage({ params }: Props) {
             ) : (
               <>
                 Neumáticos Trivium <strong>{branch.shortName}</strong> es una gomería en {branch.address}, {branch.city}{branch.partido ? `, ${branch.partido}` : ""}, con{" "}
-                <strong>{serviciosTaller(branch).toLowerCase()}</strong> {branch.id === "arguello" ? "computarizados" : "computarizada"}
+                <strong>{serviciosTaller(branch).toLowerCase()}</strong> {branch.equipo3d ? "computarizados" : "computarizada"}
                 {datos.combo.auto && (
                   <> (combo desde <strong>{formatPrecio(datos.combo.auto.precio)}</strong>)</>
                 )}{" "}
@@ -526,7 +526,7 @@ function sucursalJsonLd(branch: Branch, datos: DatosSucursal) {
   const ali = nombreServicio("alineacion", "Alineación", branch.id);
   const bal = nombreServicio("balanceo", "Balanceo", branch.id);
   const servicios = [
-    servicio("alineacion", ali, `${ali} ${branch.id === "arguello" ? "computarizado 3D" : "computarizada"} en ${branch.address}, ${branch.city}.`, datos.alineacion),
+    servicio("alineacion", ali, `${ali} ${branch.id === "arguello" ? "computarizado 3D" : branch.equipo3d ? "computarizada 3D" : "computarizada"} en ${branch.address}, ${branch.city}.`, datos.alineacion),
     servicio("balanceo", bal, `${bal} dinámico computarizado de las ruedas en ${branch.address}, ${branch.city}.`, datos.balanceo),
     servicio("combo", `Combo ${ali.toLowerCase()} + 4 ${bal.toLowerCase()}`, `${ali} más balanceo de las cuatro ruedas en la misma visita.`, datos.combo),
   ];

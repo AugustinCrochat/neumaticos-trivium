@@ -66,7 +66,7 @@ export default function Page() {
       <h2>Los servicios que necesita tu auto</h2>
       <ul>
         <li>
-          <strong>Arme y desarme:</strong> cambio de neumáticos con desmontadora y válvula nueva. Mirá{" "}
+          <strong>Arme y desarme:</strong> cambio de neumáticos con desmontadora automática y válvula nueva. Mirá{" "}
           <Link href="/blog/arme-y-desarme-de-neumaticos">cómo se hace bien</Link>.
         </li>
         <li>
@@ -94,7 +94,8 @@ export default function Page() {
       <p>
         Pedí que te digan qué máquinas usan: una alineadora 3D, una balanceadora computarizada y una
         desmontadora automática marcan la diferencia con el trabajo a ojo. Preguntá el precio por
-        rueda antes de empezar y si cambian la válvula. Las máquinas que usamos están explicadas en{" "}
+        rueda antes de empezar y si cambian la válvula. En nuestro local de San Justo trabajamos con
+        alineadora 3D y desmontadora automática. Las máquinas que usamos están explicadas en{" "}
         <Link href="/blog/maquinas-hofmann-y-elevadores-rotary-lift-gomeria">este artículo</Link>.
       </p>
 

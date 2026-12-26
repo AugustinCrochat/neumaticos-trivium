@@ -14,10 +14,19 @@ const RESUMEN: Record<string, string> = {
   montaje: "Arme y desarme con desmontadora automática, sin dañar la llanta. Sin cargo si comprás las cubiertas con nosotros.",
 };
 
-// Fuera de Córdoba: "alineación y balanceo", sin nombrar equipos sin confirmar.
+const RESUMEN_CIUDAD_BALANCEO = "Balanceo computarizado y rotación de las ruedas para sacar vibraciones y repartir el desgaste.";
+
+// Fuera de Córdoba se dice "alineación y balanceo".
+const RESUMEN_CIUDAD_3D: Record<string, string> = {
+  alineacion: "Alineación computarizada 3D: corregimos camber, caster y convergencia para que el auto vaya derecho y las cubiertas duren más.",
+  balanceo: RESUMEN_CIUDAD_BALANCEO,
+  montaje: RESUMEN.montaje,
+};
+
+// Sucursales con equipos sin confirmar: no se nombran.
 const RESUMEN_CIUDAD: Record<string, string> = {
   alineacion: "Alineación computarizada: corregimos los ángulos para que el auto vaya derecho y las cubiertas duren más.",
-  balanceo: "Balanceo computarizado y rotación de las ruedas para sacar vibraciones y repartir el desgaste.",
+  balanceo: RESUMEN_CIUDAD_BALANCEO,
   montaje: "Arme y desarme cuidando la llanta. Sin cargo si comprás las cubiertas con nosotros.",
 };
 
@@ -61,7 +70,7 @@ export async function ServiciosSucursal({ branch }: { branch: Branch }) {
                     {nombre}
                   </Link>
                 </h3>
-                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{(enCiudad ? RESUMEN_CIUDAD[service.id] : undefined) ?? RESUMEN[service.id] ?? service.description}</p>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{(enCiudad ? (branch.equipo3d ? RESUMEN_CIUDAD_3D : RESUMEN_CIUDAD)[service.id] : undefined) ?? RESUMEN[service.id] ?? service.description}</p>
                 {(auto || camioneta) && (
                   <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-sm">
                     {auto && (

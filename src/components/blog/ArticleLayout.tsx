@@ -245,7 +245,7 @@ export function ArticleLayout({
           </h2>
           <p className="!text-slate-300">
             {deTaller
-              ? `${branch.id === "arguello" ? "Alineado 3D y balanceado" : "Alineación y balanceo"} por orden de llegada en ${branch.address}, ${branch.city}. Mirá el precio y qué incluye antes de venir.`
+              ? `${branch.id === "arguello" ? "Alineado 3D y balanceado" : branch.equipo3d ? "Alineación 3D y balanceo" : "Alineación y balanceo"} por orden de llegada en ${branch.address}, ${branch.city}. Mirá el precio y qué incluye antes de venir.`
               : `Buscá tu medida y mirá precio y stock al instante. Importamos directo de fábrica y los colocamos sin cargo en ${branch.address}, ${branch.city}.`}
           </p>
           <div className="flex flex-wrap gap-3">

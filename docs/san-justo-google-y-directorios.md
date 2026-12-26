@@ -17,7 +17,7 @@ Estado al 25/12/2026: el local está abierto y **no aparece en Google Maps** (la
 
 **Descripción** (sin teléfonos ni enlaces):
 
-> Outlet de neumáticos en San Justo, La Matanza. Vendemos cubiertas nuevas de importación directa para auto, camioneta y utilitarios, con un año de garantía. Gomería en el mismo local: alineación, balanceo, rotación, arme y desarme y reparación de pinchaduras. Comprando los neumáticos acá, la colocación y las válvulas van sin cargo. Atendemos por orden de llegada, de lunes a sábado de 9 a 19. Estamos sobre Pres. Juan Domingo Perón 2847, cerca de Ramos Mejía, Villa Luzuriaga y Morón.
+> Outlet de neumáticos en San Justo, La Matanza. Vendemos cubiertas nuevas de importación directa para auto, camioneta y utilitarios, con un año de garantía. Gomería en el mismo local: alineación 3D, balanceo, rotación, arme y desarme con desmontadora automática y reparación de pinchaduras. Comprando los neumáticos acá, la colocación y las válvulas van sin cargo. Atendemos por orden de llegada, de lunes a sábado de 9 a 19. Estamos sobre Pres. Juan Domingo Perón 2847, cerca de Ramos Mejía, Villa Luzuriaga y Morón.
 
 **Servicios con precio** (vigentes en el POS el 25/12; actualizar si cambian):
 

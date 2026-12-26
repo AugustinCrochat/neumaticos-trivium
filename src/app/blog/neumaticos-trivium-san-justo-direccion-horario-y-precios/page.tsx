@@ -56,7 +56,7 @@ export default function Page() {
           medida está en el <Link href="/catalogo">catálogo</Link> y es el mismo del mostrador.
         </li>
         <li>Colocación y válvulas sin cargo comprando las cubiertas en el local.</li>
-        <li>Alineación, balanceo, rotación y reparación de pinchaduras en el mismo lugar.</li>
+        <li>Alineación 3D, desmontadora automática, balanceo, rotación y reparación de pinchaduras en el mismo lugar.</li>
         <li>Un año de garantía por defecto de fabricación.</li>
       </ul>
 
